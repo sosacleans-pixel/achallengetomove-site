@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/ga.js"></script>
+<script>gtag('config','G-0BK0TK88WT');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Try Day 1 Free | 7-Minute Guided Workout, No Equipment</title>
+<meta name="description" content="Do the real Day 1 workout from A Challenge to Move: 12 no-equipment moves, about 7 minutes, guided by Coach Salim's voice. Free to try.">
+<link rel="canonical" href="https://achallengetomove.com/book/try/">
+<meta name="theme-color" content="#F4F1EA">
+<meta property="og:site_name" content="A Challenge to Move">
+<meta property="og:title" content="Try Day 1 of A Challenge to Move free">
+<meta property="og:description" content="12 moves, 30 seconds on, 5 seconds rest. About 7 minutes, guided by Coach Salim.">
+<meta property="og:url" content="https://achallengetomove.com/book/try/">
+<meta property="og:image" content="https://achallengetomove.com/img/book-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A Challenge to Move book cover by Salim Heyaime">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Try Day 1 Free | 7-Minute Guided Workout, No Equipment">
+<meta name="twitter:description" content="Do the real Day 1 workout from A Challenge to Move: 12 no-equipment moves, about 7 minutes, guided by Coach Salim's voice. Free to try.">
+<meta name="twitter:image" content="https://achallengetomove.com/img/book-og.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Lato:wght@400;700;900&amp;display=swap">
+<link rel="stylesheet" href="/book/trial.css">
+</head>
+<body>
+<div class="t-wrap">
+  <div class="t-top"><a href="/book/">&larr; A Challenge to Move</a><span>Coach Salim</span></div>
+
+  <!-- 1. Email gate -->
+  <section id="gate" class="screen on" aria-labelledby="gate-h">
+    <p class="eyebrow" style="margin-top:1.25rem">Free trial &middot; Day 1</p>
+    <h1 id="gate-h">Try Day 1 free</h1>
+    <p>Do the real Day 1 workout from <em>A Challenge to Move</em>, guided by Coach Salim's voice. No equipment needed.</p>
+    <ul class="facts"><li>12 moves</li><li>30s work</li><li>5s rest</li><li>~7 min</li></ul>
+    <form id="gate-form" class="card" novalidate>
+      <label for="fname">First name <span style="font-weight:400;text-transform:none;letter-spacing:0">(optional)</span></label>
+      <input id="fname" name="first_name" autocomplete="given-name" maxlength="60">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn btn-primary" type="submit">Start Day 1 &rarr;</button>
+      <p class="small">Turn your sound on. By continuing you agree to hear from Coach Salim about the challenge. Unsubscribe anytime. Check with your doctor before starting any exercise program, and stop if something hurts.</p>
+    </form>
+  </section>
+
+  <!-- 2. Player -->
+  <section id="player" class="screen" aria-label="Day 1 workout player">
+    <div class="p-head"><span id="p-step">Get ready</span><span id="p-total">6:55 left</span></div>
+    <div class="bar"><i id="p-bar"></i></div>
+    <div class="stage" id="stage">
+      <div class="phase" id="p-phase">Day 1</div>
+      <div class="ex-name" id="p-name">Ready?</div>
+      <div class="side" id="p-side"></div>
+      <img class="ex-img" id="p-img" alt="" src="/book/try/img/01-jumping-jacks.jpg">
+      <div class="count" id="p-count" aria-live="off">30</div>
+      <div class="callout" id="p-callout" aria-live="polite"></div>
+    </div>
+    <div class="next" id="p-next"><img id="n-img" alt="" src="/book/try/img/01-jumping-jacks.jpg"><div><span>Next up</span><b id="n-name">Jumping Jacks</b></div></div>
+    <div class="controls">
+      <button class="btn btn-primary" id="b-play" type="button">Start</button>
+      <button class="btn btn-secondary" id="b-skip" type="button">Skip &rarr;</button>
+    </div>
+    <label class="voice"><input type="checkbox" id="voice" checked> Coach Salim voice cues</label>
+  </section>
+
+  <!-- 3. End -->
+  <section id="end" class="screen end" aria-labelledby="end-h">
+    <div class="burst" aria-hidden="true">&#127881;</div>
+    <h2 id="end-h">Day 1 done!</h2>
+    <p id="end-msg"><strong>That's the seven minutes.</strong> You just showed up for yourself, and that's the whole game. One day down.</p>
+    <div class="pitch">
+      <picture><source srcset="/img/book-cover.webp" type="image/webp"><img class="cover" src="/img/book-cover.jpg" width="625" height="1000" alt="A Challenge to Move book cover"></picture>
+      <h2>Want the full challenge?</h2>
+      <p>Get the book on Amazon: all 22 days, the 12 moves with modifications, the tracker, and the daily journal.</p>
+      <a class="btn btn-primary" id="amz" href="https://www.amazon.com/dp/B0HN22P5F4?tag=jorgesheyaime-20" target="_blank" rel="noopener">Get the book on Amazon</a>
+      <p class="small" style="color:#ddd;margin-top:1rem">As an Amazon Associate, Coach Salim Heyaime LLC earns from qualifying purchases.</p>
+      <p class="small" style="color:#ddd;margin-top:1rem">The book also unlocks the full <a class="text-link" href="https://app.coachsalimheyaime.com" target="_blank" rel="noopener">22-Day / 7-Minute Workout Challenge app</a>, with every guided day.</p>
+    </div>
+    <p style="margin-top:1.25rem"><a href="#" id="again" class="text-link">Do Day 1 again</a> &middot; <a class="text-link" href="https://coachsalimheyaime.com" target="_blank" rel="noopener">coachsalimheyaime.com</a></p>
+  </section>
+</div>
+
+<script>
+(function(){
+'use strict';
+var AUDIO='/book/try/audio/'; // copies of https://app.coachsalimheyaime.com/audio/ (Coach Salim's voice)
+var SB_URL='https://olncfwohfpgpmygxjpcm.supabase.co', SB_TABLE='trial_signups';
+var SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9sbmNmd29oZnBncG15Z3hqcGNtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE3MzQ0ODgsImV4cCI6MjEwNzMxMDQ4OH0.rcjQ4E2oPVyth1bboHvwRFqUtwAAAkmUw1TGwF20_Uc';
+var LS='actm.trial';
+
+// Day 1 workout, exactly as in the 22-Day / 7-Minute Workout Challenge app bundle and the book:
+// 12 exercises x 30s work, 5s rest between (none after the last).
+// Rotating Side Plank: 30s, switch sides at 15s. Elbow Side Plank: 15s left + 15s right.
+var MOVES=[
+ {id:'jumping-jacks',name:'Jumping Jacks',note:'Light Pace',img:'01-jumping-jacks.jpg'},
+ {id:'wall-sit',name:'Wall Sit',note:'Rest When Needed',img:'02-wall-sit.png'},
+ {id:'hands-elevated-push-ups',name:'Hands-Elevated Push-Ups',note:'',img:'03-push-ups.jpg'},
+ {id:'heel-tap-crunch',name:'Heel Tap Crunch',note:'Slow and Controlled Core Work',img:'04-heel-tap-crunch.jpg'},
+ {id:'step-ups',name:'Step-Ups',note:'Focus on Balance',img:'05-step-ups.jpg'},
+ {id:'bodyweight-squats',name:'Bodyweight Squats',note:'Not Too Deep, Focus on Form',img:'06-squats.jpg'},
+ {id:'tricep-dips',name:'Tricep Dips',note:'Bent Knees to Reduce Intensity',img:'07-tricep-dips.jpg'},
+ {id:'plank',name:'Plank',note:'',img:'08-plank.jpg'},
+ {id:'high-knees',name:'High Knees',note:'',img:'09-high-knees.jpg'},
+ {id:'alternating-lunges',name:'Alternating Lunges',note:'Shorter Range of Motion if Needed',img:'10-lunges.jpg'},
+ {id:'rotating-side-plank',name:'Rotating Side Plank',note:'',img:'11-rotating-side-plank.jpg',switchAt:15},
+ {id:'elbow-side-plank',name:'Elbow Side Plank',note:'',img:'12-elbow-side-plank.jpg',sides:[['left','Left side',15],['right','Right side',15]]}
+];
+var SEG=[];
+MOVES.forEach(function(m,i){
+  if(m.sides) m.sides.forEach(function(s){SEG.push({kind:'work',mi:i,dur:s[2],side:s[0],sideLabel:s[1]});});
+  else SEG.push({kind:'work',mi:i,dur:30,switchAt:m.switchAt||0});
+  if(i<MOVES.length-1) SEG.push({kind:'rest',mi:i+1,dur:5});
+});
+var TOTAL=SEG.reduce(function(a,s){return a+s.dur;},0);
+
+function $(id){return document.getElementById(id);}
+function show(id){['gate','player','end'].forEach(function(s){$(s).classList.toggle('on',s===id);});window.scrollTo(0,0);}
+function ev(name,p){try{gtag('event',name,p||{});}catch(e){}}
+function store(){try{return JSON.parse(localStorage.getItem(LS))||{};}catch(e){return {};}}
+function save(o){try{localStorage.setItem(LS,JSON.stringify(o));}catch(e){}}
+
+// ---------- Email capture ----------
+function sendLead(lead){
+  return fetch(SB_URL+'/rest/v1/'+SB_TABLE,{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(lead),keepalive:true})
+   .then(function(r){return r.ok||r.status===409;}).catch(function(){return false;});
+}
+function flushPending(){
+  var st=store(); if(!st.pending||!st.pending.length) return;
+  var left=[]; var p=Promise.resolve();
+  st.pending.forEach(function(l){p=p.then(function(){return sendLead(l).then(function(ok){if(!ok)left.push(l);});});});
+  p.then(function(){var s=store();s.pending=left;save(s);});
+}
+$('gate-form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var email=$('email').value.trim().toLowerCase(), fname=$('fname').value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){$('err').textContent='Please enter a valid email.';$('email').focus();return;}
+  $('err').textContent='';
+  unlockAudio();
+  var lead={email:email,first_name:fname||null,source:'book-try-day1',page:location.pathname,referrer:document.referrer||null,user_agent:navigator.userAgent.slice(0,300)};
+  var st=store(); st.email=email; st.first_name=fname; st.pending=(st.pending||[]).concat([lead]); save(st);
+  flushPending();
+  ev('trial_signup',{method:'email_gate'});
+  ev('sign_up',{method:'try_form'}); // standard GA4 event alongside trial_signup; no personal data
+  if(fname) $('end-msg').innerHTML='<strong>That\u2019s the seven minutes, '+esc(fname)+'.</strong> You just showed up for yourself, and that\u2019s the whole game. One day down.';
+  show('player'); render();
+});
+function esc(s){return s.replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+// ---------- Voice (Coach Salim clips, speechSynthesis fallback) ----------
+var player=new Audio(); player.preload='auto'; player.setAttribute('playsinline','');
+var unlocked=false, voiceToken=0, CLIPS={};
+['jumping-jacks','wall-sit','hands-elevated-push-ups','heel-tap-crunch','step-ups','bodyweight-squats','tricep-dips','plank','high-knees','alternating-lunges','rotating-side-plank','elbow-side-plank','next','next-movement','rest','rest-coming-up','left-side','right-side','switch-sides','thats-the-seven-minutes'].forEach(function(c){CLIPS[c]=1;});
+// warm the HTTP cache
+setTimeout(function(){Object.keys(CLIPS).forEach(function(c){fetch(AUDIO+c+'.mp3').catch(function(){});});},1500);
+function slug(s){return s.toLowerCase().replace(/['\u2019]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
+function unlockAudio(){
+  if(unlocked) return; unlocked=true;
+  try{player.muted=true;player.src=AUDIO+'next.mp3';var p=player.play();if(p&&p.then)p.then(function(){player.pause();player.muted=false;}).catch(function(){player.muted=false;});}catch(e){player.muted=false;}
+  try{if('speechSynthesis' in window){var u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);}}catch(e){}
+}
+function speakTTS(text){
+  try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);u.rate=1;speechSynthesis.speak(u);}catch(e){}
+}
+function say(text){
+  if(!$('voice').checked) return;
+  var tok=++voiceToken;
+  var parts=text.replace(/[.!?]+$/,'').split(/[.,]\s+/).map(slug).filter(Boolean);
+  if(!parts.every(function(p){return CLIPS[p];})){speakTTS(text);return;}
+  try{speechSynthesis&&speechSynthesis.cancel();}catch(e){}
+  var i=0;
+  (function next(){
+    if(tok!==voiceToken||i>=parts.length) return;
+    player.onended=function(){i++;next();};
+    player.onerror=function(){if(tok===voiceToken){voiceToken++;speakTTS(text);}};
+    player.muted=false; player.src=AUDIO+parts[i]+'.mp3';
+    var p=player.play(); if(p&&p.catch) p.catch(function(){if(tok===voiceToken){voiceToken++;speakTTS(text);}});
+  })();
+}
+function stopVoice(){voiceToken++;try{player.pause();}catch(e){}try{speechSynthesis.cancel();}catch(e){}}
+
+// ---------- Timer ----------
+var elapsed=0, running=false, startedAt=0, base=0, tick=null, cur=-1, fired={}, started=false, done=false;
+function locate(t){var a=0;for(var i=0;i<SEG.length;i++){if(t<a+SEG[i].dur)return{i:i,left:a+SEG[i].dur-t,into:t-a};a+=SEG[i].dur;}return{i:SEG.length,left:0,into:0};}
+function fmt(s){s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+('0'+s%60).slice(-2);}
+function announce(seg){
+  var m=MOVES[seg.mi];
+  if(seg.kind==='rest'){say('Next, '+m.name+'.');return;}
+  say(seg.sideLabel?m.name+'. '+seg.sideLabel+'.':m.name+'.');
+}
+function render(){
+  var L=locate(elapsed);
+  if(L.i>=SEG.length){finish();return;}
+  var s=SEG[L.i], m=MOVES[s.mi], nxt=SEG[L.i+1];
+  if(L.i!==cur){cur=L.i; if(running) announce(s);}
+  var secs=Math.ceil(L.left-1e-6);
+  $('stage').classList.toggle('rest',s.kind==='rest');
+  $('p-phase').textContent=s.kind==='rest'?'Rest \u00b7 next up':'Exercise '+(s.mi+1)+' of 12'+(m.note?' \u00b7 '+m.note:'');
+  $('p-name').textContent=m.name;
+  var sw=s.switchAt&&L.left<=s.switchAt;
+  $('p-side').textContent=s.sideLabel||(s.switchAt?(sw?'Second side':'First side'):'');
+  var im='/book/try/img/'+m.img; if($('p-img').getAttribute('src')!==im)$('p-img').src=im;
+  $('p-count').textContent=started?secs:s.dur;
+  $('p-step').textContent=started?(s.kind==='rest'?'Rest':'Move '+(s.mi+1)+' / 12'):'Get ready';
+  $('p-total').textContent=fmt(TOTAL-elapsed)+' left';
+  $('p-bar').style.width=(100*elapsed/TOTAL)+'%';
+  var call='';
+  // callouts + voice, mirroring the app
+  if(s.kind==='work'&&s.switchAt&&L.left<=s.switchAt){call='Switch sides';if(!fired['sw'+L.i]&&running){fired['sw'+L.i]=1;say('Switch sides.');}}
+  else if(s.kind==='work'&&nxt&&L.left<=5&&L.left>0){
+    if(nxt.kind==='rest'){call='Rest coming up';if(!fired['h'+L.i]&&running){fired['h'+L.i]=1;say('Rest coming up.');}}
+    else{call='Switch sides';if(!fired['h'+L.i]&&running){fired['h'+L.i]=1;say('Switch sides.');}}
+  }
+  $('p-callout').textContent=call;
+  // next up
+  var nm=null; for(var j=L.i+1;j<SEG.length;j++){if(SEG[j].kind==='work'){nm=SEG[j];break;}}
+  if(s.kind==='rest') nm=null;
+  var target=s.kind==='rest'?null:(nm?MOVES[nm.mi]:null), label='Next up';
+  if(nm&&nm.mi===s.mi){target=MOVES[s.mi];label='Next: '+nm.sideLabel;}
+  if(s.kind==='rest'){$('p-next').style.visibility='visible';var after=null;for(var k=L.i+2;k<SEG.length;k++){if(SEG[k].kind==='work'&&SEG[k].mi!==s.mi){after=MOVES[SEG[k].mi];break;}}target=after;label='After that';}
+  if(target){$('p-next').style.visibility='visible';$('n-name').textContent=target.name;$('n-img').src='/book/try/img/'+target.img;$('p-next').querySelector('span').textContent=label;}
+  else{$('p-next').style.visibility='visible';$('n-name').textContent='Finish line';$('n-img').src='/img/book-cover.jpg';$('p-next').querySelector('span').textContent='Next up';}
+}
+function loop(){elapsed=base+(Date.now()-startedAt)/1000;render();}
+function play(){
+  unlockAudio();
+  if(!started){started=true;ev('trial_start');cur=-1;}
+  running=true; startedAt=Date.now(); base=elapsed; $('b-play').textContent='Pause';
+  if(cur>=0) announce(SEG[cur]); // re-announce on resume
+  tick=setInterval(loop,200); loop();
+}
+function pause(){running=false;clearInterval(tick);elapsed=base+(Date.now()-startedAt)/1000;base=elapsed;stopVoice();$('b-play').textContent='Resume';render();}
+$('b-play').addEventListener('click',function(){running?pause():play();});
+$('b-skip').addEventListener('click',function(){
+  var L=locate(elapsed),a=0;for(var i=0;i<=L.i&&i<SEG.length;i++)a+=SEG[i].dur;
+  elapsed=base=Math.min(a,TOTAL);startedAt=Date.now();
+  if(!started){started=true;ev('trial_start');}
+  if(!running){render();}
+});
+document.addEventListener('visibilitychange',function(){if(running)loop();});
+function finish(){
+  if(done) return; done=true; running=false; clearInterval(tick);
+  say("That's the seven minutes.");
+  ev('trial_complete');
+  var st=store(); st.completedAt=new Date().toISOString(); save(st);
+  show('end'); confetti();
+}
+function confetti(){
+  var c=document.createElement('div');c.className='confetti';var cols=['#FFCA10','#1C6924','#0E0E0C','#fff'];
+  for(var i=0;i<60;i++){var p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=cols[i%4];p.style.animationDelay=Math.random()*1.2+'s';c.appendChild(p);}
+  document.body.appendChild(c); setTimeout(function(){c.remove();},4500);
+}
+$('again').addEventListener('click',function(e){e.preventDefault();elapsed=base=0;cur=-1;fired={};started=false;done=false;$('b-play').textContent='Start';show('player');render();});
+
+// returning visitor: skip the gate if we already have their email
+var st0=store(); flushPending();
+if(st0.email){$('email').value=st0.email;$('fname').value=st0.first_name||'';}
+
+// Preview hooks for screenshots only: ?shot=mid | ?shot=end
+var shot=new URLSearchParams(location.search).get('shot');
+if(shot==='mid'){show('player');started=true;elapsed=base=88;render();$('b-play').textContent='Pause';}
+if(shot==='end'){show('end');}
+})();
+</script>
+
+<script src="/js/external-links.js" defer></script>
+</body>
+</html>
