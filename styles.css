@@ -2684,3 +2684,303 @@ section {
     height: 44px;
   }
 }
+
+/* Home hero, simplified: headline, one line, book cover, one main button */
+.hx-hero2 {
+  position: relative;
+  overflow: hidden;
+  color: var(--paper);
+  background: var(--ink);
+}
+
+.hx-hero2-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+.hx-hero2-title {
+  font-size: clamp(2.7rem, 8vw, 5.4rem);
+  line-height: 0.96;
+  letter-spacing: 0.01em;
+  margin: 0 0 1.1rem;
+}
+
+.hx-hero2-title span {
+  display: block;
+}
+
+.hx-hero2 .hx-hl {
+  display: inline-block;
+  color: var(--yellow);
+  padding-bottom: 0.08em;
+  background: linear-gradient(#47704c, #47704c) left bottom / 100% 5px no-repeat;
+}
+
+.hx-hero2-line {
+  max-width: 30rem;
+  margin: 0;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  line-height: 1.55;
+  color: rgba(244, 241, 234, 0.92);
+}
+
+.hx-hero2-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.1rem 1.6rem;
+  margin-top: 1.75rem;
+}
+
+.hx-hero2 .btn-primary {
+  background: var(--yellow);
+  color: var(--charcoal);
+  border-color: var(--yellow);
+}
+
+.hx-hero2 .btn-primary:hover,
+.hx-hero2 .btn-primary:focus-visible {
+  box-shadow: 0 5px 0 rgba(255, 202, 16, 0.35);
+}
+
+.hx-hero2-link {
+  color: var(--paper);
+  font-size: 0.9rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-color: #47704c;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 7px;
+}
+
+.hx-hero2-link:hover,
+.hx-hero2-link:focus-visible {
+  text-decoration-color: var(--yellow);
+}
+
+.hx-hero2-book {
+  justify-self: center;
+  display: block;
+  width: min(210px, 56vw);
+  line-height: 0;
+}
+
+.hx-hero2-book img {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: 0 26px 50px rgba(0, 0, 0, 0.45);
+}
+
+@media (min-width: 900px) {
+  .hx-hero2-grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+    gap: 3rem;
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+    min-height: 560px;
+  }
+
+  .hx-hero2-book {
+    width: min(300px, 100%);
+  }
+}
+
+/* Apps and programs row */
+.home-v2 .hx-apps {
+  padding: 4rem 0;
+}
+
+.hx-apps-head {
+  margin-bottom: 1.75rem;
+}
+
+.hx-apps-head h2 {
+  margin: 0 0 0.4rem;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+}
+
+.hx-apps-head p {
+  margin: 0;
+  max-width: 36rem;
+}
+
+.hx-apps-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.hx-app {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.1rem;
+  border-radius: 16px;
+  border: 2px solid var(--line);
+  background: var(--paper);
+  color: var(--charcoal);
+  text-decoration: none;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.hx-app:hover,
+.hx-app:focus-visible {
+  border-color: var(--charcoal);
+  transform: translateY(-2px);
+}
+
+.hx-app-icon {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+}
+
+.hx-app-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.hx-app-name {
+  font-family: Anton, Impact, sans-serif;
+  font-size: 1.3rem;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.hx-app-tag {
+  font-size: 0.98rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.hx-app-status {
+  align-self: flex-start;
+  margin-top: 0.25rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hx-app-status--live {
+  background: var(--yellow);
+  color: var(--charcoal);
+}
+
+.hx-app-status--soon {
+  border: 2px solid currentColor;
+  color: var(--muted);
+}
+
+@media (min-width: 640px) {
+  .hx-apps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .hx-apps-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.hx-apps--light {
+  background: var(--cream);
+  color: var(--charcoal);
+}
+
+.hx-apps--light .hx-apps-head p {
+  color: var(--muted);
+}
+
+.hx-apps--dark {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.hx-apps--dark .hx-apps-head p {
+  color: rgba(244, 241, 234, 0.8);
+}
+
+.hx-apps--dark .hx-app {
+  background: var(--night);
+  border-color: rgba(244, 241, 234, 0.16);
+  color: var(--paper);
+}
+
+.hx-apps--dark .hx-app:hover,
+.hx-apps--dark .hx-app:focus-visible {
+  border-color: var(--yellow);
+}
+
+.hx-apps--dark .hx-app-tag {
+  color: rgba(244, 241, 234, 0.78);
+}
+
+.hx-apps--dark .hx-app-status--soon {
+  color: rgba(244, 241, 234, 0.78);
+}
+
+/* Coaching band: dark with a yellow button, no large green block */
+.hx-coach {
+  background: var(--night);
+  color: var(--paper);
+  border-top: 3px solid var(--yellow);
+}
+
+.hx-coach .btn-dark {
+  background: var(--yellow);
+  color: var(--charcoal);
+  border-color: var(--yellow);
+}
+
+.hx-coach .btn-dark:hover {
+  box-shadow: 0 6px 0 rgba(255, 202, 16, 0.35);
+}
+
+/* Option A: real workout footage behind the hero, darkened for reading */
+.hx-hero2--video {
+  background: var(--ink) url("/img/hero-workout-poster.jpg") center / cover no-repeat;
+}
+
+.hx-hero2-media {
+  position: absolute;
+  inset: 0;
+}
+
+.hx-hero2-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hx-hero2-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(14, 14, 12, 0.95) 0%, rgba(14, 14, 12, 0.84) 45%, rgba(14, 14, 12, 0.62) 100%);
+}
+
+@media (max-width: 899px) {
+  .hx-hero2-shade {
+    background: linear-gradient(180deg, rgba(14, 14, 12, 0.9) 0%, rgba(14, 14, 12, 0.82) 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-hero2-media {
+    display: none;
+  }
+}

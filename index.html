@@ -124,48 +124,94 @@
   </header>
 
   <div id="home-intro">
-    <section class="hx-hero" aria-labelledby="hero-heading">
-      <div class="wrap hx-hero-grid">
-        <div class="hx-hero-copy">
-          <p class="hx-eyebrow">What is A Challenge to Move?</p>
-          <h1 id="hero-heading" class="hx-hero-title"><span>Move better.</span> <span>Eat better.</span> <span class="hx-hl">Feel better.</span></h1>
-          <p class="hx-lede">A Challenge to Move is a wellness hub from Coach Salim Heyaime: guided apps, eating plans and a book that turn one small daily challenge into a habit you keep.</p>
-          <p class="hx-lede hx-lede--sub">Start with 7 minutes a day. Walk to your first 5K. Reset how you eat. Go 75 days. Pick a challenge, follow the day&rsquo;s plan, check it off, repeat.</p>
-          <div class="hx-ctas">
-            <a class="btn btn-primary btn-big" href="#programs">Find your challenge</a>
-            <a class="btn btn-ghost btn-big" href="#the-book">Get the book</a>
-          </div>
-        </div>
-        <div class="hx-hero-art" aria-hidden="true">
-          <div class="hx-stack">
-            <img class="hx-stack-icon hx-stack-icon--a" src="/icons/apps/22-day-7-minute-workout/icon.svg" width="140" height="140" alt="" decoding="async">
-            <img class="hx-stack-icon hx-stack-icon--b" src="/icons/apps/doing-a-5k/icon.svg" width="140" height="140" alt="" decoding="async">
-            <img class="hx-stack-icon hx-stack-icon--c" src="/icons/apps/whole-food-plan/icon.svg" width="140" height="140" alt="" decoding="async">
-            <img class="hx-stack-icon hx-stack-icon--d" src="/icons/apps/75-all-in/icon.svg" width="140" height="140" alt="" decoding="async">
-            <picture class="hx-stack-book">
-              <source srcset="/img/book-cover.webp" type="image/webp">
-              <img src="/img/book-cover.jpg" width="625" height="1000" alt="" decoding="async">
-            </picture>
-          </div>
-        </div>
+    <section class="hx-hero2 hx-hero2--video" aria-labelledby="hero-heading">
+      <div class="hx-hero2-media" aria-hidden="true">
+        <video class="hx-hero2-video" autoplay muted loop playsinline preload="metadata" poster="/img/hero-workout-poster.jpg" tabindex="-1">
+          <source src="/img/hero-workout.webm" type="video/webm">
+          <source src="/img/hero-workout.mp4" type="video/mp4">
+        </video>
       </div>
-
-      <nav class="wrap hx-pillars" aria-label="Explore A Challenge to Move">
-        <a class="hx-pillar" href="#move"><span class="hx-pillar-num">01</span><span class="hx-pillar-name">Move</span><span class="hx-pillar-desc">Workout and running apps</span></a>
-        <a class="hx-pillar" href="#eat"><span class="hx-pillar-num">02</span><span class="hx-pillar-name">Eat</span><span class="hx-pillar-desc">The 30-Day Whole Food Plan</span></a>
-        <a class="hx-pillar" href="#challenges"><span class="hx-pillar-num">03</span><span class="hx-pillar-name">Challenge</span><span class="hx-pillar-desc">75-day challenges</span></a>
-        <a class="hx-pillar" href="#the-book"><span class="hx-pillar-num">04</span><span class="hx-pillar-name">Read</span><span class="hx-pillar-desc">The 22-day roadmap book</span></a>
-      </nav>
+      <div class="hx-hero2-shade" aria-hidden="true"></div>
+      <div class="wrap hx-hero2-grid">
+        <div class="hx-hero2-copy">
+          <h1 id="hero-heading" class="hx-hero2-title"><span>Move better.</span> <span>Eat better.</span> <span class="hx-hl">Feel better.</span></h1>
+          <p class="hx-hero2-line">Guided apps, eating plans and a book that turn one small daily challenge into a habit you keep.</p>
+          <div class="hx-hero2-actions">
+            <a class="btn btn-primary btn-big" href="#apps">Find your challenge</a>
+            <a class="hx-hero2-link" href="#the-book">Get the book</a>
+          </div>
+        </div>
+        <a class="hx-hero2-book" href="#the-book" aria-label="Get the book, A Challenge to Move">
+          <picture>
+            <source srcset="/img/book-cover.webp" type="image/webp">
+            <img src="/img/book-cover.jpg" width="625" height="1000" alt="A Challenge to Move book cover" decoding="async">
+          </picture>
+        </a>
+      </div>
     </section>
-
-    <div class="hx-band" aria-hidden="true">
-      <div class="hx-band-inner">
-        <span>7 minutes a day</span><span class="hx-dot">&bull;</span><span>22 days</span><span class="hx-dot">&bull;</span><span>Walk to 5K</span><span class="hx-dot">&bull;</span><span>10K</span><span class="hx-dot">&bull;</span><span>30 days of whole food</span><span class="hx-dot">&bull;</span><span>75 days</span><span class="hx-dot">&bull;</span><span>No gym needed</span>
-      </div>
-    </div>
+    <script src="/js/hero-video.js"></script>
   </div>
 
   <main id="main">
+  <section class="hx-apps hx-apps--light" id="apps" aria-labelledby="apps-heading">
+    <div class="wrap">
+      <header class="hx-apps-head">
+        <h2 id="apps-heading">Apps and programs</h2>
+        <p>Pick a challenge, follow the day&rsquo;s plan, check it off, repeat.</p>
+      </header>
+      <div class="hx-apps-grid">
+          <a class="hx-app" href="#22-day-7-minute-workout">
+            <img class="hx-app-icon" src="/icons/apps/22-day-7-minute-workout/icon.svg" width="64" height="64" alt="" decoding="async" loading="lazy">
+            <span class="hx-app-body">
+              <span class="hx-app-name">22-Day / 7-Minute Workout Challenge</span>
+              <span class="hx-app-tag">Build the habit of movement with just 7 minutes a day.</span>
+              <span class="hx-app-status hx-app-status--live">Available now</span>
+            </span>
+          </a>
+          <a class="hx-app" href="#move">
+            <img class="hx-app-icon" src="/icons/apps/doing-a-5k/icon.svg" width="64" height="64" alt="" decoding="async" loading="lazy">
+            <span class="hx-app-body">
+              <span class="hx-app-name">5K and 10K plans</span>
+              <span class="hx-app-tag">Walk to your first 5K, get faster, then go 10K.</span>
+              <span class="hx-app-status hx-app-status--live">Available now</span>
+            </span>
+          </a>
+          <a class="hx-app" href="#move">
+            <img class="hx-app-icon" src="/icons/apps/5k-to-half-marathon/icon.svg" width="64" height="64" alt="" decoding="async" loading="lazy">
+            <span class="hx-app-body">
+              <span class="hx-app-name">5K to Half Marathon</span>
+              <span class="hx-app-tag">Build from 5K to 13.1 miles with structured runs, strength, and recovery.</span>
+              <span class="hx-app-status hx-app-status--soon">Coming soon</span>
+            </span>
+          </a>
+          <a class="hx-app" href="#eat">
+            <img class="hx-app-icon" src="/icons/apps/whole-food-plan/icon.svg" width="64" height="64" alt="" decoding="async" loading="lazy">
+            <span class="hx-app-body">
+              <span class="hx-app-name">30-Day Whole Food Plan</span>
+              <span class="hx-app-tag">Reset how you eat in 30 days, one simple step at a time.</span>
+              <span class="hx-app-status hx-app-status--live">Available now</span>
+            </span>
+          </a>
+          <a class="hx-app" href="#challenges">
+            <img class="hx-app-icon" src="/icons/apps/75-adaptive/icon.svg" width="64" height="64" alt="" decoding="async" loading="lazy">
+            <span class="hx-app-body">
+              <span class="hx-app-name">75 Adaptive</span>
+              <span class="hx-app-tag">Show up every day, your way.</span>
+              <span class="hx-app-status hx-app-status--soon">Coming soon</span>
+            </span>
+          </a>
+          <a class="hx-app" href="#challenges">
+            <img class="hx-app-icon" src="/icons/apps/75-all-in/icon.svg" width="64" height="64" alt="" decoding="async" loading="lazy">
+            <span class="hx-app-body">
+              <span class="hx-app-name">75 All-In</span>
+              <span class="hx-app-tag">All in. No days off.</span>
+              <span class="hx-app-status hx-app-status--soon">Coming soon</span>
+            </span>
+          </a>
+      </div>
+    </div>
+  </section>
+
     <div id="programs" class="hx-programs">
 
       <!-- MOVE -->
