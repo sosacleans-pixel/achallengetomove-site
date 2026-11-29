@@ -45,9 +45,13 @@
       <input id="fname" name="first_name" autocomplete="given-name" maxlength="60">
       <label for="email">Email</label>
       <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
+      <label class="optin" for="marketing">
+        <input id="marketing" name="marketing_opt_in" type="checkbox">
+        Email me about the challenge
+      </label>
       <p class="err" id="err" role="alert"></p>
       <button class="btn btn-primary" type="submit">Start Day 1 &rarr;</button>
-      <p class="small">Turn your sound on. By continuing you agree to hear from Coach Salim about the challenge. Unsubscribe anytime. Check with your doctor before starting any exercise program, and stop if something hurts.</p>
+      <p class="small">Turn your sound on. For adults 18 and older. Check with your doctor before starting any exercise program, and stop if something hurts. <a class="text-link" href="/privacy/">Privacy</a> and <a class="text-link" href="/health-safety/">Health and safety</a>.</p>
     </form>
   </section>
 
@@ -144,8 +148,9 @@ $('gate-form').addEventListener('submit',function(e){
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){$('err').textContent='Please enter a valid email.';$('email').focus();return;}
   $('err').textContent='';
   unlockAudio();
-  var lead={email:email,first_name:fname||null,source:'book-try-day1',page:location.pathname,referrer:document.referrer||null,user_agent:navigator.userAgent.slice(0,300)};
-  var st=store(); st.email=email; st.first_name=fname; st.pending=(st.pending||[]).concat([lead]); save(st);
+  var optin=$('marketing').checked;
+  var lead={email:email,first_name:fname||null,source:'book-try-day1',page:location.pathname,referrer:document.referrer||null,user_agent:navigator.userAgent.slice(0,300),marketing_opt_in:optin};
+  var st=store(); st.email=email; st.first_name=fname; st.marketing_opt_in=optin; st.pending=(st.pending||[]).concat([lead]); save(st);
   flushPending();
   ev('trial_signup',{method:'email_gate'});
   ev('sign_up',{method:'try_form'}); // standard GA4 event alongside trial_signup; no personal data
@@ -261,7 +266,7 @@ $('again').addEventListener('click',function(e){e.preventDefault();elapsed=base=
 
 // returning visitor: skip the gate if we already have their email
 var st0=store(); flushPending();
-if(st0.email){$('email').value=st0.email;$('fname').value=st0.first_name||'';}
+if(st0.email){$('email').value=st0.email;$('fname').value=st0.first_name||'';$('marketing').checked=!!st0.marketing_opt_in;}
 
 // Preview hooks for screenshots only: ?shot=mid | ?shot=end
 var shot=new URLSearchParams(location.search).get('shot');

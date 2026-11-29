@@ -27,6 +27,10 @@ input{width:100%;font:inherit;font-size:1.05rem;padding:.85rem 1rem;border:3px s
 input:focus{outline:3px solid var(--r);outline-offset:2px}
 .btn{width:100%;cursor:pointer;font-family:inherit}
 .small{font-size:.8rem;color:#444;margin:.75rem 0 0}
+
+.optin{display:flex;align-items:flex-start;gap:.6rem;margin:1rem 0 0;font-weight:700;text-transform:none;letter-spacing:0;font-size:.95rem;cursor:pointer;line-height:1.4}
+.optin input{width:auto;margin:.2rem 0 0;flex-shrink:0}
+.small a{font-weight:900;color:var(--r);text-decoration-thickness:2px;text-underline-offset:3px}
 .err{color:#9A1B1B;font-weight:700;min-height:1.4em;margin:.5rem 0 0;font-size:.9rem}
 .facts{display:flex;gap:.5rem;flex-wrap:wrap;margin:.75rem 0 0;padding:0;list-style:none}
 .facts li{background:var(--c);color:var(--y);font-weight:900;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;padding:.35rem .7rem;border-radius:999px}
