@@ -5,7 +5,6 @@
  */
 (function () {
   const SLUGS = {
-    "22-day-workout-app": "22-day-7-minute-workout",
     "doing-a-5k": "doing-a-5k",
     "whole-food-app": "whole-food-plan",
     "5k-to-half-marathon": "5k-to-half-marathon",
