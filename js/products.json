@@ -37,42 +37,6 @@
       ]
     },
     {
-      "id": "22-day-workout-app",
-      "homeFeatured": true,
-      "learnMoreHref": "/22-day-7-minute-workout/",
-      "catalogSection": "programs",
-      "type": "app",
-      "typeLabel": "App",
-      "title": "22-Day / 7-Minute Workout Challenge",
-      "tagline": "Build the habit of movement with just 7 minutes a day.",
-      "description": "Guided 7-minute workouts, a 22-day calendar, and built-in exercise and rest timers.",
-      "price": "Included with the paperback",
-      "note": "Comes with the paperback of A Challenge to Move. Already have the book? Open the app and sign in with your email.",
-      "status": "available",
-      "image": {
-        "svg": "/icons/logo.svg",
-        "width": 512,
-        "height": 512,
-        "alt": "22-Day / 7-Minute Workout Challenge app"
-      },
-      "actions": [
-        {
-          "kind": "link",
-          "label": "Try Day 1 free",
-          "href": "/book/try/",
-          "variant": "secondary",
-          "newTab": false
-        },
-        {
-          "kind": "link",
-          "label": "Get the book",
-          "href": "/book/",
-          "variant": "primary",
-          "newTab": false
-        }
-      ]
-    },
-    {
       "id": "whole-food-app",
       "catalogSection": "programs",
       "type": "app",
