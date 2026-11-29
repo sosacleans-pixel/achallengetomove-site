@@ -59,16 +59,16 @@
         {
           "kind": "link",
           "label": "Try Day 1 free",
-          "href": "https://book.coachsalimheyaime.com/try/",
+          "href": "/book/try/",
           "variant": "secondary",
-          "newTab": true
+          "newTab": false
         },
         {
           "kind": "link",
           "label": "Get the book",
-          "href": "https://book.coachsalimheyaime.com/",
+          "href": "/book/",
           "variant": "primary",
-          "newTab": true
+          "newTab": false
         }
       ]
     },
