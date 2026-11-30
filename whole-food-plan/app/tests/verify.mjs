@@ -175,6 +175,17 @@ async function main() {
   }
 
   const page = await chromium.launch().then((b) => b.newPage({ viewport: { width: 390, height: 844 } }));
+  // The app opens after sign-in and its content is served by wf-content, so this run signs in with a fake session and
+  // answers wf-content from WF_DATA_DIR (plan-data/whole-food in the backend repo). No network, nothing real.
+  const dataDir = process.env.WF_DATA_DIR;
+  if (!dataDir) throw new Error("Set WF_DATA_DIR to the backend repo's plan-data/whole-food folder");
+  await page.addInitScript(() => localStorage.setItem("actm-wf-auth", JSON.stringify({ access_token: "t.t.t", refresh_token: "r", expires_at: Date.now() + 3600000 })));
+  await page.route("**/functions/v1/wf-content", (route) => {
+    const file = JSON.parse(route.request().postData() || "{}").file;
+    const headers = { "access-control-allow-origin": "*", "access-control-allow-headers": "*" };
+    if (route.request().method() === "OPTIONS") return route.fulfill({ status: 204, headers });
+    route.fulfill({ status: 200, headers, contentType: "application/json", body: JSON.stringify({ ok: true, file, sha256: "x", content: JSON.parse(readFileSync(join(dataDir, `${file}.json`), "utf8")) }) });
+  });
   await track(page);
 
   const morning = "2026-06-15T08:00:00";

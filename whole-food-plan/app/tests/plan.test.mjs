@@ -5,8 +5,11 @@ import { generateMealPlan, mealName } from "../js/planGenerator.js";
 import { defaultEatSelections } from "../js/masterFood.js";
 import { formatDateLong } from "../js/storage.js";
 
-const master = JSON.parse(readFileSync(new URL("../data/master-list.json", import.meta.url)));
-for (const target of [1200, 1312, 1500, 1800, 2000, 2400]) {
+// The app content is not in the public repo. Point WF_DATA_DIR at plan-data/whole-food in the backend repo to run the plan math.
+const dataDir = process.env.WF_DATA_DIR;
+const master = dataDir ? JSON.parse(readFileSync(`${dataDir}/master-list.json`)) : null;
+if (!master) console.log("WF_DATA_DIR not set: skipping the plan math checks");
+for (const target of master ? [1200, 1312, 1500, 1800, 2000, 2400] : []) {
   const profile = { calorieTarget: target, startDate: "2026-12-01", eatSelections: defaultEatSelections(master) };
   const plan = generateMealPlan(profile, null, master);
   assert.equal(plan.version, 4);

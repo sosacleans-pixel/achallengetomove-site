@@ -10,6 +10,7 @@ import {
   reintroUnlocked,
   ensureDayLog,
 } from "./storage.js";
+import * as gate from "./gate.js";
 import { CURRENT_PLAN_VERSION } from "./planGenerator.js";
 import { estimateCalorieTarget, macroTargets, sumLogMacros } from "./calories.js";
 import { buildPersonalFoodList, ELIMINATION_GROUPS } from "./foodList.js";
@@ -105,19 +106,14 @@ function ensureMealPlan() {
   }
 }
 
-async function loadContent() {
-  const base = new URL("../data/", import.meta.url);
-  const [daysRes, foodsRes, mealsRes, masterRes] = await Promise.all([
-    fetch(new URL("days.json", base)),
-    fetch(new URL("foods.json", base)),
-    fetch(new URL("meals.json", base)),
-    fetch(new URL("master-list.json", base)),
-  ]);
-  daysData = await daysRes.json();
-  const foodsJson = await foodsRes.json();
+/* App content (guide, food database, meal data, food catalog) is not in the public site: it comes from wf-content after
+ * sign-in (see gate.js). */
+function applyContent(c) {
+  daysData = c.days;
+  const foodsJson = c.foods;
   foodsData = foodsJson.foods || foodsJson;
-  mealsData = await mealsRes.json();
-  masterListData = await masterRes.json();
+  mealsData = c.meals;
+  masterListData = c["master-list"];
 }
 
 function getEatSelections(source) {
@@ -1166,6 +1162,11 @@ function renderSettings() {
       <button type="button" class="btn btn-secondary btn-small" id="set-export">Export JSON</button>
       <button type="button" class="btn btn-secondary btn-small" id="set-reset">Reset all data</button>
     </div>
+    <div class="card">
+      <h2>Account</h2>
+      <p class="muted">The app content is stored on this device after you sign in, so it works offline. Signing out removes it from this device. Your log and answers stay.</p>
+      <button type="button" class="btn btn-secondary btn-small" id="set-signout">Sign out</button>
+    </div>
     <div class="card refund-card">
       <h2>Refunds for the 30-Day Whole Food Plan</h2>
       <p>You can request a full refund within 3 days (72 hours) of purchase by emailing <a href="mailto:coachsalimheyaime@gmail.com?subject=Refund+request">coachsalimheyaime@gmail.com</a>. After that, all sales are final. Refunds go to the original payment method.</p>
@@ -1647,6 +1648,10 @@ function bindSettings() {
     a.download = "whole-food-plan-export.json";
     a.click();
   });
+  $("#set-signout")?.addEventListener("click", () => {
+    gate.signOut();
+    location.reload();
+  });
   $("#set-reset")?.addEventListener("click", () => {
     if (confirm("Delete all app data on this device?")) {
       resetState();
@@ -1674,13 +1679,102 @@ function registerSW() {
   navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
 }
 
-async function init() {
-  await loadContent();
+const SAMPLE_URL = "/whole-food-plan/sample/";
+const INFO_URL = "/whole-food-plan/";
+const SUPPORT_EMAIL = "coachsalimheyaime@gmail.com";
+
+/* Locked screens: sign in, no active access, could not load. Nothing from the plan is shown on them. */
+function showGate(kind, { note = "" } = {}) {
+  document.body.classList.remove("route-log");
+  hideLogActionBar();
+  $("#bottom-nav").innerHTML = "";
+  const main = $("#app-main");
+  const notBought = `<p class="muted">Not bought yet? <a class="text-link" href="${INFO_URL}">See the app and buy</a> or <a class="text-link" href="${SAMPLE_URL}">read a free sample</a>.</p>`;
+  if (kind === "signin") {
+    main.innerHTML = `
+      <h1 class="page-title">Open your plan</h1>
+      <div class="card">
+        <p>The 30-Day Whole Food Plan app opens after you sign in with the email you used at checkout. We email you a sign-in link, so there is no password to remember.</p>
+        <form id="gate-form" novalidate>
+          <div class="field"><label for="gate-email">Email</label><input type="email" id="gate-email" name="email" autocomplete="email" required></div>
+          <button class="btn btn-primary btn-block" type="submit">Email me a sign-in link</button>
+        </form>
+        <p class="muted" id="gate-msg" role="status" aria-live="polite">${escapeHtml(note)}</p>
+      </div>
+      <div class="card">${notBought}</div>`;
+    $("#gate-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = $("#gate-email");
+      const msg = $("#gate-msg");
+      if (!email.value || !email.checkValidity()) { msg.textContent = "Please enter a valid email address."; email.focus(); return; }
+      msg.textContent = "Sending your sign-in link.";
+      try {
+        await gate.sendMagicLink(email.value, new URL("./", location.href).href);
+        msg.textContent = "Check your email for the sign-in link. You can close this tab.";
+      } catch (err) {
+        msg.textContent = err.message;
+      }
+    });
+  } else if (kind === "noaccess") {
+    main.innerHTML = `
+      <h1 class="page-title">No active access found</h1>
+      <div class="card">
+        <p>We could not find an active purchase of the 30-Day Whole Food Plan for this sign-in. If you bought it with a different email, sign out and sign in with that one. If you just paid, it can take a minute to show up.</p>
+        <button type="button" class="btn btn-primary btn-block" id="gate-recheck">Check again</button>
+        <button type="button" class="btn btn-secondary btn-block" id="gate-signout">Sign out</button>
+        ${notBought}
+        <p class="muted">Questions: <a class="text-link" href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a></p>
+      </div>`;
+    $("#gate-recheck").addEventListener("click", () => boot());
+    $("#gate-signout").addEventListener("click", () => { gate.signOut(); showGate("signin"); });
+  } else if (kind === "network") {
+    main.innerHTML = `
+      <h1 class="page-title">We could not load your plan</h1>
+      <div class="card">
+        <p>Check your connection and try again.</p>
+        <button type="button" class="btn btn-primary btn-block" id="gate-retry">Try again</button>
+      </div>`;
+    $("#gate-retry").addEventListener("click", () => boot());
+  } else {
+    main.innerHTML = `<h1 class="page-title">Loading your plan</h1>`;
+  }
+}
+
+let started = false;
+function start() {
+  if (started) { render(); return; }
+  started = true;
   initGroceryOrderSheet({ showToast });
   window.addEventListener("hashchange", render);
-  registerSW();
-  if (!location.hash) location.hash = "#/today";
+  if (!location.hash || location.hash.startsWith("#access_token")) location.hash = "#/today";
   render();
+}
+
+async function boot() {
+  const back = gate.consumeAuthRedirect(location.hash);
+  let note = "";
+  if (back) {
+    history.replaceState(null, "", `${location.pathname}${location.search}#/today`); // tokens never stay in the address bar
+    note = back.error || "";
+  }
+  if (!gate.hasSession()) { showGate("signin", { note }); return; }
+  showGate("loading");
+  try {
+    applyContent(await gate.loadContent({ onRevoked: () => location.reload() }));
+  } catch (e) {
+    showGate(e.code === "signin" ? "signin" : e.code === "noaccess" ? "noaccess" : "network");
+    return;
+  }
+  start();
+}
+
+async function init() {
+  registerSW();
+  // A sign-in link opened in a tab that already shows this app only changes the hash.
+  window.addEventListener("hashchange", () => {
+    if (/access_token=|error_code=/.test(location.hash)) boot();
+  });
+  await boot();
 }
 
 init();
