@@ -138,7 +138,7 @@
       "typeLabel": "App",
       "title": "75 Adaptive",
       "tagline": "Show up every day, your way.",
-      "description": "75 days of daily movement, nutrition and habit tasks flexible to your schedule. No restart if you miss a day.",
+      "description": "75 days of daily movement, nutrition and habit tasks flexible to your schedule. No restart if you miss a day. Suggested starting point.",
       "status": "coming_soon",
       "image": {
         "svg": "/icons/logo.svg",
@@ -158,8 +158,8 @@
       "type": "app",
       "typeLabel": "App",
       "title": "75 All-In",
-      "tagline": "All in. No days off.",
-      "description": "75 straight days with every daily task completed. Miss a day and you start the 75 days over.",
+      "tagline": "All in for 75 days, with one easy session every day.",
+      "description": "75 days in a row of training, eating well, water, reading and a daily check-in. Miss a day and you begin again at Day 1. Safety days never count against you.",
       "status": "coming_soon",
       "image": {
         "svg": "/icons/logo.svg",

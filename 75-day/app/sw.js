@@ -1,4 +1,4 @@
-const CACHE = "seventy-five-v3";
+const CACHE = "seventy-five-v4";
 const ASSETS = [
   "./",
   "./index.html",
@@ -12,6 +12,14 @@ const ASSETS = [
   "./js/rules.js",
   "./js/program.js",
   "./js/completion-card.js",
+  "./js/i18n.js",
+  "./js/readiness.js",
+  "./css/fonts.css",
+  "./fonts/anton-400-latin.woff2",
+  "./fonts/lato-400-latin.woff2",
+  "./fonts/lato-700-latin.woff2",
+  "./fonts/lato-900-latin.woff2",
+  "../../js/health-ack.js",
   "./manifest.webmanifest",
   "./icons/75-all-in.svg",
   "./icons/75-all-in-180.png",
@@ -37,21 +45,21 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
+// Network first, so a safety or legal update shows up on the next load. The cache is only the offline fallback.
+// Only this site's own files are handled; nothing else is requested or stored.
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   if (request.method !== "GET") return;
+  if (!request.url.startsWith(self.location.origin)) return;
   event.respondWith(
-    caches.match(request).then((cached) => {
-      const fetched = fetch(request)
-        .then((response) => {
-          if (response.ok && request.url.startsWith(self.location.origin)) {
-            const copy = response.clone();
-            caches.open(CACHE).then((cache) => cache.put(request, copy));
-          }
-          return response;
-        })
-        .catch(() => cached);
-      return cached || fetched;
-    })
+    fetch(request)
+      .then((response) => {
+        if (response.ok && response.type === "basic") {
+          const copy = response.clone();
+          caches.open(CACHE).then((cache) => cache.put(request, copy));
+        }
+        return response;
+      })
+      .catch(() => caches.match(request))
   );
 });
