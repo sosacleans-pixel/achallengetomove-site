@@ -313,7 +313,7 @@ main.app-main {
 }
 
 .progress-dot.weather::after {
-  content: "❄";
+  content: "•";
   position: absolute;
   top: -2px;
   right: -2px;
@@ -498,4 +498,123 @@ main.app-main {
 
 .commitment-card {
   border: 2px solid var(--charcoal);
+}
+
+/* Safety, readiness and legal notices */
+.notice {
+  border-left: 4px solid var(--yellow);
+  background: var(--paper);
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+  margin: 0.75rem 0;
+  font-size: 0.92rem;
+}
+
+.notice p {
+  margin: 0 0 0.4rem;
+}
+
+.notice p:last-child {
+  margin-bottom: 0;
+}
+
+.notice a,
+.card a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.safe-block {
+  border-left-color: var(--rust);
+}
+
+.ready-q legend {
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.mode-card.is-suggested {
+  border-color: var(--yellow);
+}
+
+.mode-card.is-blocked {
+  opacity: 0.8;
+}
+
+.suggested-tag {
+  display: inline-block;
+  font-family: Lato, sans-serif;
+  font-size: 0.65rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--yellow);
+  color: var(--charcoal);
+  border-radius: 999px;
+  padding: 0.1rem 0.5rem;
+  vertical-align: middle;
+}
+
+.safety-sheet {
+  margin-top: 0.75rem;
+}
+
+.safety-sheet .btn + .btn,
+.card .btn-block + .btn-block {
+  margin-top: 0.5rem;
+}
+
+details.field summary {
+  cursor: pointer;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.app-footer-links a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.link-button {
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+}
+
+.modal-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(30, 30, 30, 0.6);
+}
+
+.modal {
+  max-width: 420px;
+  width: 100%;
+  margin: 0;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+a[href^="tel:"] {
+  white-space: nowrap;
+}
+
+.ready-q {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.6rem 0.8rem 0.8rem;
+  margin-bottom: 0.75rem;
 }

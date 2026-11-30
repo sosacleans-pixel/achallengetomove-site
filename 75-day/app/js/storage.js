@@ -1,16 +1,23 @@
 import { dateKey, getClockNow, datesToEvaluate, isDateEditable, activeWorkDate, addDays } from "./dates.js";
 import { dayFullyComplete, currentStreak } from "./tasks.js";
 import { programDayIndex } from "./program.js";
+import { readinessFlags, clearReadiness, READINESS_KEY, SAFETY_KEY } from "./readiness.js";
+import { LANG_KEY_NAME } from "./i18n.js";
+import { defaultWaterMl } from "./tasks.js";
 
 export const STORAGE_KEY = "seventy-five-v1";
 
-export function defaultSettings(mode = "all-in") {
+export const HEALTH_ACK_KEY = "actm.healthAck.75-day";
+
+export function defaultSettings() {
+  // Default water target is 2.5 L (84 oz). A person whose readiness answers say a provider limits their
+  // fluids gets no default at all and sets their own number.
+  const providerLimit = readinessFlags().q4;
   return {
     units: "imperial",
-    waterTargetMl: mode === "adaptive" ? 3000 : 3785,
+    waterTargetMl: providerLimit ? null : defaultWaterMl("imperial"),
+    waterTargetUserSet: false,
     reminderTime: "07:00",
-    bodyWeightLb: null,
-    bodyWeightKg: null,
   };
 }
 
@@ -50,7 +57,7 @@ export function createState(mode, extra = {}) {
     attempts: [],
     bestStreak: 0,
     bestAllInDay: 0,
-    settings: defaultSettings(mode),
+    settings: defaultSettings(),
     adaptive: mode === "adaptive" ? defaultAdaptive() : null,
     days: {},
     pendingRestart: null,
@@ -66,6 +73,18 @@ function migrate(state) {
     state.journey.onboardingComplete = true;
   }
   if (!state.attemptNumber) state.attemptNumber = 1;
+  // Old versions set a weight-based default of about 3 to 3.8 L. Move those defaults to 2.5 L (84 oz),
+  // and cap anything above 4 L. A target the person chose themselves is kept as is.
+  if (state.settings) {
+    const s = state.settings;
+    const providerLimit = readinessFlags().q4;
+    if (!s.waterTargetUserSet && [3785, 3700, 3000].includes(s.waterTargetMl)) {
+      s.waterTargetMl = providerLimit ? null : defaultWaterMl(s.units === "metric" ? "metric" : "imperial");
+    }
+    if (typeof s.waterTargetMl === "number" && s.waterTargetMl > 4000 && !providerLimit) s.waterTargetMl = 4000;
+    delete s.bodyWeightLb;
+    delete s.bodyWeightKg;
+  }
   if (state.mode === "adaptive" && state.adaptive) {
     if (state.adaptive.workoutMinutes === 30 && !state.journey.onboardingComplete) {
       Object.assign(state.adaptive, defaultAdaptive());
@@ -90,6 +109,50 @@ export function saveState(state) {
 
 export function resetState() {
   localStorage.removeItem(STORAGE_KEY);
+}
+
+/** Remove everything this app keeps in localStorage on this device: the state, the readiness answers,
+    the All-In block, the language choice and the health acknowledgement. Photos are removed
+    separately (IndexedDB, see photos.js deleteAllPhotos). */
+export function resetAllLocalData() {
+  for (const k of [STORAGE_KEY, READINESS_KEY, SAFETY_KEY, LANG_KEY_NAME, HEALTH_ACK_KEY]) {
+    try {
+      localStorage.removeItem(k);
+    } catch {}
+  }
+  clearReadiness();
+}
+
+/** Every photo id the state points at. */
+export function photoIdsInState(state, { dayZero = true } = {}) {
+  const ids = [];
+  for (const d of Object.values(state?.days || {})) if (d?.photoThumbId) ids.push(d.photoThumbId);
+  if (dayZero) for (const id of Object.values(state?.journey?.day0?.photos || {})) if (id) ids.push(id);
+  return ids;
+}
+
+/** Forget the photo references (after the photos themselves are deleted). */
+export function clearPhotoRefs(state) {
+  const days = {};
+  for (const [k, d] of Object.entries(state.days || {})) {
+    const { photoThumbId, ...rest } = d;
+    days[k] = rest;
+  }
+  const j = state.journey || defaultJourney();
+  const day0 = j.day0 ? { ...j.day0, photos: {} } : j.day0;
+  const attempts = (state.attempts || []).map(({ photoIds, ...rest }) => rest);
+  return { ...state, days, attempts, journey: { ...j, day0 } };
+}
+
+/** Restart pattern: after the 3rd restart, or 2 restarts within 14 days, we show a gentle check-in. */
+export function restartPatternCheck(state) {
+  const ended = (state.attempts || []).filter((a) => a.mode === "all-in" && a.endedAt);
+  if (ended.length >= 3) return true;
+  if (ended.length >= 2) {
+    const last = ended.slice(-2).map((a) => new Date(a.endedAt).getTime());
+    if (last.every((n) => Number.isFinite(n)) && Math.abs(last[1] - last[0]) <= 14 * 86400000) return true;
+  }
+  return false;
 }
 
 export function exportStateJson() {
@@ -136,10 +199,6 @@ export function triggerRestart(state, failedDate, reason) {
       failedDate,
       daysReached,
       reason,
-      message:
-        reason === "honesty"
-          ? "Honesty matters in All-In. Today counts as incomplete. Restart at Day 1 when you are ready."
-          : "A missed day means a fresh start. You have learned something. Ready when you are.",
     },
   };
 }
@@ -199,13 +258,30 @@ export function switchToAllIn(state) {
     attemptNumber: (state.attemptNumber || 1),
     startDate: today,
     currentAttemptStart: today,
+    // Starting All-In always goes through the intro, the rules and safety text, and the commitment step.
     journey: {
       ...defaultJourney(),
-      onboardingComplete: true,
       myWhy: state.journey?.myWhy || "",
-      committedAt: getClockNow().toISOString(),
+      day0: state.journey?.day0 || null,
     },
   });
+}
+
+/** Start 75 Adaptive from an existing state, keeping the attempt history and settings. */
+export function switchToAdaptive(state, adaptive) {
+  const today = dateKey(getClockNow());
+  const s = createState("adaptive", {
+    settings: { ...state.settings },
+    attempts: state.attempts || [],
+    bestStreak: state.bestStreak || 0,
+    bestAllInDay: state.bestAllInDay || 0,
+    attemptNumber: state.attemptNumber || 1,
+    startDate: today,
+    currentAttemptStart: today,
+    adaptive,
+    journey: { ...defaultJourney(), myWhy: state.journey?.myWhy || "", day0: state.journey?.day0 || null },
+  });
+  return s;
 }
 
 export function updateJourney(state, patch) {
@@ -275,7 +351,7 @@ export function updateCheckin(state, key, patch) {
 export function setPhotoRef(state, key, thumbId) {
   const next = { ...state, days: { ...state.days } };
   const day = ensureDay(next, key);
-  next.days[key] = { ...day, photoThumbId: thumbId, tasks: { ...day.tasks, photo: true } };
+  next.days[key] = { ...day, photoThumbId: thumbId };
   return next;
 }
 
@@ -310,6 +386,37 @@ export function updateSettings(state, patch) {
 
 export function updateAdaptive(state, patch) {
   return { ...state, adaptive: { ...state.adaptive, ...patch } };
+}
+
+/** Safety day: the tasks listed count as done for this day and the day never restarts the attempt. */
+export function setSafetyDay(state, key, taskIds) {
+  const next = { ...state, days: { ...state.days } };
+  const day = ensureDay(next, key);
+  const ids = [...new Set(taskIds || [])];
+  next.days[key] = {
+    ...day,
+    safetyTasks: ids,
+    safetyDay: ids.length > 0,
+    safetyAt: ids.length ? getClockNow().toISOString() : null,
+  };
+  return next;
+}
+
+/** Safety days in the 7 days up to and including key. */
+export function safetyDaysInWeek(state, key) {
+  let n = 0;
+  for (let i = 0; i < 7; i++) {
+    const d = state.days?.[addDays(key, -i)];
+    if (d?.safetyDay) n++;
+  }
+  return n;
+}
+
+export function updateSleep(state, key, hours) {
+  const next = { ...state, days: { ...state.days } };
+  const day = ensureDay(next, key);
+  next.days[key] = { ...day, sleepHours: hours };
+  return next;
 }
 
 export function setWeatherException(state, key, enabled) {

@@ -5,14 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex">
   <title>75-Day Challenge | A Challenge to Move</title>
-  <meta name="description" content="75 All-In or 75 Adaptive: your on-device wellness challenge from Coach Salim Heyaime.">
+  <meta name="description" content="75 All-In or 75 Adaptive: your on-device habit challenge, created by Coach Salim Heyaime.">
   <meta name="theme-color" content="#1E1E1E">
   <link rel="icon" id="app-favicon" href="./icons/75-all-in.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" id="app-apple-icon" href="./icons/75-all-in-180.png">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Lato:wght@400;700;900&display=swap">
+  <link rel="preload" href="./fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/fonts.css">
   <link rel="stylesheet" href="./css/app.css">
 </head>
 <body>
@@ -33,7 +32,15 @@
   <nav id="bottom-nav" class="bottom-nav hidden" aria-label="Main"></nav>
   <footer class="app-footer">
     <p>&copy; 2026 Coach Salim Heyaime LLC · Not medical advice.</p>
+    <p class="app-footer-links">
+      <a href="/health-safety/" target="_blank" rel="noopener">Health and safety</a> ·
+      <a href="/purchase-terms/" target="_blank" rel="noopener">Purchase terms</a> ·
+      <a href="/privacy/" target="_blank" rel="noopener">Privacy</a> ·
+      <a href="/privacy/consumer-health-data/" target="_blank" rel="noopener">Consumer health data privacy</a>
+    </p>
+    <p><button type="button" class="link-button" id="lang-toggle">Español</button></p>
   </footer>
+  <script src="../../js/health-ack.js" data-app="75-day"></script>
   <script type="module" src="./js/app.js"></script>
 </body>
 </html>
