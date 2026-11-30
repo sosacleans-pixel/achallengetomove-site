@@ -12,5 +12,6 @@ export ACTM_BASE="${ACTM_BASE:-http://127.0.0.1:$port/75-day/app/}"
 srv=$!
 trap 'kill $srv 2>/dev/null || true' EXIT
 sleep 1
+python3 "$here/t_pages.py"
 python3 "$here/mkgeo.py"
 python3 "$here/t_main.py"

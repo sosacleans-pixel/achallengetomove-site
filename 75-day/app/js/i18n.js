@@ -231,6 +231,11 @@ export const STR = {
 
   /* ---------- Restart ---------- */
   restart_title: { en: "New attempt", es: "Nuevo intento" },
+  late_safety_q: {
+    en: "Was this day missed because you were sick or injured, had warning signs, it wasn't safe, or a healthcare provider told you to rest? Mark it as a Safety day and your attempt continues.",
+    es: "¿No completaste este día porque estabas enfermo o lesionado, tuviste señales de alerta, no era seguro o un profesional de la salud te indicó descansar? Márcalo como Día de seguridad y tu intento continúa.",
+  },
+  late_safety_btn: { en: "Mark it as a Safety day", es: "Marcarlo como Día de seguridad" },
   restart_body: {
     en: "Day {n} wasn't complete, so this attempt ends here. That's information, not failure. Your best streak ({best}) and your attempt history are saved. Begin again whenever you're ready: today, after a rest, or in 75 Adaptive.",
     es: "El Día {n} no se completó, así que este intento termina aquí. Es información, no un fracaso. Tu mejor racha ({best}) y tu historial de intentos se guardan. Vuelve a empezar cuando estés listo: hoy, después de descansar o en 75 Adaptive.",
