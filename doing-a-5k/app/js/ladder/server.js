@@ -5,12 +5,14 @@
  * in this browser's storage. fetch and storage are injectable for tests. */
 import { SERVER } from "./config.js";
 import { grantPurchase } from "./engine.js";
+import { fetchRetry } from "./net.js";
 
 const AUTH_KEY = "actm-ladder-auth";
 let io = {
   fetch: (...a) => globalThis.fetch(...a),
   store: () => globalThis.localStorage,
   now: () => Date.now(),
+  sleep: undefined, // tests pass a no-wait sleep
 };
 export function _setIO(x) { io = { ...io, ...x }; }
 
@@ -27,7 +29,63 @@ function setSession(s) {
   if (s) io.store().setItem(AUTH_KEY, JSON.stringify(s));
   else io.store().removeItem(AUTH_KEY);
 }
-export function signOut() { setSession(null); }
+export function signOut() { setSession(null); clearPlanCache(); }
+
+/* ---------- paid plan files ----------
+ * The session files of a level are not public. After sign-in the function ladder-plan returns the file for a level and
+ * days a week only to a user with an active paid entitlement. The file is kept in this browser's own storage so a
+ * session works offline (outdoors); it is never put in the service worker cache and is removed on sign-out. */
+const PLAN_PREFIX = "actm-ladder-plan:";
+export function readPlanCache(key) {
+  try { return JSON.parse(io.store().getItem(PLAN_PREFIX + key) || "null"); } catch { return null; }
+}
+const PLAN_INDEX = "actm-ladder-plan-index";
+const planKeys = () => { try { return JSON.parse(io.store().getItem(PLAN_INDEX) || "[]"); } catch { return []; } };
+function writePlanCache(key, plan, sha256) {
+  try {
+    io.store().setItem(PLAN_PREFIX + key, JSON.stringify({ t: io.now(), sha256, plan }));
+    io.store().setItem(PLAN_INDEX, JSON.stringify([...new Set([...planKeys(), key])]));
+  } catch { /* storage full: still works online */ }
+}
+export function dropPlanCache(key) {
+  try {
+    io.store().removeItem(PLAN_PREFIX + key);
+    io.store().setItem(PLAN_INDEX, JSON.stringify(planKeys().filter((k) => k !== key)));
+  } catch { /* ignore */ }
+}
+export function clearPlanCache() {
+  try {
+    const st = io.store();
+    const scanned = typeof st.key === "function" && typeof st.length === "number" ? Array.from({ length: st.length }, (_, i) => st.key(i)).filter((k) => k && k.startsWith(PLAN_PREFIX)).map((k) => k.slice(PLAN_PREFIX.length)) : [];
+    for (const k of new Set([...planKeys(), ...scanned])) st.removeItem(PLAN_PREFIX + k);
+    st.removeItem(PLAN_INDEX);
+  } catch { /* ignore */ }
+}
+/* Resolves with the plan file, or rejects with code "signin" (not signed in), "noaccess" (403), "network" or "server". */
+export async function fetchPlan(levelId, days) {
+  const t = await token();
+  if (!t) throw Object.assign(new Error("Sign in first."), { code: "signin" });
+  let r;
+  try {
+    r = await fetchRetry(
+      () => io.fetch(fnUrl("ladder-plan"), {
+        method: "POST",
+        headers: { apikey: SERVER.supabaseAnonKey, Authorization: `Bearer ${t}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ level_id: levelId, days_per_week: days }),
+        cache: "no-store",
+      }),
+      { sleep: io.sleep }
+    );
+  } catch {
+    throw Object.assign(new Error("Could not reach the server."), { code: "network" });
+  }
+  if (r.status === 401) { throw Object.assign(new Error("Sign in first."), { code: "signin", status: 401 }); }
+  if (r.status === 403) { dropPlanCache(`${levelId}-${days}x`); throw Object.assign(new Error("No active access to this level."), { code: "noaccess", status: 403 }); }
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.ok || !j.plan) throw Object.assign(new Error(j.error || `Request failed (${r.status})`), { code: r.status >= 500 ? "network" : "server", status: r.status });
+  writePlanCache(`${levelId}-${days}x`, j.plan, j.sha256);
+  return j.plan;
+}
 
 /* Supabase sends the magic link; the user comes back to redirectTo with #access_token=...&refresh_token=... */
 export async function sendMagicLink(email, redirectTo) {

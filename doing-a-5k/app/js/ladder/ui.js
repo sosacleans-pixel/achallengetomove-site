@@ -13,6 +13,7 @@ import { CHECKOUT, buyTrustHtml, disclosureFor, isPreviewCheckout, previewAllowe
 import { createGift, getGift, updateGift, giftStatus, canRefund, redeemable, markRedeemed, giftReminderDates, giftReminderEmail } from "./gifts.js";
 import { t as copy } from "./copy.js";
 import * as server from "./server.js";
+import { fetchRetry } from "./net.js";
 import { NAMES, TIMER_CAPS } from "./config.js";
 
 const E2E = new URLSearchParams(location.search).has("e2e");
@@ -31,16 +32,70 @@ function setL(next) {
   saveLadder(L);
 }
 
+/* Public outlines: level facts, week by week structure and spacing flags, no sessions or steps. The paid session
+ * files come from the ladder-plan function (see ensurePaidPlans). Loads retry on a one-off 5xx or a dropped connection. */
+async function getJson(url) {
+  const r = await fetchRetry(() => fetch(url));
+  if (!r.ok) throw new Error(`Could not load ${url} (${r.status})`);
+  return r.json();
+}
 async function loadLevels() {
   if (LEVELS) return LEVELS;
-  const index = await fetch("./data/ladder/index.json").then((r) => r.json());
+  const index = await getJson("./data/outline/index.json");
   applyIndex(index);
   const entries = await Promise.all(
-    index.files.map((f) => fetch(`./data/ladder/${f.file}`).then((r) => r.json()).then((j) => [`${j.id}-${j.daysPerWeek}x`, j]))
+    index.files.map((f) => getJson(`./data/outline/${f.file}`).then((j) => [`${j.id}-${j.daysPerWeek}x`, j]))
   );
   LEVELS = Object.fromEntries(entries);
   applyLevels(LEVELS);
   return LEVELS;
+}
+
+/* A level file is "full" once it has the sessions (the outline has none). */
+const isFull = (f) => Array.isArray(f?.slots) && Array.isArray(f.slots[0]?.steps);
+const PLAN_REFRESH_MS = 24 * 60 * 60 * 1000;
+function mergePlan(key, plan) {
+  LEVELS[key] = plan;
+  applyLevels(LEVELS);
+}
+/* Makes sure the full plan for the active level and days a week is loaded: from this device's stored copy, else from
+ * the function (sign-in needed). A stored copy older than a day is re-checked in the background; a "no access"
+ * answer removes it. Returns { ok: true } or { ok: false, reason: "signin" | "noaccess" | "network" }. */
+async function ensurePaidPlans() {
+  const id = L.activeLevel;
+  if (!id || !currentRun(L, id)) return { ok: true };
+  const days = dpw(L);
+  const key = `${id}-${days}x`;
+  if (isFull(LEVELS[key])) return { ok: true };
+  const cached = server.readPlanCache(key);
+  if (cached && isFull(cached.plan)) {
+    mergePlan(key, cached.plan);
+    if (server.serverEnabled() && Date.now() - (cached.t || 0) > PLAN_REFRESH_MS) {
+      server.fetchPlan(id, days).then((fresh) => { if (isFull(fresh) && !session) mergePlan(key, fresh); }).catch(() => {});
+    }
+    return { ok: true };
+  }
+  if (!server.serverEnabled()) return { ok: false, reason: "network" };
+  try {
+    const plan = await server.fetchPlan(id, days);
+    if (!isFull(plan)) return { ok: false, reason: "network" };
+    mergePlan(key, plan);
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, reason: e.code === "signin" ? "signin" : e.code === "noaccess" ? "noaccess" : "network" };
+  }
+}
+const NEEDS_PLAN = new Set(["l-today", "l-plan", "l-session", "l-done"]);
+function planUnavailable(reason) {
+  const body = {
+    signin: `<h2>Sign in to load your plan</h2><p>Your sessions are stored securely and load after you sign in. Use the email you used at checkout.</p>
+      <a class="btn btn-primary btn-block" href="#l-signin?next=${encodeURIComponent(location.hash.slice(1) || "l-today")}">Sign in</a>`,
+    noaccess: `<h2>No active access found</h2><p>We could not find active access to this level for your account. If you bought it with a different email, sign in with that one. Questions: <a class="text-link" href="mailto:coachsalimheyaime@gmail.com">coachsalimheyaime@gmail.com</a>.</p>
+      <a class="btn btn-primary btn-block" href="#l-start">Back to start</a>`,
+    network: `<h2>We could not load your plan</h2><p>Check your connection and try again.</p>
+      <button class="btn btn-primary btn-block" type="button" data-plan-retry>Try again</button>`,
+  }[reason] || "";
+  return shell(`<div class="card ladder-card" id="plan-locked">${body}</div>`, { title: "Your plan", nav: false });
 }
 
 const lvl = (levelId, days) => levelData(L, levelId, LEVELS, days);
@@ -1445,6 +1500,16 @@ export async function render(hashName) {
   if (NEEDS_RUN.has(view) && !(L.activeLevel && currentRun(L, L.activeLevel))) { location.hash = "l-start"; return; }
   if (["l-today", "l-plan", "l-progress", "l-settings"].includes(view) && !L.settings?.setupDone) { location.hash = "l-setup"; return; }
   if (view === "l-days" && params().get("change") === "1" && !(L.activeLevel && currentRun(L, L.activeLevel))) { location.hash = "l-start"; return; }
+  if (NEEDS_PLAN.has(view)) {
+    const plan = await ensurePaidPlans();
+    if (!plan.ok) {
+      root.innerHTML = planUnavailable(plan.reason);
+      bindNav();
+      $("[data-plan-retry]")?.addEventListener("click", () => render(hashName));
+      window.scrollTo(0, 0);
+      return;
+    }
+  }
   const [r, b] = VIEWS[view] || VIEWS["l-start"];
   const html = r();
   if (!html) return;

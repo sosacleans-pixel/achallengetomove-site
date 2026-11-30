@@ -1,7 +1,7 @@
 {
   "displayNameNote": "App names, prices, access length and timer caps come from js/ladder/config.js (Salim's picks, Nov 22, 2026, 8:38 PM MT). The 10K level never carries the 5K house name.",
   "version": "v6",
-  "status": "Preview build. Nothing live until launch.",
+  "status": "Live. Paid session files are served by the ladder-plan function, not from this folder.",
   "levels": [
     {
       "id": "walk-to-5k",

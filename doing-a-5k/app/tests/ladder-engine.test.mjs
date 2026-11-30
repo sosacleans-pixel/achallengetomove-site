@@ -11,7 +11,7 @@ import { NAME_SCHEMES, NAMES, ACCESS_WEEKS_BY_DAYS, PLAN_WEEKS_BY_DAYS, TIMER_CA
 import { COPY, t as tc } from "../js/ladder/copy.js";
 
 const here = fileURLToPath(new URL(".", import.meta.url));
-const dataDir = join(here, "../data/ladder");
+const dataDir = process.env.LADDER_PLAN_DIR || join(here, "../data/outline"); // full plan files live in the private backend repo (plan-data/ladder); set LADDER_PLAN_DIR to run these with them
 const index = JSON.parse(readFileSync(join(dataDir, "index.json")));
 E.applyIndex(index);
 const LEVELS = Object.fromEntries(index.files.map((f) => { const j = JSON.parse(readFileSync(join(dataDir, f.file))); return [`${j.id}-${j.daysPerWeek}x`, j]; }));
@@ -291,7 +291,7 @@ assert.equal(E.windowStatus(fz, "5k-faster", addDays(D0, 45)).status, "finished"
   assert.equal(tc("cap60"), "Great work, that's 60 minutes on your feet. Log it as done, or edit your time if you finished.");
   assert.equal(COPY.es.cap60, "Buen trabajo, son 60 minutos en movimiento. Regístralo como hecho, o edita tu tiempo si ya terminaste.");
   for (const d of [2, 3, 4, 5]) {
-    const w = JSON.parse(readFileSync(join(here, `../data/ladder/walk-to-5k-${d}x.json`), "utf8"));
+    const w = JSON.parse(readFileSync(join(dataDir, `walk-to-5k-${d}x.json`), "utf8"));
     const opens = w.slots.flatMap((x) => x.steps.filter((st) => st.type === "5k-open").map((st) => [x, st]));
     assert.equal(opens.length, 2);
     for (const [x, st] of opens) { assert.equal(st.durationSeconds, 3600); assert.match(x.summary, /auto-stops 60:00/); }
