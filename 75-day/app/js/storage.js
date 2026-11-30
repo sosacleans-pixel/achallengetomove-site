@@ -1,5 +1,5 @@
-import { dateKey, getClockNow, datesToEvaluate, isDateEditable, activeWorkDate, addDays } from "./dates.js";
-import { dayFullyComplete, currentStreak } from "./tasks.js";
+import { dateKey, getClockNow, datesToEvaluate, isDateEditable, activeWorkDate, addDays, daysBetween } from "./dates.js";
+import { dayFullyComplete, currentStreak, taskListForMode, taskCompletion } from "./tasks.js";
 import { programDayIndex } from "./program.js";
 import { readinessFlags, clearReadiness, READINESS_KEY, SAFETY_KEY } from "./readiness.js";
 import { LANG_KEY_NAME } from "./i18n.js";
@@ -203,6 +203,38 @@ export function triggerRestart(state, failedDate, reason) {
   };
 }
 
+/** A missed day can still become a Safety day for this many days after it was missed. */
+export const LATE_SAFETY_DAYS = 3;
+
+/** True when a pending restart came from a day that is no more than 3 days old. */
+export function canLateSafetyDay(state, now = getClockNow()) {
+  const p = state?.pendingRestart;
+  if (!p?.failedDate) return false;
+  const age = daysBetween(p.failedDate, dateKey(now));
+  return age >= 0 && age <= LATE_SAFETY_DAYS;
+}
+
+/**
+ * Turn the missed day into a Safety day and cancel the pending restart.
+ * The ended attempt is removed from the history, and the day counts toward the Safety days in 7 nudge like any other.
+ */
+export function applyLateSafetyDay(state, now = getClockNow()) {
+  if (!canLateSafetyDay(state, now)) return state;
+  const key = state.pendingRestart.failedDate;
+  const attempts = [...(state.attempts || [])];
+  const last = attempts[attempts.length - 1];
+  if (last && last.endDate === key) attempts.pop();
+  const bestAllInDay = attempts
+    .filter((a) => a.mode === "all-in")
+    .reduce((m, a) => Math.max(m, a.daysReached || 0), 0);
+  let next = { ...state, attempts, bestAllInDay, pendingRestart: null };
+  const all = taskListForMode(state.mode).map((tk) => tk.id);
+  const open = all.filter((id) => !taskCompletion(next, key, id));
+  next = setSafetyDay(next, key, open.length ? open : all);
+  next.days[key] = { ...next.days[key], dayClosed: true, evaluated: true, complete: true };
+  return next;
+}
+
 /** Process locked days for All-In restarts. */
 export function processDayLocks(state, now = getClockNow()) {
   if (!state || state.mode !== "all-in" || state.pendingRestart) return state;
@@ -217,7 +249,8 @@ export function processDayLocks(state, now = getClockNow()) {
     if (next.days[k]?.evaluated) continue;
     ensureDay(next, k);
     const tasksOk = dayFullyComplete(next, k);
-    const closed = !!next.days[k].dayClosed;
+    // A Safety day never ends an attempt, even if the day was not closed.
+    const closed = !!next.days[k].dayClosed || !!next.days[k].safetyDay;
     const complete = tasksOk && closed;
     next.days[k] = { ...next.days[k], evaluated: true, complete };
     if (!complete) {

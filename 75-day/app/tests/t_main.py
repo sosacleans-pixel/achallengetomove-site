@@ -142,6 +142,35 @@ with sync_playwright() as p:
     check("D9 pattern check not shown after the first restart", pg.locator("#restart-pattern").count() == 0)
     check("old message removed", "Honesty matters in All-In" not in tx and "Fresh start" not in tx)
     pg.screenshot(path=OUT + "/s-restart.png", full_page=True)
+    # F6: a late Safety day for a missed day up to 3 days old
+    tx = text(pg)
+    check("F6 late Safety day option shown first", pg.locator("#late-safety").count() == 1 and "Was this day missed because you were sick or injured, had warning signs, it wasn't safe, or a healthcare provider told you to rest? Mark it as a Safety day and your attempt continues." in tx and "Mark it as a Safety day" in tx)
+    check("F6 option sits above the other buttons", pg.evaluate("document.querySelector('#late-safety').compareDocumentPosition(document.querySelector('#confirm-restart')) & Node.DOCUMENT_POSITION_FOLLOWING") > 0)
+    pg.screenshot(path=OUT + "/s-restart-late-safety.png", full_page=True)
+    snapshot = state(pg)
+    set_now(pg, "2026-12-06T11:00:00")
+    check("F6 option hidden when the missed day is older than 3 days", pg.locator("#late-safety").count() == 0 and pg.locator("#confirm-restart").count() == 1)
+    set_now(pg, "2026-12-05T11:00:00")
+    check("F6 option still shown at exactly 3 days", pg.locator("#late-safety").count() == 1)
+    set_now(pg, "2026-12-03T11:00:00")
+    pg.click("#late-safety"); pg.wait_for_selector("#task-tiles, #day-complete-continue, .page-title", timeout=5000); pg.wait_for_timeout(300)
+    st = state(pg)
+    d2 = st["days"]["2026-12-02"]
+    check("F6 restart cancelled, same attempt continues", st.get("pendingRestart") is None and st["attemptNumber"] == 1 and len(st.get("attempts", [])) == 0, json.dumps(st.get("attempts")))
+    check("F6 missed day logged as a Safety day", d2["safetyDay"] is True and len(d2["safetyTasks"]) >= 1 and d2.get("complete") is True)
+    check("F6 counts toward the Safety days in 7 nudge", pg.evaluate("(s) => { let n = 0; for (const k of Object.keys(s.days)) if (s.days[k].safetyDay) n++; return n; }", st) >= 2)
+    check("F6 no restart screen after", pg.locator("#restart-screen").count() == 0)
+    unclosed = pg.evaluate("""async (s) => {
+      const m = await import('./js/storage.js');
+      const st = JSON.parse(JSON.stringify(s)); st.pendingRestart = null; st.attempts = [];
+      st.days['2026-12-02'] = { tasks: {}, workouts: [], safetyDay: true, safetyTasks: ['workouts','nutrition','alcohol','water','reading','checkin'] };
+      const out = m.processDayLocks(st, new Date('2026-12-03T11:00:00'));
+      return { pending: out.pendingRestart, complete: out.days['2026-12-02'].complete };
+    }""", snapshot)
+    check("F6 a Safety day that was not closed never restarts the attempt", unclosed["pending"] is None and unclosed["complete"] is True, json.dumps(unclosed))
+    # restore the pending restart to continue the original flow
+    pg.evaluate("(s) => localStorage.setItem('seventy-five-v1', JSON.stringify(s))", snapshot)
+    pg.reload(); pg.wait_for_selector("#restart-screen")
     pg.click("#restart-rest"); pg.wait_for_selector("#restart-rest")
     check("Rest first note", "Nothing is counting down" in text(pg))
     check("still pending after rest first", state(pg)["pendingRestart"] is not None)

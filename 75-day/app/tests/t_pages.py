@@ -1,0 +1,36 @@
+"""Static checks for the 75-Day product pages, terms and policy pages (no browser). Reads the repo files."""
+import json, os, re, sys
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+FAILS = []
+def rd(p): return open(os.path.join(ROOT, p), encoding="utf-8").read()
+def check(name, cond):
+    print(("PASS " if cond else "FAIL ") + name)
+    if not cond: FAILS.append(name)
+
+terms, allin, adapt = rd("purchase-terms/index.html"), rd("75-all-in/index.html"), rd("75-adaptive/index.html")
+chd, priv, man, sw = rd("privacy/consumer-health-data/index.html"), rd("privacy/index.html"), json.loads(rd("75-day/app/manifest.webmanifest")), rd("75-day/app/sw.js")
+
+check("F1 EN switch line", "You can switch between tracks at any time at no charge, except that 75 All-In is not available on a device where your readiness answers show it isn't a good fit." in terms)
+check("F1 ES switch line", "Puedes cambiar de opción en cualquier momento sin costo, salvo que 75 All-In no está disponible en un dispositivo donde tus respuestas de preparación indiquen que no es una buena opción." in terms)
+check("F2 EN language line in terms after Your data", re.search(r"<strong>Your data\.</strong>.*?</p>\s*<p><strong>Language\.</strong> The 75-Day app is in English\. Its health and safety, readiness, privacy and legal screens are also in Spanish\.</p>", terms, re.S) is not None)
+check("F2 ES language line in terms after Tus datos", re.search(r"<strong>Tus datos\.</strong>.*?</p>\s*<p><strong>Idioma\.</strong> La app de 75 días está en inglés\. Sus pantallas de salud y seguridad, de preparación, de privacidad y legales también están en español\.</p>", terms, re.S) is not None)
+for n, h in (("all-in", allin), ("adaptive", adapt)):
+    check(f"F2 {n} disclaimer has EN and ES language sentence", "The 75-Day app is in English. Its health and safety, readiness, privacy and legal screens are also in Spanish. <span lang=\"es\">La app de 75 días está en inglés." in h)
+    check(f"F5 {n} no full-commitment wording", not re.search(r"full[- ]commitment", h, re.I))
+    check(f"{n} no checkout link, still coming soon", "buy.stripe" not in h and "stripe" not in h.lower() and "Coming soon" in h)
+check("F5 all-in title, og, twitter", allin.count("A Challenge to Move: 75 All-In | Structured 75-Day Habit Challenge App") == 3)
+check("F5 all-in h1", "<h1>75 All-In: A Structured 75-Day Habit Challenge</h1>" in allin)
+check("F5 adaptive title, og, twitter", adapt.count("A Challenge to Move: 75 Adaptive | Flexible 75-Day Habit Challenge App") == 3)
+check("F5 adaptive line", 'Want a stricter daily structure? See <a class="text-link" href="/75-all-in/">75 All-In</a>.' in adapt)
+check("F5 manifest name and short name", man["name"] == "A Challenge to Move: 75-Day app" and man["short_name"] == "75 Day")
+check("F3 CHD single date", "Updated: November 30, 2026." in chd and "November 29, 2026" not in chd)
+check("F4 ES companion apps paragraph and same-meaning line", "Las apps de 75 días (75 Adaptive y 75 All-In) también guardan" in priv and re.search(r'es-75-privacy.*?tienen el mismo significado', priv, re.S) is not None)
+check("terms still say not on sale yet", "These apps are not on sale yet." in terms and "Estas apps todavía no están a la venta." in terms)
+check("service worker cache bumped", "seventy-five-v5" in sw)
+banned = ["75 " + "hard", "75" + "hard", "fris" + "ella", "1st " + "phorm", "no days off", "non-negotiable"]
+for rel in ("75-all-in/index.html", "75-adaptive/index.html", "purchase-terms/index.html", "privacy/index.html", "privacy/consumer-health-data/index.html", "index.html", "js/products.json"):
+    t = rd(rel).lower()
+    check(f"no banned words in {rel}", not any(b in t for b in banned))
+    check(f"no em or en dashes in {rel}", "\u2013" not in t and "\u2014" not in t)
+print("\nFAILS:", FAILS)
+sys.exit(1 if FAILS else 0)

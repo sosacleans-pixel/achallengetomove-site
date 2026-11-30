@@ -30,6 +30,8 @@ import {
   clearPhotoRefs,
   restartPatternCheck,
   setSafetyDay,
+  canLateSafetyDay,
+  applyLateSafetyDay,
   safetyDaysInWeek,
   updateSleep,
   switchToAdaptive,
@@ -1568,6 +1570,7 @@ function bindSettings() {
 function renderRestart() {
   const p = state.pendingRestart;
   const n = p?.daysReached || 0;
+  const late = canLateSafetyDay(state);
   if (restRequested) {
     return `
       <div class="card restart-panel" id="restart-rest">
@@ -1582,8 +1585,9 @@ function renderRestart() {
       <h1 class="page-title">${E("restart_title")}</h1>
       <p>${E("restart_body", { n, best: state.bestStreak || 0 })}</p>
       <p class="muted">Attempt ${state.attemptNumber || 1} ended at Day ${n}. Best streak: ${state.bestStreak || 0}.</p>
+      ${late ? `<div class="notice" id="late-safety-block"><p>${E("late_safety_q")}</p><button type="button" class="btn btn-primary btn-block" id="late-safety">${E("late_safety_btn")}</button></div>` : ""}
       ${restartPatternCheck(state) ? `<div class="notice" id="restart-pattern"><p>${R("restart_pattern")}</p></div>` : ""}
-      <button type="button" class="btn btn-primary btn-block" id="confirm-restart">${E("restart_begin")}</button>
+      <button type="button" class="btn ${late ? "btn-secondary" : "btn-primary"} btn-block" id="confirm-restart">${E("restart_begin")}</button>
       <button type="button" class="btn btn-secondary btn-block" id="restart-adaptive">${E("restart_switch")}</button>
       <button type="button" class="btn btn-secondary btn-block" id="restart-rest">${E("restart_rest")}</button>
       <p class="muted small">${E("same_meaning")}</p>
@@ -1591,6 +1595,11 @@ function renderRestart() {
 }
 
 function bindRestart() {
+  $("#late-safety")?.addEventListener("click", () => {
+    restRequested = false;
+    commit(applyLateSafetyDay(state));
+    navigate("today");
+  });
   $("#restart-rest")?.addEventListener("click", () => {
     restRequested = true;
     render();
