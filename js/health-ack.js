@@ -55,7 +55,7 @@
   }
   var CSS = ".hs-ack{position:fixed;inset:0;z-index:2147483000;background:rgba(20,20,20,.72);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:16px;box-sizing:border-box}" +
     ".hs-ack-card{background:#fff;color:#1e1e1e;max-width:560px;width:100%;border-radius:14px;padding:20px 20px 16px;box-sizing:border-box;font:15px/1.5 Lato,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-align:left;margin:auto 0}" +
-    ".hs-ack-card h2{font-size:1.3rem;font-weight:900;line-height:1.25;margin:0 0 .9rem;text-transform:none;letter-spacing:normal}" +
+    ".hs-ack-card h2{font-size:1.3rem;font-weight:900;line-height:1.25;margin:0 0 .9rem;text-transform:none;letter-spacing:normal;color:#1e1e1e}" +
     ".hs-ack-card h2:focus{outline:none}.hs-ack-card h3{font-size:1rem;margin:.9rem 0 .2rem;color:#1e1e1e}.hs-ack-card p{margin:0 0 .4rem;color:#1e1e1e}" +
     ".hs-ack-card a{color:#1e1e1e;text-decoration:underline}.hs-ack-links{margin-top:.8rem!important}" +
     ".hs-ack-check{display:flex;gap:.7rem;align-items:flex-start;margin:0 0 .9rem;cursor:pointer}.hs-ack-check input{width:24px;height:24px;flex:0 0 auto;margin-top:1px}" +

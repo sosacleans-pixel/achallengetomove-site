@@ -1,5 +1,5 @@
 /**
- * Doing a 5K — weekly bodyweight strength sessions (original content).
+ * Doing a 5K, weekly bodyweight strength sessions (original content).
  */
 
 const WARMUP_SEC = 3 * 60;

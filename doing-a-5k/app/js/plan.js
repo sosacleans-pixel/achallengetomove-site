@@ -1,5 +1,5 @@
 /**
- * Doing a 5K — original training plan generator.
+ * Doing a 5K, original training plan generator.
  * 3 days/week → 12 weeks; 4 → 10; 5 → 8.
  * Every session: 5 min warm-up walk, main block, 5 min cool-down walk.
  */
@@ -26,7 +26,7 @@ export function totalSessions(daysPerWeek) {
   return weeksForDaysPerWeek(daysPerWeek) * daysPerWeek;
 }
 
-/** Progress 0–1 across the program; jogLittle starts slightly ahead. */
+/** Progress 0 to 1 across the program; jogLittle starts slightly ahead. */
 function sessionProgress(sessionIndex, total, level) {
   const offset = level === "jogLittle" ? 0.14 : 0;
   const span = total - 1;
