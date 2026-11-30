@@ -681,6 +681,11 @@ main.app-main {
   margin: 1rem 0;
 }
 
+.app-footer-links a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 .app-footer {
   max-width: var(--max);
   margin: 0 auto;

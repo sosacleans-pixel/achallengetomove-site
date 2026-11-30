@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "verify": "node tests/verify.mjs"
+    "verify": "node tests/verify.mjs",
+    "test": "node tests/plan.test.mjs"
   },
   "devDependencies": {
     "playwright": "^1.49.0"

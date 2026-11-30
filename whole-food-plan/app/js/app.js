@@ -4,11 +4,13 @@ import {
   resetState,
   exportStateJson,
   dateKey,
+  formatDateLong,
   programDay,
   daysSinceStart,
   reintroUnlocked,
   ensureDayLog,
 } from "./storage.js";
+import { CURRENT_PLAN_VERSION } from "./planGenerator.js";
 import { estimateCalorieTarget, macroTargets, sumLogMacros } from "./calories.js";
 import { buildPersonalFoodList, ELIMINATION_GROUPS } from "./foodList.js";
 import { checkFoodItem } from "./compliance.js";
@@ -96,7 +98,9 @@ function syncPlanAndList() {
 }
 
 function ensureMealPlan() {
-  if (state.profile?.onboardingComplete && masterListData && mealsData && !state.mealPlan) {
+  // A plan made before meal sizes matched the daily estimate (version 4) is rebuilt once. Logged days are not touched.
+  const stale = state.mealPlan && (state.mealPlan.version || 0) < CURRENT_PLAN_VERSION;
+  if (state.profile?.onboardingComplete && masterListData && mealsData && (!state.mealPlan || stale)) {
     syncPlanAndList();
   }
 }
@@ -682,7 +686,7 @@ function renderLog() {
 
   return `
     <h1 class="page-title">Food log</h1>
-    <p class="muted">${key}</p>
+    <p class="muted">${escapeHtml(formatDateLong(key))}</p>
     ${renderSuggestedNowCard(suggestion)}
     <div class="card macro-bar" id="log-macro-bar">
       <div><strong>${macros.calories}</strong>Cal / ${target.calories}</div>
@@ -784,6 +788,7 @@ function renderMeals() {
         <input type="number" id="meals-day" min="1" max="30" value="${dayNum}">
       </div>
       <p class="muted">${escapeHtml(plan?.themeNote || "")}</p>
+      <p class="muted"><small>Meals are sized to land near your daily calorie estimate. All calories and macros are approximate, so treat them as a guide.</small></p>
       <div class="macro-bar meal-day-macros">
         <div><strong>${dayMacros.calories}</strong>cal<span class="muted"> / ${dayTarget.calories}</span></div>
         <div><strong>${Math.round(dayMacros.protein)}g</strong>P<span class="muted"> / ${dayTarget.protein}g</span></div>
