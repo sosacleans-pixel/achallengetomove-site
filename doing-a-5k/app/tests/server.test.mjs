@@ -11,7 +11,7 @@ const mem = new Map();
 globalThis.localStorage = { getItem: (k) => (mem.has(k) ? mem.get(k) : null), setItem: (k, v) => mem.set(k, String(v)), removeItem: (k) => mem.delete(k) };
 
 const E = await import("../js/ladder/engine.js");
-const dataDir = join(here, "../data/ladder");
+const dataDir = process.env.LADDER_PLAN_DIR || join(here, "../data/outline"); // full plan files live in the private backend repo (plan-data/ladder); set LADDER_PLAN_DIR to run these with them
 const index = JSON.parse(readFileSync(join(dataDir, "index.json")));
 E.applyIndex(index);
 E.applyLevels(Object.fromEntries(index.files.map((f) => { const j = JSON.parse(readFileSync(join(dataDir, f.file))); return [`${j.id}-${j.daysPerWeek}x`, j]; })));
@@ -103,6 +103,64 @@ assert.equal(calls.at(-1).init.headers.Authorization, "Bearer tok2");
 assert.equal((await S.stopGiftReminders("22222222-2222-4222-8222-222222222222", "good")).stopped, true);
 assert.ok(!("Authorization" in calls.at(-1).init.headers) && !("apikey" in calls.at(-1).init.headers));
 await assert.rejects(S.stopGiftReminders("g", "bad"), (e) => e.status === 400);
+
+// ---- retry helper and the paid plan fetch ----
+{
+  const { fetchRetry } = await import("../js/ladder/net.js");
+  const waits = [];
+  const sleep = async (ms) => void waits.push(ms);
+  const seq = (...rs) => { let i = 0; return async () => { const r = rs[Math.min(i++, rs.length - 1)]; if (r instanceof Error) throw r; return r; }; };
+  const R = (status) => ({ ok: status < 400, status });
+  assert.equal((await fetchRetry(seq(R(503), R(200)), { sleep })).status, 200, "a one-off 503 is retried");
+  assert.deepEqual(waits, [400]);
+  waits.length = 0;
+  assert.equal((await fetchRetry(seq(new Error("net"), R(502), R(200)), { sleep })).status, 200, "network error then 502 then ok");
+  assert.deepEqual(waits, [400, 1200]);
+  waits.length = 0;
+  assert.equal((await fetchRetry(seq(R(503)), { sleep })).status, 503, "gives up after 3 attempts and returns the last 5xx");
+  assert.equal(waits.length, 2);
+  waits.length = 0;
+  for (const st of [401, 403, 404]) assert.equal((await fetchRetry(seq(R(st), R(200)), { sleep })).status, st, `${st} is final, not retried`);
+  assert.equal(waits.length, 0);
+  await assert.rejects(fetchRetry(seq(new Error("down")), { sleep }), /down/);
+
+  // fetchPlan: needs a session, sends the user's token, stores the file on the device, 403 removes it, sign-out clears it
+  S.signOut();
+  await assert.rejects(S.fetchPlan("walk-to-5k", 3), (e) => e.code === "signin");
+  localStorage.setItem("actm-ladder-auth", JSON.stringify({ access_token: "tokU", refresh_token: "r", expires_at: now + 3_600_000 }));
+  const planCalls = [];
+  let mode = "ok";
+  S._setIO({
+    sleep,
+    fetch: async (url, init = {}) => {
+      planCalls.push({ url, init });
+      const body = (st, j) => ({ ok: st < 400, status: st, json: async () => j });
+      if (mode === "403") return body(403, { ok: false, error: "no active access to this level" });
+      if (mode === "401") return body(401, { ok: false });
+      if (mode === "503x2") { mode = "ok"; planCalls.push("retry"); return body(503, {}); }
+      return body(200, { ok: true, sha256: "a".repeat(64), plan: { id: "walk-to-5k", slots: [{ steps: [] }] } });
+    },
+  });
+  const plan = await S.fetchPlan("walk-to-5k", 3);
+  assert.equal(plan.slots.length, 1);
+  assert.ok(planCalls[0].url.endsWith("/functions/v1/ladder-plan"));
+  assert.equal(planCalls[0].init.headers.Authorization, "Bearer tokU");
+  assert.equal(planCalls[0].init.cache, "no-store");
+  assert.deepEqual(JSON.parse(planCalls[0].init.body), { level_id: "walk-to-5k", days_per_week: 3 });
+  assert.ok(S.readPlanCache("walk-to-5k-3x")?.plan, "stored on the device for offline sessions");
+  mode = "403";
+  await assert.rejects(S.fetchPlan("walk-to-5k", 3), (e) => e.code === "noaccess");
+  assert.equal(S.readPlanCache("walk-to-5k-3x"), null, "no access removes the stored copy");
+  mode = "ok"; await S.fetchPlan("10k", 2); await S.fetchPlan("walk-to-5k", 3);
+  mode = "401";
+  await assert.rejects(S.fetchPlan("10k", 2), (e) => e.code === "signin");
+  mode = "503x2";
+  assert.ok((await S.fetchPlan("10k", 5)).slots, "a one-off 503 on the plan call is retried");
+  S.signOut();
+  assert.equal(S.readPlanCache("10k-2x"), null);
+  assert.equal(S.readPlanCache("walk-to-5k-3x"), null);
+  assert.equal(S.getSession(), null);
+}
 
 // server config mirror in sync with config.js
 execFileSync(process.execPath, [join(here, "../tools/sync-server-config.mjs"), "--check"], { stdio: "pipe" });

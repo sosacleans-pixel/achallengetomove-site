@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "../../..");
 const C = await import(join(here, "../js/ladder/config.js"));
-const index = JSON.parse(readFileSync(join(here, "../data/ladder/index.json"), "utf8"));
+const index = JSON.parse(readFileSync(join(here, "../data/outline/index.json"), "utf8"));
 const cfg = {
   app: "achallengetomove-running-plans",
   levels: Object.keys(C.STRIPE_IDS),

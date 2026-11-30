@@ -1,8 +1,8 @@
 /**
- * Coach half-marathon plans (source: data/half-marathon-plan.json).
+ * Coach half-marathon plans (data is not shipped in this app, see coachData.js).
  */
 
-import coach from "../data/half-marathon-plan.json" with { type: "json" };
+import coach from "./coachData.js";
 import { defaultStrengthDays, strengthDaysValid } from "./strength.js";
 import { generateCoachStrengthWorkouts, coachEquipmentSummary } from "./coachStrength.js";
 
