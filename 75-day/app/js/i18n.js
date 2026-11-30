@@ -197,8 +197,8 @@ export const STR = {
   /* ---------- Safety day ---------- */
   sd_btn: { en: "Safety day", es: "Día de seguridad" },
   sd_sheet: {
-    en: "Use a Safety day if you are sick or injured, if you feel any of the stop-rule warning signs, if it isn't safe to exercise outside, or if a healthcare provider told you to rest or change your plan. Tell us which tasks you're skipping for safety. Your day still counts, your streak is kept, and you won't restart. If symptoms are severe or don't settle with rest, get medical help.",
-    es: "Usa un Día de seguridad si estás enfermo o lesionado, si sientes alguna de las señales de alerta para detenerte, si no es seguro hacer ejercicio afuera, o si un profesional de la salud te indicó descansar o cambiar tu plan. Indica qué tareas omites por seguridad. Tu día sigue contando, tu racha se mantiene y no reinicias. Si los síntomas son fuertes o no se calman con descanso, busca ayuda médica.",
+    en: "Use a Safety day if you are sick or injured, if you feel any of the stop-rule warning signs, if it isn't safe to exercise outside, or if a healthcare provider told you to rest or change your plan. Tell us which tasks you're skipping for safety. The tasks you pick count as done and your streak is kept. Finish your other tasks, or add them here too, and you won't restart. If symptoms are severe or don't settle with rest, get medical help.",
+    es: "Usa un Día de seguridad si estás enfermo o lesionado, si sientes alguna de las señales de alerta para detenerte, si no es seguro hacer ejercicio afuera, o si un profesional de la salud te indicó descansar o cambiar tu plan. Indica qué tareas omites por seguridad. Las tareas que elijas cuentan como hechas y tu racha se mantiene. Termina tus otras tareas, o agrégalas aquí también, y no reinicias. Si los síntomas son fuertes o no se calman con descanso, busca ayuda médica.",
   },
   sd_many: {
     en: "You've needed several Safety days this week. Consider checking with a healthcare provider, or switching to 75 Adaptive.",
@@ -210,8 +210,8 @@ export const STR = {
   sd_cancel: { en: "Close", es: "Cerrar" },
   sd_pick: { en: "Pick at least one task.", es: "Elige al menos una tarea." },
   sd_active: {
-    en: "Safety day is on. The tasks you picked count as done and you won't restart.",
-    es: "El Día de seguridad está activo. Las tareas que elegiste cuentan como hechas y no reinicias.",
+    en: "Safety day is on. The tasks you picked count as done. Finish your other tasks, or add them to this Safety day, and you won't restart.",
+    es: "El Día de seguridad está activo. Las tareas que elegiste cuentan como hechas. Termina tus otras tareas, o agrégalas a este Día de seguridad, y no reinicias.",
   },
 
   /* ---------- Nutrition ---------- */
