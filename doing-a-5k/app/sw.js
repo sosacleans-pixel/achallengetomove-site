@@ -1,4 +1,4 @@
-const CACHE = "doing-a-5k-v19-live-checkout";
+const CACHE = "doing-a-5k-v20-ga-modal-fix";
 const ASSETS = [
   "./icons/icon.svg",
   "./icons/icon-192.png",
