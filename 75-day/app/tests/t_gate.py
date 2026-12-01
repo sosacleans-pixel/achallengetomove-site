@@ -106,7 +106,7 @@ with sync_playwright() as p:
     ctx.close()
 
     # The real file in the repo (when it is off, the live site must behave like the sales-off run above)
-    real_off = re.search(r"on: false", open(os.path.join(ROOT, "75-day/app/js/sales.js")).read()) is not None
+    real_off = re.search(r"window\.ACTM_75_SALES = \{ on: false \};", open(os.path.join(ROOT, "75-day/app/js/sales.js")).read()) is not None
     if real_off:
         be = Backend()
         ctx, pg = gate_ctx(b, be, session=False, sales=None)
