@@ -73,7 +73,7 @@ with sync_playwright() as p:
     ctx, pg = new_ctx(b, mock="2026-12-01T11:00:00")
     start(pg)
     pg.click("#mode-all-in"); pg.wait_for_selector("#ob-next")
-    tx = snap(pg, "intro-allin"); check("intro uses new description", "Safety days never count against you" in tx)
+    tx = snap(pg, "intro-allin"); check("intro uses new description", "Safety days don't count against you for the tasks you mark" in tx)
     pg.click("#ob-next"); pg.wait_for_selector("#ob-rules-next")
     tx = snap(pg, "rules-allin")
     check("M6 overtraining/rest block on rules screen", "Make one of the two workouts easy every day" in tx and "Signs you need more rest" in tx and "Release of Liability" in tx)
