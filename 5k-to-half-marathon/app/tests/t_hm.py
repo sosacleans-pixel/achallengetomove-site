@@ -91,6 +91,35 @@ def ack(pg):
     pg.wait_for_timeout(200)
 DASH = re.compile("[\u2013\u2014]")
 
+
+# ---- static checks on the files (no browser) ----
+def _read(*parts):
+    with open(os.path.join(ROOT, *parts), encoding="utf-8") as f: return f.read()
+def _walk_text(*parts):
+    base = os.path.join(ROOT, *parts)
+    for d, dirs, files in os.walk(base):
+        dirs[:] = [x for x in dirs if x not in ("tests", "node_modules", "screens")]
+        for fn in files:
+            if fn.endswith((".html", ".js", ".css", ".json", ".webmanifest", ".svg")):
+                yield os.path.join(d, fn)
+BANNED = ["Couch to 5K", "Couch-to-5K", "C25K", "C210K", "Couch to Half", "13.1 Trainer", "Bridge to 10K", "Run Walk Run", "75 Hard"]
+_hm_files = list(_walk_text("5k-to-half-marathon"))
+_extra = [os.path.join(ROOT, *x) for x in (("purchase-terms", "index.html"), ("privacy", "index.html"), ("privacy", "consumer-health-data", "index.html"), ("health-safety", "index.html"))]
+_hits = []
+for fp in _hm_files + _extra:
+    t = open(fp, encoding="utf-8").read().lower()
+    for term in BANNED:
+        if term.lower() in t: _hits.append((os.path.relpath(fp, ROOT), term))
+check("R5 banned terms: none of Couch to 5K, C25K, C210K, Couch to Half, 13.1 Trainer, Bridge to 10K, Run Walk Run, 75 Hard in the half app, product page, terms, privacy, CHD, Health and safety", not _hits, str(_hits))
+_brand = [os.path.relpath(fp, ROOT) for fp in _hm_files + _extra if re.search(r"5K to Half Marathon\s*(?:[\u00ae\u2122]|&reg;|&trade;|\(R\)|\(TM\))", open(fp, encoding="utf-8").read(), re.I)]
+check("R5 the name 'A Challenge to Move: 5K to Half Marathon' carries no registered or trademark mark", not _brand, str(_brand))
+_app_index = _read("5k-to-half-marathon", "app", "index.html")
+check("R4 the app loads its fonts from this site: no Google Fonts link, fonts.css and the font files exist", "fonts.googleapis" not in _app_index and "fonts.gstatic" not in _app_index and "css/fonts.css" in _app_index and all(os.path.exists(os.path.join(ROOT, "5k-to-half-marathon", "app", "fonts", f)) for f in ("anton-400-latin.woff2", "lato-400-latin.woff2", "lato-700-latin.woff2", "lato-900-latin.woff2")))
+check("R4 no file in the app mentions fonts.googleapis or fonts.gstatic", not [os.path.relpath(f, ROOT) for f in _walk_text("5k-to-half-marathon", "app") if re.search(r"fonts\.(googleapis|gstatic)", open(f, encoding="utf-8").read())])
+_sw = _read("5k-to-half-marathon", "app", "sw.js")
+check("R4 the service worker caches the local fonts", "./css/fonts.css" in _sw and "./fonts/anton-400-latin.woff2" in _sw)
+check("H4 no 'all sales are final' text in the app code", "all sales are final" not in _read("5k-to-half-marathon", "app", "js", "app.js").lower())
+
 with sync_playwright() as p:
     b = p.chromium.launch()
     today = denver_today()
@@ -101,7 +130,7 @@ with sync_playwright() as p:
     ctx, pg = ctx_for(b, be, session=False, sales=False)
     pg.goto(BASE); pg.wait_for_selector("#hm-closed")
     check("S0 sales off: not-on-sale screen", "not on sale yet" in txt(pg))
-    check("S0 sales off: no request outside this site, no backend call", not [u for u in pg.reqs if not (u.startswith(ORIGIN) or "fonts.g" in u)] and not be.calls, str(be.calls))
+    check("S0 sales off: no request outside this site, no backend call", not [u for u in pg.reqs if not (u.startswith(ORIGIN))] and not be.calls, str(be.calls))
     check("S0 sales off: the plan and the app never load", not [u for u in pg.reqs if u.endswith("/js/app.js") or u.endswith("/js/halfPlan.js")])
     check("S0 sales off: link goes to the product page", pg.locator("#hm-closed a").get_attribute("href") == "/5k-to-half-marathon/")
     check("S0 sales off: no keys stored", pg.evaluate("Object.keys(localStorage).length") == 0)
@@ -243,6 +272,7 @@ with sync_playwright() as p:
         pg.evaluate("location.hash='#settings'"); pg.wait_for_selector("#access-card")
         check("P4 settings: Access card with end date, sign out, no goal switch", "Your access ends on" in txt(pg) and pg.locator("#apply-goal").count() == 0 and pg.locator("#acc-signout").count() == 1)
         shot(pg, "settings")
+        check("H4 settings: no 'all sales are final' refund card (the canonical refund text is only in the Access card and the terms)", "all sales are final" not in txt(pg).lower() and pg.locator(".refund-card").count() == 0)
         check("P4 no page error", not pg.errors, str(pg.errors))
         # a workout screen
         pg.evaluate("location.hash='#today'"); pg.wait_for_selector(".app-screen")
