@@ -1,4 +1,4 @@
-const CACHE = "seventy-five-v6";
+const CACHE = "seventy-five-v7";
 const ASSETS = [
   "./",
   "./index.html",
@@ -14,6 +14,9 @@ const ASSETS = [
   "./js/completion-card.js",
   "./js/i18n.js",
   "./js/readiness.js",
+  "./js/sales.js",
+  "./js/access.js",
+  "./js/access-ui.js",
   "./css/fonts.css",
   "./fonts/anton-400-latin.woff2",
   "./fonts/lato-400-latin.woff2",

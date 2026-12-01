@@ -115,7 +115,8 @@ export function resetState() {
     the All-In block, the language choice and the health acknowledgement. Photos are removed
     separately (IndexedDB, see photos.js deleteAllPhotos). */
 export function resetAllLocalData() {
-  for (const k of [STORAGE_KEY, READINESS_KEY, SAFETY_KEY, LANG_KEY_NAME, HEALTH_ACK_KEY]) {
+  // The last three belong to the paid-access check (sign-in session, access dates, where to land after the sign-in link).
+  for (const k of [STORAGE_KEY, READINESS_KEY, SAFETY_KEY, LANG_KEY_NAME, HEALTH_ACK_KEY, "seventy-five-auth", "seventy-five-access", "seventy-five-intent"]) {
     try {
       localStorage.removeItem(k);
     } catch {}
