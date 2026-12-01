@@ -161,7 +161,12 @@ with sync_playwright() as p:
     check("S1 gift checkout is blocked with no recipient: error shown, nothing sent to checkout", RCPT_ERR_EN in pg.inner_text("#acc-rc-err") and not [c for c in be.calls if c[0] == "/functions/v1/s75-checkout"])
     pg.fill("#acc-rc-name", "Sam Rivera"); pg.fill("#acc-rc-email", "not an email"); pg.click("#acc-gift-btn"); pg.wait_for_function("document.querySelector('#acc-rc-err').textContent.trim().length > 0")
     check("S1 gift checkout is blocked with a bad email, and the typed name is kept", pg.input_value("#acc-rc-name") == "Sam Rivera" and not [c for c in be.calls if c[0] == "/functions/v1/s75-checkout"])
-    pg.fill("#acc-rc-email", "sam@example.com"); pg.fill("#acc-rc-from", "Alex Kim")
+    for bad in ("http://x.co", "www.x.co", "a@b.co", "Sam/Rivera"):
+        pg.fill("#acc-rc-name", bad); pg.fill("#acc-rc-email", "sam@example.com"); pg.click("#acc-gift-btn"); pg.wait_for_function("document.querySelector('#acc-rc-err').textContent.includes('links')")
+        check(f"R1 recipient name '{bad}' is refused on the client, nothing sent", "Names can't contain links, @ or slashes." in pg.inner_text("#acc-rc-err") and not [c for c in be.calls if c[0] == "/functions/v1/s75-checkout"])
+    pg.fill("#acc-rc-name", "Sam Rivera"); pg.fill("#acc-rc-from", "see https://x.co"); pg.click("#acc-gift-btn"); pg.wait_for_function("document.querySelector('#acc-rc-err').textContent.includes('links')")
+    check("R1 a sender name with a link is refused on the client", not [c for c in be.calls if c[0] == "/functions/v1/s75-checkout"])
+    pg.fill("#acc-rc-name", "Sam Rivera"); pg.fill("#acc-rc-email", "sam@example.com"); pg.fill("#acc-rc-from", "Alex Kim")
     pg.click("#lang-toggle"); pg.wait_for_selector("#acc-rc-name")
     check("S1 language switch keeps the typed values; labels and note are Spanish", pg.input_value("#acc-rc-email") == "sam@example.com" and pg.input_value("#acc-rc-from") == "Alex Kim" and RCPT_NOTE_ES in pg.inner_text("#acc-rc-note") and "Nombre de quien recibe el regalo" in pg.inner_text("#acc-gift"))
     shot(pg, "buy-gift-fields-es")

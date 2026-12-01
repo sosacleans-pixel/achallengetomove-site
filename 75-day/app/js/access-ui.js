@@ -29,6 +29,7 @@ export function runGate(env) {
     const open = () => { env.setView(null); resolve(); };
     const back = () => start(null);
     const rc = { name: "", email: "", from: "" }; // gift form values survive a language redraw
+    const NAME_BAD = /https?|www\.|@|\//i; // a name is never a link or an address (the server refuses these too)
     const EMAIL_OK = /^[^\s@,;<>"()]+@[^\s@,;<>"()]+\.[^\s@,;<>"()]+$/;
 
     /* ---- sign in ---- */
@@ -85,7 +86,7 @@ export function runGate(env) {
           <p id="acc-summary">${E("acc_summary", { end: fd(A.accessEnd(d)) })}</p>
           <p id="acc-refund" class="muted small">${E("acc_refund")}</p>
           <p class="muted small">${ext(TERMS_URL, t("acc_terms_link"))}</p>
-          ${notice && notice !== "acc_rcpt_err" ? `<p role="alert" id="acc-err">${E(notice)}</p>` : ""}
+          ${notice && notice !== "acc_rcpt_err" && notice !== "acc_rcpt_name_err" ? `<p role="alert" id="acc-err">${E(notice)}</p>` : ""}
           <button type="button" class="btn btn-primary btn-block" id="acc-buy-btn">${E("acc_buy_btn")}</button>
         </div>
         <div class="card" id="acc-gift">
@@ -95,7 +96,7 @@ export function runGate(env) {
           <label class="field"><span>${E("acc_rcpt_email")}</span><input id="acc-rc-email" type="email" value="${esc(rc.email)}" maxlength="254" autocomplete="off" inputmode="email" autocapitalize="none" spellcheck="false"></label>
           <label class="field"><span>${E("acc_rcpt_from")}</span><input id="acc-rc-from" value="${esc(rc.from)}" maxlength="80" autocomplete="off"></label>
           <p class="muted small" id="acc-rc-note">${E("acc_rcpt_note")}</p>
-          <p role="alert" id="acc-rc-err" class="small">${notice === "acc_rcpt_err" ? E("acc_rcpt_err") : ""}</p>
+          <p role="alert" id="acc-rc-err" class="small">${notice === "acc_rcpt_err" || notice === "acc_rcpt_name_err" ? E(notice) : ""}</p>
           <button type="button" class="btn btn-secondary btn-block" id="acc-gift-btn">${E("acc_gift_btn")}</button>
         </div>
         <p><button type="button" class="btn btn-secondary btn-block" id="acc-have-code">${E("acc_have_code")}</button></p>
@@ -103,6 +104,7 @@ export function runGate(env) {
       const go = async (kind) => {
         if (kind === "gift") {
           rc.name = ($("#acc-rc-name")?.value || "").trim(); rc.email = ($("#acc-rc-email")?.value || "").trim(); rc.from = ($("#acc-rc-from")?.value || "").trim();
+          if (NAME_BAD.test(rc.name) || NAME_BAD.test(rc.from)) return buy({ notice: "acc_rcpt_name_err" });
           if (!rc.name || !EMAIL_OK.test(rc.email)) return buy({ notice: "acc_rcpt_err" });
         }
         $("#acc-buy-btn").disabled = true; $("#acc-gift-btn").disabled = true;
