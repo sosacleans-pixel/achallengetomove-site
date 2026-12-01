@@ -207,7 +207,7 @@ assert.equal(E.windowStatus(fz, "5k-faster", addDays(D0, 45)).status, "finished"
   const es = E.pickReminder(s, "walk-to-5k", { today: addDays(D0, 70), lang: "es" });
   assert.equal(es.id, "warn_28"); assert.match(es.text, /^Vas en la sesión \d+ de tu programa A Challenge to Move: Walk to 5K/);
   const es0 = E.pickReminder(s, "walk-to-5k", { today: addDays(D0, 98), lang: "es" });
-  assert.match(es0.text, /nuevo periodo de 14 semanas/);
+  assert.match(es0.text, /nuevo período de 14 semanas/);
   assert.equal(E.reminderText("cant_finish", "es"), COPY.es.cantFinish);
 }
 // name scheme: site strings for both options, never the 5K house name on the 10K level
