@@ -1,11 +1,16 @@
 /* Service worker for the 5K to Half Marathon app. Network first, so a change to sales.js (the sales switch) or the app
    always reaches people on their next visit; the cache is only for opening offline. The plan file is fetched from the
    server by the app (a different origin) and is not handled here. */
-const CACHE = "half-marathon-v1";
+const CACHE = "half-marathon-v2";
 const ASSETS = [
   "./",
   "./index.html",
   "./css/app.css",
+  "./css/fonts.css",
+  "./fonts/anton-400-latin.woff2",
+  "./fonts/lato-400-latin.woff2",
+  "./fonts/lato-700-latin.woff2",
+  "./fonts/lato-900-latin.woff2",
   "./js/sales.js",
   "./js/main.js",
   "./js/app.js",
