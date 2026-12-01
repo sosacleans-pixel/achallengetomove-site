@@ -38,8 +38,8 @@ export const STR = {
     es: "Todo por 75 días, con una sesión suave cada día.",
   },
   allin_desc: {
-    en: "75 days in a row of training, eating well, water, reading and a daily check-in. Miss a day and you begin again at Day 1. Safety days never count against you.",
-    es: "75 días seguidos de entrenamiento, buena alimentación, agua, lectura y un registro diario. Si fallas un día, vuelves a empezar en el Día 1. Los días de seguridad nunca cuentan en tu contra.",
+    en: "75 days in a row of training, eating well, water, reading and a daily check-in. Miss a day and you begin again at Day 1. Safety days don't count against you for the tasks you mark.",
+    es: "75 días seguidos de entrenamiento, buena alimentación, agua, lectura y un registro diario. Si fallas un día, vuelves a empezar en el Día 1. Los Días de seguridad no cuentan en tu contra para las tareas que marques.",
   },
   adaptive_desc: {
     en: "75 days on your schedule, with no restarts. Suggested starting point.",
