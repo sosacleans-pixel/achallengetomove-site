@@ -54,6 +54,13 @@ check("home cards: 75 apps show Available now", rd("index.html").count("hx-app-s
 check("G10 no launch mail: nothing in the site repo sends email to the notify list", "formsubmit" not in rd("75-all-in/index.html"))
 check("sales switch is ON in this branch", 'window.ACTM_75_SALES = { on: true };' in rd("75-day/app/js/sales.js"))
 check("service worker cache bumped", "seventy-five-v10" in sw)
+GS_EN = "Access starts on the day the gift is redeemed, or the day after the recipient's current access ends if they already have access."
+GS_ES = "El acceso empieza el día en que se canjea el regalo, o el día después de que termine el acceso actual de quien lo recibe si ya tiene acceso."
+check("gift start sentence is exact in the 75-Day terms intro (EN and ES), old wording gone", GS_EN in terms and GS_ES in terms and "access starts when the recipient redeems it" not in terms and "el acceso empieza cuando la persona que lo recibe lo canjea" not in terms)
+check("C CHD gift paragraph: 75-Day sentence comes after the STOP sentence (EN and ES)", chd.index("The recipient can stop those reminders") < chd.index("For 75-Day gifts, we don't collect the recipient's name or email at checkout") and chd.index("Esa persona puede detener esos recordatorios") < chd.index("En los regalos de 75-Day no recopilamos el nombre ni el correo de quien recibe el regalo al pagar"))
+check("CHD ES gift paragraph is the memo's full text", "el nombre y el correo electrónico de la persona que lo recibe, para entregar el regalo" in chd and "No recopilamos datos de salud de quien recibe un regalo a menos que use la app y dé su consentimiento por su cuenta." in chd)
+RET_ES = "Conservamos los registros de compra, regalo y acceso de 75 días mientras dure tu acceso o un código de regalo sin canjear, y después solo el tiempo necesario para registros de impuestos, pagos y reembolsos (generalmente hasta 7 años). Puedes pedirnos que borremos tu cuenta de acceso y tu correo antes, salvo los registros que la ley nos obliga a conservar."
+check("CHD ES retention sentence is exact, in a Spanish section", f"<p>{RET_ES}</p>" in chd and 'lang="es" aria-labelledby="es-retention-chd"' in chd)
 SD_EN = "Safety days don't count against you for the tasks you mark."
 SD_ES = "Los Días de seguridad no cuentan en tu contra para las tareas que marques."
 check("Attorney copy: terms Restarts line (EN and ES)", "A Safety day covers only the tasks you pick. Finish your other tasks, or add them to the Safety day, and you won't restart." in terms and "Un Día de seguridad cubre solo las tareas que elijas. Termina tus otras tareas, o agrégalas al Día de seguridad, y no reinicias." in terms)
