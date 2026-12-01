@@ -139,17 +139,31 @@
       "title": "75 Adaptive",
       "tagline": "Show up every day, your way.",
       "description": "75 days of daily movement, nutrition and habit tasks flexible to your schedule. No restart if you miss a day. Suggested starting point.",
-      "status": "coming_soon",
+      "status": "available",
       "image": {
         "svg": "/icons/logo.svg",
         "width": 512,
         "height": 512,
         "alt": "75 Adaptive app"
       },
-      "notifySubject": "Notify me: 75 Adaptive",
-      "actions": [],
-      "notifyHref": "/?notify=75-adaptive#notify",
-      "notifyLabel": "Get notified"
+      "actions": [
+        {
+          "kind": "link",
+          "label": "Get the app, $11",
+          "href": "/75-day/app/#/buy",
+          "variant": "primary",
+          "newTab": false
+        },
+        {
+          "kind": "link",
+          "label": "Program details",
+          "href": "/75-adaptive/",
+          "variant": "secondary",
+          "newTab": false
+        }
+      ],
+      "price": "$11",
+      "note": "$11 one-time payment. One purchase includes 75 Adaptive and 75 All-In, with 12 months of access. No automatic renewal. Refunds within 3 days."
     },
     {
       "id": "75-all-in",
@@ -160,17 +174,31 @@
       "title": "75 All-In",
       "tagline": "All in for 75 days, with one easy session every day.",
       "description": "75 days in a row of training, eating well, water, reading and a daily check-in. Miss a day and you begin again at Day 1. Safety days don't count against you for the tasks you mark.",
-      "status": "coming_soon",
+      "status": "available",
       "image": {
         "svg": "/icons/logo.svg",
         "width": 512,
         "height": 512,
         "alt": "75 All-In app"
       },
-      "notifySubject": "Notify me: 75 All-In",
-      "actions": [],
-      "notifyHref": "/?notify=75-all-in#notify",
-      "notifyLabel": "Get notified"
+      "actions": [
+        {
+          "kind": "link",
+          "label": "Get the app, $11",
+          "href": "/75-day/app/#/buy",
+          "variant": "primary",
+          "newTab": false
+        },
+        {
+          "kind": "link",
+          "label": "Program details",
+          "href": "/75-all-in/",
+          "variant": "secondary",
+          "newTab": false
+        }
+      ],
+      "price": "$11",
+      "note": "$11 one-time payment. One purchase includes 75 Adaptive and 75 All-In, with 12 months of access. No automatic renewal. Refunds within 3 days."
     }
   ]
 }

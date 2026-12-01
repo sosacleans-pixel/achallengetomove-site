@@ -68,12 +68,16 @@ class Backend:
         send(404, {"ok": False})
 
 SALES_ON = "window.ACTM_75_SALES = { on: true };"
+SALES_OFF = "window.ACTM_75_SALES = { on: false };\ndocument.write('<script src=\"../../js/health-ack.js\" data-app=\"75-day\"><\\/script>');"
 SESSION = json.dumps({"access_token": "at", "refresh_token": "rt", "expires_at": 4102444800000})
 
 def gate_ctx(b, be, session=True, locale="en-US", sales=True, extra_init=""):
     ctx, pg = new_ctx(b, locale=locale)
-    if sales:
-        ctx.route("**/75-day/app/js/sales.js", lambda r: r.fulfill(status=200, content_type="application/javascript", body=SALES_ON))
+    # The real file is served whichever way the repo has it; these tests force the switch both ways.
+    if sales is not None:
+        ctx.route("**/75-day/app/js/sales.js", lambda r: r.fulfill(status=200, content_type="application/javascript", body=SALES_ON if sales else SALES_OFF))
+    else:
+        ctx.unroute("**/75-day/app/js/sales.js")  # the real file, as the repo has it
     ctx.route(SB + "/**", be.handle)
     ctx.route("https://checkout.stripe.com/**", lambda r: r.fulfill(status=200, content_type="text/html", body="<html><body><h1 id='stripe-stub'>Stripe Checkout (test stub)</h1></body></html>"))
     init = "window.__75_FAST_POLL = true;" + extra_init
@@ -103,6 +107,15 @@ with sync_playwright() as p:
     pg.evaluate("location.hash='#/settings'"); pg.wait_for_timeout(200)
     check("G0 sales off: no Access card or Sign out in Settings", pg.locator("#acc-signout").count() == 0 and pg.locator("#access-card").count() == 0)
     ctx.close()
+
+    # The real file in the repo (when it is off, the live site must behave like the sales-off run above)
+    real_off = re.search(r"window\.ACTM_75_SALES = \{ on: false \};", open(os.path.join(ROOT, "75-day/app/js/sales.js")).read()) is not None
+    if real_off:
+        be = Backend()
+        ctx, pg = gate_ctx(b, be, session=False, sales=None)
+        pg.goto(BASE); pg.wait_for_selector("input[data-hs=tick]", timeout=5000)
+        check("G0 real sales.js (off): acknowledgement at once, no sign-in, no outside requests", pg.locator("#acc-signin").count() == 0 and not [u for u in pg.reqs if not u.startswith(ORIGIN)] and not be.calls)
+        ctx.close()
 
     # ---------- flag ON, signed out ----------
     be = Backend()
@@ -426,7 +439,7 @@ with sync_playwright() as p:
 # ---------- static checks ----------
 def rd(p): return open(os.path.join(ROOT, p), encoding="utf-8").read()
 ui, acc, i18n, sales, html, sw = rd("75-day/app/js/access-ui.js"), rd("75-day/app/js/access.js"), rd("75-day/app/js/i18n.js"), rd("75-day/app/js/sales.js"), rd("75-day/app/index.html"), rd("75-day/app/sw.js")
-check("sales switch is OFF in the repo", re.search(r"window\.ACTM_75_SALES = \{ on: false \};", sales) is not None)
+check("sales switch is one plain on/off line in sales.js", re.search(r"window\.ACTM_75_SALES = \{ on: (true|false) \};", sales) is not None)
 check("index.html loads sales.js before the app and has no static health-ack tag", html.index("js/sales.js") < html.index("js/app.js") and "health-ack.js" not in html)
 check("every target=_blank link in the gate has rel=noopener", all("noopener" in m for m in re.findall(r'<a [^>]*target="_blank"[^>]*>', ui)) and ui.count('target="_blank"') == ui.count('rel="noopener"'))
 acc_block = "".join(re.findall(r"^  acc_.*$", i18n, re.M))
