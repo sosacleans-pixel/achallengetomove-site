@@ -12,8 +12,8 @@ SID = "cs_test_a1b2c3d4e5f6g7h8"
 CORS = {"access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "POST, OPTIONS"}
 REFUND_EN = "You can request a full refund within 3 days (72 hours) of purchase by emailing coachsalimheyaime@gmail.com from, or including, the email you used at checkout. A gift can be refunded within 3 days of purchase only if the gift code has not been redeemed."
 REFUND_ES = "Puedes pedir un reembolso completo dentro de los 3 días (72 horas) posteriores a tu compra escribiendo a coachsalimheyaime@gmail.com desde el correo electrónico que usaste al pagar (o incluyendo ese correo en tu mensaje). Un regalo se puede reembolsar dentro de los 3 días posteriores a la compra solo si el código de regalo no se ha canjeado."
-EXPIRY_EN = "When your Access Period ends, you can't start new days, but your entries stay on your device until you delete them, and you can still export them."
-EXPIRY_ES = "Cuando termine tu Periodo de acceso, no podrás empezar días nuevos, pero lo que anotaste se queda en tu dispositivo hasta que lo borres y aún puedes exportarlo."
+EXPIRY_EN = "When your Access Period ends, the app no longer opens your challenge. Your entries stay on this device until you delete them, and after you sign in you can still export or delete them from the access-ended screen."
+EXPIRY_ES = "Cuando termine tu Periodo de acceso, la app ya no abre tu reto. Lo que anotaste se queda en este dispositivo hasta que lo borres y, después de iniciar sesión, aún puedes exportarlo o borrarlo desde la pantalla de acceso terminado."
 
 def denver_today():
     return datetime.now(ZoneInfo("America/Denver")).date()
@@ -202,6 +202,20 @@ with sync_playwright() as p:
     pg.evaluate("localStorage.setItem('seventy-five-access', JSON.stringify({state:'active', access_end:'2020-01-01', at:1}))"); be.offline = True
     pg.reload(); pg.wait_for_selector("#acc-retry", timeout=8000)
     check("offline with an old stored period (ended): does not open", pg.locator("#ready-form").count() == 0)
+    # P6: offline opening only within 7 days of the last successful online check
+    for days, opens in ((6, True), (8, False)):
+        be.offline = True
+        pg.evaluate("(d) => localStorage.setItem('seventy-five-access', JSON.stringify({state:'active', access_end:'%s', checked_at: Date.now() - d*86400000}))" % end_of(today).isoformat(), days)
+        pg.reload()
+        if opens:
+            pg.wait_for_selector("input[data-hs=tick], #ready-form, #mode-all-in", timeout=8000)
+            check("P6 offline, last online check 6 days ago: the app opens", pg.locator("#acc-retry").count() == 0)
+        else:
+            pg.wait_for_selector("#acc-retry", timeout=8000)
+            check("P6 offline, last online check 8 days ago: the app does not open (network message)", pg.locator("#ready-form").count() == 0 and "could not reach the server" in txt(pg))
+    pg.evaluate("localStorage.setItem('seventy-five-access', JSON.stringify({state:'active', access_end:'%s'}))" % end_of(today).isoformat())
+    pg.reload(); pg.wait_for_selector("#acc-retry", timeout=8000)
+    check("P6 offline with no checked_at stored: does not open", pg.locator("#ready-form").count() == 0)
     ctx.close()
 
     # ---------- 401 ----------
@@ -279,8 +293,17 @@ with sync_playwright() as p:
     check("G4 redeem-by date shown and at least 5 years out", full_date(ry_d) in pg.inner_text("#acc-redeemby") and (ry_d - today).days >= 5 * 365)
     check("G4 access starts at redemption, no fees, refund rule", "start on the day they redeem it" in t and "no fees" in t.lower() and REFUND_EN in pg.inner_text("#acc-refund"))
     shot(pg, "gift-status-en")
+    ctx.grant_permissions(["clipboard-read", "clipboard-write"], origin=ORIGIN)
+    check("P4 button reads 'Copy gift message'", pg.inner_text("#acc-copy").strip() == "Copy gift message")
+    pg.click("#acc-copy"); pg.wait_for_function("document.querySelector('#acc-copy').textContent.includes('copied')")
+    clip = pg.evaluate("navigator.clipboard.readText()")
+    check("P4 copied text is the memo's gift message with code, URL, redeem-by date, no fees, start-on-redeem (EN)", clip == f"A gift for you: the A Challenge to Move 75-Day app (75 Adaptive and 75 All-In). Gift code: 75-ABCD-EFG2. Redeem it at https://achallengetomove.com/75-day/app/ by {full_date(ry_d)}. No fees. Your 12 months of access start when you redeem it.", clip)
     pg.click("#lang-toggle"); pg.wait_for_selector("#acc-code")
     check("G4 / G6 (ES) gift screen and refund wording", REFUND_ES in pg.inner_text("#acc-refund") and "empiezan el día en que lo canjee" in txt(pg))
+    check("P4 button reads 'Copiar mensaje de regalo'", pg.inner_text("#acc-copy").strip() == "Copiar mensaje de regalo")
+    pg.click("#acc-copy"); pg.wait_for_function("document.querySelector('#acc-copy').textContent.includes('copiado')")
+    clip = pg.evaluate("navigator.clipboard.readText()")
+    check("P4 copied text (ES)", clip == f"Un regalo para ti: la app 75-Day de A Challenge to Move (75 Adaptive y 75 All-In). Código de regalo: 75-ABCD-EFG2. Canjéalo en https://achallengetomove.com/75-day/app/ hasta el {full_date(ry_d, 'es')}. Sin cargos. Tus 12 meses de acceso empiezan cuando lo canjees.", clip)
     shot(pg, "gift-status-es")
     ctx.close()
     be = Backend(); be.gift_status = 404
@@ -297,13 +320,13 @@ with sync_playwright() as p:
     pg.fill("#acc-code-in", "75-abcd-efg2"); pg.click("#acc-check"); pg.wait_for_selector("#acc-redeem-info")
     lk = [c for c in be.calls if c[0].endswith("s75-redeem-gift")]
     check("redeem: lookup sends only the code", lk and lk[0][1] == {"code": "75-abcd-efg2", "lookup": True})
-    check("redeem: redeem-by date and 'starts today' shown", "December 1, 2031" in pg.inner_text("#acc-redeem-info") and "start today" in pg.inner_text("#acc-redeem-info"))
+    check("redeem: redeem-by date and 'starts today' shown", "December 1, 2031" in pg.inner_text("#acc-redeem-info") and "Your 12 months of access start today, or the day after your current access ends if you already have access." in pg.inner_text("#acc-redeem-info"))
     check("redeem: Redeem is disabled until BOTH boxes are ticked", pg.locator("#acc-redeem-go").is_disabled())
     pg.check("#acc-adult"); check("redeem: still disabled with only 18+", pg.locator("#acc-redeem-go").is_disabled())
     check("redeem: terms and health links open in a new tab with noopener", pg.locator('#acc-redeem-form a[target=_blank][rel=noopener]').count() == 2)
     check("G6 redeem screen has the refund wording", REFUND_EN in pg.inner_text("#acc-refund"))
     pg.check("#acc-accept"); shot(pg, "redeem-en")
-    check("redeem: enabled after both", not pg.locator("#acc-redeem-go").is_disabled())
+    check("redeem: enabled after both, button says Redeem my gift (P1)", not pg.locator("#acc-redeem-go").is_disabled() and pg.inner_text("#acc-redeem-go").strip().lower() == "redeem my gift")
     pg.click("#acc-redeem-go"); pg.wait_for_selector("#acc-redeem-ok")
     rd = [c for c in be.calls if c[0].endswith("s75-redeem-gift") and not c[1].get("lookup")]
     check("redeem: request says adult and accepted_terms, nothing else personal", rd and rd[0][1] == {"code": "75-abcd-efg2", "adult": True, "accepted_terms": True})

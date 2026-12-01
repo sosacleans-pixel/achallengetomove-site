@@ -26,7 +26,7 @@ check("F5 manifest name and short name", man["name"] == "A Challenge to Move: 75
 check("F3 CHD single date", "Updated: November 30, 2026." in chd and "November 29, 2026" not in chd)
 check("F4 ES companion apps paragraph and same-meaning line", "Las apps de 75 días (75 Adaptive y 75 All-In) también guardan" in priv and re.search(r'es-75-privacy.*?tienen el mismo significado', priv, re.S) is not None)
 check("terms still say not on sale yet", "These apps are not on sale yet." in terms and "Estas apps todavía no están a la venta." in terms)
-check("service worker cache bumped", "seventy-five-v8" in sw)
+check("service worker cache bumped", "seventy-five-v9" in sw)
 SD_EN = "Safety days don't count against you for the tasks you mark."
 SD_ES = "Los Días de seguridad no cuentan en tu contra para las tareas que marques."
 check("Attorney copy: terms Restarts line (EN and ES)", "A Safety day covers only the tasks you pick. Finish your other tasks, or add them to the Safety day, and you won't restart." in terms and "Un Día de seguridad cubre solo las tareas que elijas. Termina tus otras tareas, o agrégalas al Día de seguridad, y no reinicias." in terms)
@@ -35,6 +35,8 @@ i18n = rd("75-day/app/js/i18n.js")
 check("Attorney copy: All-In page meta, og, twitter and body use the new Safety day line", allin.count(SD_EN) == 3 and "Safety days don't count against you for the tasks you mark, and one of your two daily workouts" in allin)
 check("Attorney copy: products.json and app mode description (EN and ES)", SD_EN in rd("js/products.json") and SD_EN in i18n and SD_ES in i18n)
 check("Attorney copy: 'never count against you' for Safety days gone everywhere", not any(re.search(r"Safety days never count|d[ií]as de seguridad nunca", rd(f), re.I) for f in ("75-all-in/index.html", "75-adaptive/index.html", "purchase-terms/index.html", "js/products.json", "75-day/app/js/i18n.js")))
+check("Q7 honesty note (EN and ES)", "Tasks you marked for a Safety day count as done." in i18n and "Las tareas que marcaste para un Día de seguridad cuentan como hechas." in i18n and "Tasks you skipped" not in i18n)
+check("repo hygiene: no .pyc or __pycache__ committed, .gitignore covers them", "__pycache__/" in rd(".gitignore") and "*.pyc" in rd(".gitignore"))
 banned = ["75 " + "hard", "75" + "hard", "fris" + "ella", "1st " + "phorm", "no days off", "non-negotiable"]
 for rel in ("75-all-in/index.html", "75-adaptive/index.html", "purchase-terms/index.html", "privacy/index.html", "privacy/consumer-health-data/index.html", "index.html", "js/products.json"):
     t = rd(rel).lower()
