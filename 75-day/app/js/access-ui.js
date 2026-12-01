@@ -161,7 +161,9 @@ export function runGate(env) {
         $("#acc-retry")?.addEventListener("click", () => giftStatus(sessionId));
         $("#acc-cont")?.addEventListener("click", back);
         $("#acc-copy")?.addEventListener("click", async () => {
-          try { await navigator.clipboard.writeText(g.code); $("#acc-copy").textContent = t("acc_copied"); } catch { /* the code is on screen */ }
+          // The whole gift message: code, where to redeem, the redeem-by date, no fees, when access starts.
+          const msg = t("acc_gift_msg", { code: g.code, date: fd(g.redeem_by) });
+          try { await navigator.clipboard.writeText(msg); $("#acc-copy").textContent = t("acc_copied"); } catch { /* the code is on screen */ }
         });
       };
       show(render, bind);

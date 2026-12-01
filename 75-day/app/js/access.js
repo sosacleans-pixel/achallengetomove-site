@@ -10,7 +10,8 @@ export const SERVER = {
     "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9sbmNmd29oZnBncG15Z3hqcGNtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE3MzQ0ODgsImV4cCI6MjEwNzMxMDQ4OH0.rcjQ4E2oPVyth1bboHvwRFqUtwAAAkmUw1TGwF20_Uc",
 };
 export const AUTH_KEY = "seventy-five-auth";
-export const ACCESS_KEY = "seventy-five-access"; // { state, access_end, at }: dates only, no email
+export const ACCESS_KEY = "seventy-five-access"; // { state, access_end, checked_at }: dates only, no email
+export const OFFLINE_DAYS = 7; // the app may open offline only within this many days of the last successful online check
 export const INTENT_KEY = "seventy-five-intent"; // where to land after the sign-in link (buy, paid, gift)
 export const ACCESS_KEYS = [AUTH_KEY, ACCESS_KEY, INTENT_KEY];
 export const TIME_ZONE = "America/Denver";
@@ -189,13 +190,15 @@ export function readCache() {
   try { return JSON.parse(store().getItem(ACCESS_KEY) || "null"); } catch { return null; }
 }
 function writeCache(c) {
-  try { store().setItem(ACCESS_KEY, JSON.stringify({ ...c, at: Date.now() })); } catch { /* ignore */ }
+  try { store().setItem(ACCESS_KEY, JSON.stringify({ ...c, checked_at: Date.now() })); } catch { /* ignore */ }
 }
 export function clearCache() {
   try { store().removeItem(ACCESS_KEY); } catch { /* ignore */ }
 }
-/** The stored active period still covers today, so the app may open without a connection. */
-export function cachedActive(todayISO) {
+/** Offline opening: the stored active period still covers today AND the last successful online check was within 7 days.
+    A refund or hold is seen at the next online check, so offline use is capped. */
+export function cachedActive(todayISO, now = Date.now()) {
   const c = readCache();
-  return !!(c && c.state === "active" && /^\d{4}-\d{2}-\d{2}$/.test(c.access_end || "") && c.access_end >= todayISO);
+  return !!(c && c.state === "active" && /^\d{4}-\d{2}-\d{2}$/.test(c.access_end || "") && c.access_end >= todayISO
+    && Number.isFinite(c.checked_at) && c.checked_at <= now + 3600_000 && now - c.checked_at <= OFFLINE_DAYS * 86400_000);
 }
