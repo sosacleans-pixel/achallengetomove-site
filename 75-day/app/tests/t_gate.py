@@ -18,7 +18,7 @@ RCPT_ERR_EN = "Enter the recipient's name and a valid email address."
 GIFT_START_EN = "Access starts on the day the gift is redeemed, or the day after the recipient's current access ends if they already have access."
 GIFT_START_ES = 'El acceso empieza el día en que se canjea el regalo, o el día después de que termine el acceso actual de quien lo recibe si ya tiene acceso.'
 EXPIRY_EN = "When your Access Period ends, the app no longer opens your challenge. Your entries stay on this device until you delete them, and after you sign in you can still export or delete them from the access-ended screen." + " You can also buy a new 12-month Access Period or redeem a gift code from this screen."
-EXPIRY_ES = "Cuando termine tu Periodo de acceso, la app ya no abre tu reto. Lo que anotaste se queda en este dispositivo hasta que lo borres y, después de iniciar sesión, aún puedes exportarlo o borrarlo desde la pantalla de acceso terminado." + " También puedes comprar un nuevo Período de acceso de 12 meses o canjear un código de regalo desde esta pantalla."
+EXPIRY_ES = "Cuando termine tu Período de acceso, la app ya no abre tu reto. Lo que anotaste se queda en este dispositivo hasta que lo borres y, después de iniciar sesión, aún puedes exportarlo o borrarlo desde la pantalla de acceso terminado." + " También puedes comprar un nuevo Período de acceso de 12 meses o canjear un código de regalo desde esta pantalla."
 
 def denver_today():
     return datetime.now(ZoneInfo("America/Denver")).date()
