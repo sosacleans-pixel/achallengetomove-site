@@ -11,6 +11,9 @@ def check(name, cond, extra=""):
 
 def new_ctx(b, mock=None, vp=(390, 844), locale="en-US"):
     ctx = b.new_context(viewport={"width": vp[0], "height": vp[1]}, locale=locale, accept_downloads=True, timezone_id="America/Denver")
+    # These tests exercise the app itself, so the sales switch is forced OFF here whatever sales.js says
+    # (t_gate.py covers the switch both ways, and t_pages.py reads the real file).
+    ctx.route("**/75-day/app/js/sales.js", lambda r: r.fulfill(status=200, content_type="application/javascript", body="window.ACTM_75_SALES = { on: false };\ndocument.write('<script src=\"../../js/health-ack.js\" data-app=\"75-day\"><\\/script>');"))
     pg = ctx.new_page()
     pg.errors = []; pg.reqs = []
     pg.on("pageerror", lambda e: pg.errors.append(str(e)))

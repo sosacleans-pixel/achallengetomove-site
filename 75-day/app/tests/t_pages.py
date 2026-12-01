@@ -7,6 +7,8 @@ def check(name, cond):
     print(("PASS " if cond else "FAIL ") + name)
     if not cond: FAILS.append(name)
 
+REF_EN = "You can request a full refund within 3 days (72 hours) of purchase by emailing coachsalimheyaime@gmail.com from, or including, the email you used at checkout. A gift can be refunded within 3 days of purchase only if the gift code has not been redeemed."
+REF_ES = "Puedes pedir un reembolso completo dentro de los 3 días (72 horas) posteriores a tu compra escribiendo a coachsalimheyaime@gmail.com desde el correo electrónico que usaste al pagar (o incluyendo ese correo en tu mensaje). Un regalo se puede reembolsar dentro de los 3 días posteriores a la compra solo si el código de regalo no se ha canjeado."
 terms, allin, adapt = rd("purchase-terms/index.html"), rd("75-all-in/index.html"), rd("75-adaptive/index.html")
 chd, priv, man, sw = rd("privacy/consumer-health-data/index.html"), rd("privacy/index.html"), json.loads(rd("75-day/app/manifest.webmanifest")), rd("75-day/app/sw.js")
 
@@ -17,15 +19,32 @@ check("F2 ES language line in terms after Tus datos", re.search(r"<strong>Tus da
 for n, h in (("all-in", allin), ("adaptive", adapt)):
     check(f"F2 {n} disclaimer has EN and ES language sentence", "The 75-Day app is in English. Its health and safety, readiness, privacy and legal screens are also in Spanish. <span lang=\"es\">La app de 75 días está en inglés." in h)
     check(f"F5 {n} no full-commitment wording", not re.search(r"full[- ]commitment", h, re.I))
-    check(f"{n} no checkout link, still coming soon", "buy.stripe" not in h and "stripe" not in h.lower() and "Coming soon" in h)
+    check(f"{n} on sale: Available now, buy button goes into the app (no payment link on the page)", "buy.stripe" not in h and "stripe" not in h.lower() and "Coming soon" not in h and 'href="/75-day/app/#/buy"' in h and "Available now" in h)
+    check(f"G1 {n} one-purchase line (EN and ES)", "One purchase includes 75 Adaptive and 75 All-In." in h and "Una compra incluye 75 Adaptive y 75 All-In." in h)
+    check(f"G6 {n} refund wording is the canonical text", REF_EN in h and REF_ES in h)
+    check(f"{n} notify form removed", "notify-form" not in h and "formsubmit" not in h)
 check("F5 all-in title, og, twitter", allin.count("A Challenge to Move: 75 All-In | Structured 75-Day Habit Challenge App") == 3)
 check("F5 all-in h1", "<h1>75 All-In: A Structured 75-Day Habit Challenge</h1>" in allin)
 check("F5 adaptive title, og, twitter", adapt.count("A Challenge to Move: 75 Adaptive | Flexible 75-Day Habit Challenge App") == 3)
 check("F5 adaptive line", 'Want a stricter daily structure? See <a class="text-link" href="/75-all-in/">75 All-In</a>.' in adapt)
 check("F5 manifest name and short name", man["name"] == "A Challenge to Move: 75-Day app" and man["short_name"] == "75 Day")
-check("F3 CHD single date", "Updated: November 30, 2026." in chd and "November 29, 2026" not in chd)
+check("F3 CHD single updated date: December 1, 2026", "Updated: December 1, 2026." in chd and "Last updated: December 1, 2026" in chd and "November 29, 2026" not in chd)
 check("F4 ES companion apps paragraph and same-meaning line", "Las apps de 75 días (75 Adaptive y 75 All-In) también guardan" in priv and re.search(r'es-75-privacy.*?tienen el mismo significado', priv, re.S) is not None)
-check("terms still say not on sale yet", "These apps are not on sale yet." in terms and "Estas apps todavía no están a la venta." in terms)
+check("G7 terms: 'not on sale yet' lines for the 75-day apps removed (EN and ES)", "These apps are not on sale yet" not in terms and "Estas apps todavía no están a la venta" not in terms)
+check("G7 terms: new lead lines (EN and ES)", "<p>The general terms above apply to them, including the 12-month Access Period, and so does the following.</p>" in terms and "<p>Se les aplican los términos generales de arriba, incluido el Periodo de acceso de 12 meses, y también lo siguiente.</p>" in terms)
+check("G7 terms: 'price shown at checkout' wording kept", "one-time payment of the price shown at checkout" in terms)
+check("G7 terms: Last updated is December 1, 2026 (EN and ES)", "Last updated: December 1, 2026." in terms and "Última actualización: 1 de diciembre de 2026." in terms)
+check("G5 terms: expiry paragraph (EN and ES)", "When your Access Period ends, you can't start new days, but your entries stay on your device until you delete them, and you can still export them." in terms and "Cuando termine tu Periodo de acceso, no podrás empezar días nuevos, pero lo que anotaste se queda en tu dispositivo hasta que lo borres y aún puedes exportarlo." in terms)
+check("G6 terms: refund wording in the 75-day section is the canonical text (EN and ES)", REF_EN in terms and REF_ES in terms)
+check("G4 terms: no fees on an unredeemed code, recipient accepts at redemption", "There are no fees on an unredeemed gift code." in terms and "Un código de regalo sin canjear no tiene cargos." in terms)
+check("G8 privacy: 'contact only our web host' is gone everywhere", "contact only our web host" not in priv + chd and "solo se conectan con nuestro proveedor de alojamiento web" not in priv)
+check("G8 privacy: sign-in described (EN and ES), only email and access dates", "receives only your email address and your access dates" in priv and "recibe solo tu correo electrónico y tus fechas de acceso" in priv and "send only your email address and your access dates" in chd)
+check("G8 privacy: readiness, photos and logs are never sent (EN and ES)", "never sent" in priv and "nunca se envían" in priv)
+prods = {p["id"]: p for p in json.loads(rd("js/products.json"))["products"]}
+check("products.json: both 75 cards available at $11 with the in-app buy link, no notify fields", all(prods[i]["status"] == "available" and prods[i]["price"] == "$11" and prods[i]["actions"][0]["href"] == "/75-day/app/#/buy" and "notifyHref" not in prods[i] for i in ("75-adaptive", "75-all-in")))
+check("home cards: 75 apps show Available now", rd("index.html").count("hx-app-status--soon") == 1 and "75 Adaptive</span>" in rd("index.html"))
+check("G10 no launch mail: nothing in the site repo sends email to the notify list", "formsubmit" not in rd("75-all-in/index.html"))
+check("sales switch is ON in this branch", 'window.ACTM_75_SALES = { on: true };' in rd("75-day/app/js/sales.js"))
 check("service worker cache bumped", "seventy-five-v10" in sw)
 SD_EN = "Safety days don't count against you for the tasks you mark."
 SD_ES = "Los Días de seguridad no cuentan en tu contra para las tareas que marques."
