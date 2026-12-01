@@ -12,6 +12,8 @@ SID = "cs_test_a1b2c3d4e5f6g7h8"
 CORS = {"access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "POST, OPTIONS"}
 REFUND_EN = "You can request a full refund within 3 days (72 hours) of purchase by emailing coachsalimheyaime@gmail.com from, or including, the email you used at checkout. A gift can be refunded within 3 days of purchase only if the gift code has not been redeemed."
 REFUND_ES = "Puedes pedir un reembolso completo dentro de los 3 días (72 horas) posteriores a tu compra escribiendo a coachsalimheyaime@gmail.com desde el correo electrónico que usaste al pagar (o incluyendo ese correo en tu mensaje). Un regalo se puede reembolsar dentro de los 3 días posteriores a la compra solo si el código de regalo no se ha canjeado."
+GIFT_START_EN = "Access starts on the day the gift is redeemed, or the day after the recipient's current access ends if they already have access."
+GIFT_START_ES = 'El acceso empieza el día en que se canjea el regalo, o el día después de que termine el acceso actual de quien lo recibe si ya tiene acceso.'
 EXPIRY_EN = "When your Access Period ends, the app no longer opens your challenge. Your entries stay on this device until you delete them, and after you sign in you can still export or delete them from the access-ended screen."
 EXPIRY_ES = "Cuando termine tu Periodo de acceso, la app ya no abre tu reto. Lo que anotaste se queda en este dispositivo hasta que lo borres y, después de iniciar sesión, aún puedes exportarlo o borrarlo desde la pantalla de acceso terminado."
 
@@ -129,6 +131,7 @@ with sync_playwright() as p:
     check("G2 checkout summary (EN) with end date", f"One-time payment of $11. 12 months of access to both tracks, starting today and ending {end_en}. No automatic renewal. Refunds within 3 days. The app is in English; its health, safety, privacy and legal screens are also in Spanish." in t, pg.inner_text("#acc-summary"))
     check("G6 refund wording (EN) on the buy screen", REFUND_EN in pg.inner_text("#acc-refund"))
     check("gift summary shows redeem-by 5 years out and the refund-only-while-unredeemed rule", full_date(today.replace(year=today.year + 5)) in pg.inner_text("#acc-gift-summary") and "a gift only while the code has not been redeemed" in pg.inner_text("#acc-gift-summary"))
+    check("gift summary on the buy screen has the exact start sentence (EN)", GIFT_START_EN in pg.inner_text("#acc-gift-summary"))
     check("terms link opens in a new tab with noopener", pg.locator('#acc-buy a[href="/purchase-terms/#app-75-day"][target=_blank][rel=noopener]').count() == 1)
     check("buy screen has no app, readiness or ack", pg.locator("#ready-form").count() == 0 and pg.locator("input[data-hs=tick]").count() == 0)
     shot(pg, "buy-en")
@@ -136,6 +139,7 @@ with sync_playwright() as p:
     check("G1 (ES) 'Una compra incluye 75 Adaptive y 75 All-In.'", "Una compra incluye 75 Adaptive y 75 All-In." in t)
     check("G2 checkout summary (ES) with end date", f"Pago único de $11. 12 meses de acceso a las dos opciones, desde hoy hasta el {end_es}. Sin renovación automática. Reembolsos dentro de 3 días. La app está en inglés; sus pantallas de salud, seguridad, privacidad y legales también están en español." in t, pg.inner_text("#acc-summary"))
     check("G6 refund wording (ES) on the buy screen", REFUND_ES in pg.inner_text("#acc-refund"))
+    check("gift summary on the buy screen has the exact start sentence (ES)", GIFT_START_ES in pg.inner_text("#acc-gift-summary"))
     shot(pg, "buy-es")
     pg.click("#lang-toggle"); pg.wait_for_selector("#acc-buy")
     pg.click("#acc-buy-btn"); pg.wait_for_selector("#stripe-stub")
@@ -291,19 +295,19 @@ with sync_playwright() as p:
     check("gift: shows the code and sent only the session id", pg.inner_text("#acc-code") == "75-ABCD-EFG2" and gc and gc[0][1] == {"session_id": SID})
     ry = be.gift["redeem_by"]; ry_d = datetime.fromisoformat(ry).date()
     check("G4 redeem-by date shown and at least 5 years out", full_date(ry_d) in pg.inner_text("#acc-redeemby") and (ry_d - today).days >= 5 * 365)
-    check("G4 access starts at redemption, no fees, refund rule", "start on the day they redeem it" in t and "no fees" in t.lower() and REFUND_EN in pg.inner_text("#acc-refund"))
+    check("G4 access starts at redemption, no fees, refund rule", GIFT_START_EN in t and "no fees" in t.lower() and REFUND_EN in pg.inner_text("#acc-refund"))
     shot(pg, "gift-status-en")
     ctx.grant_permissions(["clipboard-read", "clipboard-write"], origin=ORIGIN)
     check("P4 button reads 'Copy gift message'", pg.inner_text("#acc-copy").strip() == "Copy gift message")
     pg.click("#acc-copy"); pg.wait_for_function("document.querySelector('#acc-copy').textContent.includes('copied')")
     clip = pg.evaluate("navigator.clipboard.readText()")
-    check("P4 copied text is the memo's gift message with code, URL, redeem-by date, no fees, start-on-redeem (EN)", clip == f"A gift for you: the A Challenge to Move 75-Day app (75 Adaptive and 75 All-In). Gift code: 75-ABCD-EFG2. Redeem it at https://achallengetomove.com/75-day/app/ by {full_date(ry_d)}. No fees. Your 12 months of access start when you redeem it.", clip)
+    check("P4 copied text is the memo's gift message with code, URL, redeem-by date, no fees, start-on-redeem (EN)", clip == f"A gift for you: the A Challenge to Move 75-Day app (75 Adaptive and 75 All-In). Gift code: 75-ABCD-EFG2. Redeem it at https://achallengetomove.com/75-day/app/ by {full_date(ry_d)}. No fees. Your 12 months of access start when you redeem it, or the day after your current access ends if you already have access.", clip)
     pg.click("#lang-toggle"); pg.wait_for_selector("#acc-code")
-    check("G4 / G6 (ES) gift screen and refund wording", REFUND_ES in pg.inner_text("#acc-refund") and "empiezan el día en que lo canjee" in txt(pg))
+    check("G4 / G6 (ES) gift screen and refund wording", REFUND_ES in pg.inner_text("#acc-refund") and GIFT_START_ES in txt(pg))
     check("P4 button reads 'Copiar mensaje de regalo'", pg.inner_text("#acc-copy").strip() == "Copiar mensaje de regalo")
     pg.click("#acc-copy"); pg.wait_for_function("document.querySelector('#acc-copy').textContent.includes('copiado')")
     clip = pg.evaluate("navigator.clipboard.readText()")
-    check("P4 copied text (ES)", clip == f"Un regalo para ti: la app 75-Day de A Challenge to Move (75 Adaptive y 75 All-In). Código de regalo: 75-ABCD-EFG2. Canjéalo en https://achallengetomove.com/75-day/app/ hasta el {full_date(ry_d, 'es')}. Sin cargos. Tus 12 meses de acceso empiezan cuando lo canjees.", clip)
+    check("P4 copied text (ES)", clip == f"Un regalo para ti: la app 75-Day de A Challenge to Move (75 Adaptive y 75 All-In). Código de regalo: 75-ABCD-EFG2. Canjéalo en https://achallengetomove.com/75-day/app/ hasta el {full_date(ry_d, 'es')}. Sin cargos. Tus 12 meses de acceso empiezan cuando lo canjees, o el día después de que termine tu acceso actual si ya tienes acceso.", clip)
     shot(pg, "gift-status-es")
     ctx.close()
     be = Backend(); be.gift_status = 404
