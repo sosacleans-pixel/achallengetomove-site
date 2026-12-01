@@ -53,7 +53,7 @@ check("products.json: both 75 cards available at $11 with the in-app buy link, n
 check("home cards: 75 apps show Available now", rd("index.html").count("hx-app-status--soon") == 1 and "75 Adaptive</span>" in rd("index.html"))
 check("G10 no launch mail: nothing in the site repo sends email to the notify list", "formsubmit" not in rd("75-all-in/index.html"))
 check("sales switch is ON in this branch", 'window.ACTM_75_SALES = { on: true };' in rd("75-day/app/js/sales.js"))
-check("service worker cache bumped", "seventy-five-v10" in sw)
+check("service worker cache bumped", "seventy-five-v11" in sw)
 GS_EN = "Access starts on the day the gift is redeemed, or the day after the recipient's current access ends if they already have access."
 GS_ES = "El acceso empieza el día en que se canjea el regalo, o el día después de que termine el acceso actual de quien lo recibe si ya tiene acceso."
 check("gift start sentence is exact in the 75-Day terms intro (EN and ES), old wording gone", GS_EN in terms and GS_ES in terms and "access starts when the recipient redeems it" not in terms and "el acceso empieza cuando la persona que lo recibe lo canjea" not in terms)

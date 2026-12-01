@@ -12,10 +12,13 @@ SID = "cs_test_a1b2c3d4e5f6g7h8"
 CORS = {"access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "POST, OPTIONS"}
 REFUND_EN = "You can request a full refund within 3 days (72 hours) of purchase by emailing coachsalimheyaime@gmail.com from, or including, the email you used at checkout. A gift can be refunded within 3 days of purchase only if the gift code has not been redeemed."
 REFUND_ES = "Puedes pedir un reembolso completo dentro de los 3 días (72 horas) posteriores a tu compra escribiendo a coachsalimheyaime@gmail.com desde el correo electrónico que usaste al pagar (o incluyendo ese correo en tu mensaje). Un regalo se puede reembolsar dentro de los 3 días posteriores a la compra solo si el código de regalo no se ha canjeado."
+RCPT_NOTE_EN = "After checkout, we email the gift code to the recipient at this address, and you get a copy in your receipt. We use their name and email only to deliver the gift."
+RCPT_NOTE_ES = "Después de pagar, enviamos el código de regalo por correo electrónico a quien lo recibe, a la dirección que nos des, y tú recibes una copia en tu recibo. Usamos su nombre y su correo solo para entregar el regalo."
+RCPT_ERR_EN = "Enter the recipient's name and a valid email address."
 GIFT_START_EN = "Access starts on the day the gift is redeemed, or the day after the recipient's current access ends if they already have access."
 GIFT_START_ES = 'El acceso empieza el día en que se canjea el regalo, o el día después de que termine el acceso actual de quien lo recibe si ya tiene acceso.'
-EXPIRY_EN = "When your Access Period ends, the app no longer opens your challenge. Your entries stay on this device until you delete them, and after you sign in you can still export or delete them from the access-ended screen."
-EXPIRY_ES = "Cuando termine tu Periodo de acceso, la app ya no abre tu reto. Lo que anotaste se queda en este dispositivo hasta que lo borres y, después de iniciar sesión, aún puedes exportarlo o borrarlo desde la pantalla de acceso terminado."
+EXPIRY_EN = "When your Access Period ends, the app no longer opens your challenge. Your entries stay on this device until you delete them, and after you sign in you can still export or delete them from the access-ended screen." + " You can also buy a new 12-month Access Period or redeem a gift code from this screen."
+EXPIRY_ES = "Cuando termine tu Periodo de acceso, la app ya no abre tu reto. Lo que anotaste se queda en este dispositivo hasta que lo borres y, después de iniciar sesión, aún puedes exportarlo o borrarlo desde la pantalla de acceso terminado." + " También puedes comprar un nuevo Período de acceso de 12 meses o canjear un código de regalo desde esta pantalla."
 
 def denver_today():
     return datetime.now(ZoneInfo("America/Denver")).date()
@@ -35,7 +38,7 @@ class Backend:
         self.access_seq = None          # list of states returned in turn, last one repeats
         self.offline = False
         self.calls = []
-        self.gift = {"ok": True, "code": "75-ABCD-EFG2", "redeem_by": (datetime.now().date().replace(year=datetime.now().year + 5)).isoformat(), "purchased_on": datetime.now().date().isoformat(), "redeemed": False, "refunded": False}
+        self.gift = {"ok": True, "code": "75-ABCD-EFG2", "redeem_by": (datetime.now().date().replace(year=datetime.now().year + 5)).isoformat(), "purchased_on": datetime.now().date().isoformat(), "redeemed": False, "refunded": False, "recipient_name": "Sam Rivera", "recipient_email": "sam@example.com"}
         self.gift_status = 200
         self.lookup = (200, {"ok": True, "gift": {"redeem_by": "2031-12-01", "redeemed": False, "refunded": False}})
         self.redeem = (200, {"ok": True, "access_end": "2027-11-30"})
@@ -163,9 +166,29 @@ with sync_playwright() as p:
 
     be = Backend()
     ctx, pg = gate_ctx(b, be)
-    pg.goto(BASE); pg.wait_for_selector("#acc-buy"); pg.click("#acc-gift-btn"); pg.wait_for_selector("#stripe-stub")
+    pg.goto(BASE); pg.wait_for_selector("#acc-buy")
+    check("S1 gift card has recipient name, recipient email and optional sender fields, with the delivery note (EN)", all(pg.locator(x).count() == 1 for x in ("#acc-rc-name", "#acc-rc-email", "#acc-rc-from")) and RCPT_NOTE_EN in pg.inner_text("#acc-rc-note") and pg.get_attribute("#acc-rc-email", "type") == "email")
+    check("S2 gift summary on the buy screen shows the redeem-by date (5 years out)", full_date(today.replace(year=today.year + 5)) in pg.inner_text("#acc-gift-summary"))
+    shot(pg, "buy-gift-fields-en")
+    pg.click("#acc-gift-btn"); pg.wait_for_function("document.querySelector('#acc-rc-err').textContent.trim().length > 0")
+    check("S1 gift checkout is blocked with no recipient: error shown, nothing sent to checkout", RCPT_ERR_EN in pg.inner_text("#acc-rc-err") and not [c for c in be.calls if c[0] == "/functions/v1/s75-checkout"])
+    pg.fill("#acc-rc-name", "Sam Rivera"); pg.fill("#acc-rc-email", "not an email"); pg.click("#acc-gift-btn"); pg.wait_for_function("document.querySelector('#acc-rc-err').textContent.trim().length > 0")
+    check("S1 gift checkout is blocked with a bad email, and the typed name is kept", pg.input_value("#acc-rc-name") == "Sam Rivera" and not [c for c in be.calls if c[0] == "/functions/v1/s75-checkout"])
+    pg.fill("#acc-rc-email", "sam@example.com"); pg.fill("#acc-rc-from", "Alex Kim")
+    pg.click("#lang-toggle"); pg.wait_for_selector("#acc-rc-name")
+    check("S1 language switch keeps the typed values; labels and note are Spanish", pg.input_value("#acc-rc-email") == "sam@example.com" and pg.input_value("#acc-rc-from") == "Alex Kim" and RCPT_NOTE_ES in pg.inner_text("#acc-rc-note") and "Nombre de quien recibe el regalo" in pg.inner_text("#acc-gift"))
+    shot(pg, "buy-gift-fields-es")
+    pg.click("#lang-toggle"); pg.wait_for_selector("#acc-rc-name")
+    pg.click("#acc-gift-btn"); pg.wait_for_selector("#stripe-stub")
     co = [c for c in be.calls if c[0] == "/functions/v1/s75-checkout"]
-    check("gift: checkout call kind gift", len(co) == 1 and co[0][1]["kind"] == "gift")
+    check("S1 gift: one checkout call with kind gift, the recipient name and email, and the sender name", len(co) == 1 and co[0][1] == {"kind": "gift", "lang": "en", "recipient_name": "Sam Rivera", "recipient_email": "sam@example.com", "sender_name": "Alex Kim"}, str(co))
+    ctx.close()
+
+    be = Backend()
+    ctx, pg = gate_ctx(b, be)
+    pg.goto(BASE); pg.wait_for_selector("#acc-buy"); pg.fill("#acc-rc-name", "Sam"); pg.fill("#acc-rc-email", "sam@example.com"); pg.click("#acc-gift-btn"); pg.wait_for_selector("#stripe-stub")
+    co = [c for c in be.calls if c[0] == "/functions/v1/s75-checkout"]
+    check("S1 the sender name is optional and left out when empty", co[0][1] == {"kind": "gift", "lang": "en", "recipient_name": "Sam", "recipient_email": "sam@example.com"}, str(co))
     ctx.close()
 
     be = Backend(); be.checkout = (403, {"ok": False, "error": "not on sale yet"})
@@ -248,6 +271,23 @@ with sync_playwright() as p:
     check("401 from the server: back to sign-in, session cleared", pg.evaluate("localStorage.getItem('seventy-five-auth')") is None)
     ctx.close()
 
+    # ---------- access ended: Buy again and Redeem a gift reuse the buy and redeem screens (S3) ----------
+    be = Backend(); be.access = {"state": "expired", "access_end": "2026-11-29"}
+    ctx, pg = gate_ctx(b, be)
+    pg.goto(BASE + "#/today"); pg.wait_for_selector("#acc-expired"); pg.click("#acc-buy-again"); pg.wait_for_selector("#acc-buy")
+    check("S3 Buy again opens the existing buy screen (summary, refund rule, gift card)", "$11" in pg.inner_text("#acc-summary") and REFUND_EN in pg.inner_text("#acc-refund") and pg.locator("#acc-gift").count() == 1 and pg.locator("#acc-buy-btn").count() == 1)
+    pg.click("#acc-buy-btn"); pg.wait_for_selector("#stripe-stub")
+    co = [c for c in be.calls if c[0] == "/functions/v1/s75-checkout"]
+    check("S3 Buy again goes to a new purchase checkout (separate one-time payment, same call)", len(co) == 1 and co[0][1] == {"kind": "purchase", "lang": "en"})
+    ctx.close()
+    be = Backend(); be.access = {"state": "expired", "access_end": "2026-11-29"}
+    ctx, pg = gate_ctx(b, be)
+    pg.goto(BASE + "#/today"); pg.wait_for_selector("#acc-expired"); pg.click("#acc-redeem-gift"); pg.wait_for_selector("#acc-redeem-form")
+    check("S3 Redeem a gift opens the existing redeem screen", pg.locator("#acc-code-in").count() == 1 and pg.locator("#acc-check").count() == 1)
+    pg.click("#acc-back"); pg.wait_for_selector("#acc-expired")
+    check("S3 Back from the redeem screen returns to the access-ended screen", pg.locator("#acc-buy-again").count() == 1)
+    ctx.close()
+
     # ---------- access ended (G5) ----------
     be = Backend(); be.access = {"state": "expired", "access_end": "2026-11-29"}
     ctx, pg = gate_ctx(b, be)
@@ -259,6 +299,7 @@ with sync_playwright() as p:
     check("G5 end date shown", full_date(datetime(2026, 11, 29).date()) in t)
     check("G5 no new days: the app itself is not open (no nav, no readiness, no track screens)", pg.locator("#bottom-nav:not(.hidden)").count() == 0 and pg.locator("#ready-form").count() == 0 and pg.locator("#mode-all-in").count() == 0)
     check("G5 entries still on the device while the screen shows", "keep-me" in pg.evaluate("localStorage.getItem('seventy-five-v1')"))
+    check("S3 expired screen has 'Buy again' and 'Redeem a gift' buttons next to Export, Delete and Sign out", pg.inner_text("#acc-buy-again").strip() == "Buy again" and pg.inner_text("#acc-redeem-gift").strip() == "Redeem a gift" and pg.locator("#acc-export").count() == 1)
     shot(pg, "expired-en")
     with pg.expect_download() as dl:
         pg.click("#acc-export")
@@ -267,6 +308,7 @@ with sync_playwright() as p:
     check("G5 export still works and holds the saved entries", dl.value.suggested_filename == "seventy-five-export.json" and "keep-me" in ex)
     pg.click("#lang-toggle"); pg.wait_for_selector("#acc-expired")
     check("G5 expiry text (ES)", EXPIRY_ES in pg.inner_text("#acc-expiry-note"))
+    check("S3 expired screen buttons (ES)", pg.inner_text("#acc-buy-again").strip() == "Volver a comprar" and pg.inner_text("#acc-redeem-gift").strip() == "Canjear un regalo")
     shot(pg, "expired-es")
     check("G5 export request sent nothing to the server", not [c for c in be.calls if c[0] != "/functions/v1/s75-access"])
     pg.click("#lang-toggle"); pg.wait_for_selector("#acc-expired")
@@ -309,6 +351,7 @@ with sync_playwright() as p:
     ry = be.gift["redeem_by"]; ry_d = datetime.fromisoformat(ry).date()
     check("G4 redeem-by date shown and at least 5 years out", full_date(ry_d) in pg.inner_text("#acc-redeemby") and (ry_d - today).days >= 5 * 365)
     check("G4 access starts at redemption, no fees, refund rule", GIFT_START_EN in t and "no fees" in t.lower() and REFUND_EN in pg.inner_text("#acc-refund"))
+    check("S1 gift screen says the code is being emailed to the recipient (name and email), and the buyer can still give it themselves", "We are emailing this code to Sam Rivera at sam@example.com. You can also give it to them yourself." in pg.inner_text("#acc-gift-lead"))
     shot(pg, "gift-status-en")
     ctx.grant_permissions(["clipboard-read", "clipboard-write"], origin=ORIGIN)
     check("P4 button reads 'Copy gift message'", pg.inner_text("#acc-copy").strip() == "Copy gift message")
@@ -321,6 +364,7 @@ with sync_playwright() as p:
     pg.click("#acc-copy"); pg.wait_for_function("document.querySelector('#acc-copy').textContent.includes('copiado')")
     clip = pg.evaluate("navigator.clipboard.readText()")
     check("P4 copied text (ES)", clip == f"Un regalo para ti: la app 75-Day de A Challenge to Move (75 Adaptive y 75 All-In). Código de regalo: 75-ABCD-EFG2. Canjéalo en https://achallengetomove.com/75-day/app/ hasta el {full_date(ry_d, 'es')}. Sin cargos. Tus 12 meses de acceso empiezan cuando lo canjees, o el día después de que termine tu acceso actual si ya tienes acceso.", clip)
+    check("S1 gift screen (ES) says the code is being emailed to the recipient", "Estamos enviando este código por correo electrónico a Sam Rivera, a la dirección sam@example.com. También puedes dárselo tú." in pg.inner_text("#acc-gift-lead"))
     shot(pg, "gift-status-es")
     ctx.close()
     be = Backend(); be.gift_status = 404
