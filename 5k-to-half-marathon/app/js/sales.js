@@ -4,4 +4,4 @@
    Salim turns sales on (see the backend README, "5K to Half Marathon"); until then this stays false.
    While on, the app loads the Health and safety acknowledgement script itself after sign-in, so the order is:
    sign-in, health acknowledgement, plan. */
-window.ACTM_HM_SALES = { on: false };
+window.ACTM_HM_SALES = { on: true };

@@ -111,7 +111,9 @@ with sync_playwright() as p:
     check("S0 sales off: Spanish", "aún no está a la venta" in txt(pg).lower())
     ctx.close()
     real_off = re.search(r"window\.ACTM_HM_SALES = \{ on: false \};", open(os.path.join(ROOT, "5k-to-half-marathon/app/js/sales.js")).read()) is not None
-    check("S0 the repo's sales.js has the switch OFF (this branch is the staged, sales-off app)", real_off or os.environ.get("HM_EXPECT_ON") == "1")
+    real_on = re.search(r"window\.ACTM_HM_SALES = \{ on: true \};", open(os.path.join(ROOT, "5k-to-half-marathon/app/js/sales.js")).read()) is not None
+    expect_on = os.environ.get("HM_EXPECT_ON") == "1"
+    check("S0 the repo's sales.js switch is " + ("ON (sales-on branch)" if expect_on else "OFF (staged app)"), real_on if expect_on else real_off)
 
     # ---------- sales on, signed out ----------
     be = Backend()
@@ -296,6 +298,33 @@ with sync_playwright() as p:
         pg.wait_for_selector("#hm-plan-err", timeout=15000)
         check("P9 plan refused (403): error screen with Try again, no app, at most 2 plan calls (no reload loop)", pg.locator("#onboard-form").count() == 0 and pg.locator("#hm-plan-retry").count() == 1 and len([c for c in be.calls if c[0].endswith("hm-plan")]) <= 2, str(len(be.calls)))
         ctx.close()
+
+
+    # ---------- site pages: product page, hub card, terms, privacy, CHD, Doing a 5K copy ----------
+    def page(path): return open(os.path.join(ROOT, path), encoding="utf-8").read()
+    prod = page("5k-to-half-marathon/index.html"); terms = page("purchase-terms/index.html"); home = page("index.html")
+    cards = json.load(open(os.path.join(ROOT, "js/products.json"), encoding="utf-8"))
+    cards = cards if isinstance(cards, list) else cards["products"]
+    card = [c for c in cards if c["id"] == "5k-to-half-marathon"][0]
+    sec = terms.split('id="app-5k-half"')[1].split('<h3 id="app-75-day"')[0]
+    sec_es = terms.split('id="app-5k-half-es"')[1].split('<h4 id="app-75-day-es"')[0]
+    if expect_on:
+        check("W1 product page: buy link to the app, $6.99, 12 months, refund text, terms link", 'href="/5k-to-half-marathon/app/#/buy"' in prod and "$6.99 one-time payment" in prod and "12 months of access" in prod and 'href="/purchase-terms/#app-5k-half"' in prod)
+        check("W1 product page: no Coming soon badge, no Notify form", "Coming soon" not in prod and "notify-form" not in prod and "badge-live" in prod)
+        check("W1 product page: Spanish price line", "Pago único de $6.99" in prod)
+        check("W2 products.json card: available, $6.99, buy link", card["status"] == "available" and card["price"] == "$6.99" and card["actions"][0]["href"] == "/5k-to-half-marathon/app/#/buy" and "12 months" in card["note"])
+        check("W3 hub card says Available now, notify blurb no longer names the half", "hx-app-status--soon" not in home.split('href="/5k-to-half-marathon/"')[1].split("</a>")[0] and "Be the first to know when new challenges go live." in home)
+        check("W4 terms section (EN): live copy, price left to checkout, gifts, refunds, health, language", "not on sale yet" not in sec and "12-month Access Period" in sec and "Gifts." in sec and "Refunds." in sec and "Health." in sec and "Language." in sec and "Your data." in sec)
+        check("W4 terms section (ES) matches the EN paragraph count", "todavía no está a la venta" not in sec_es and sec.count("<p") == sec_es.count("<p"), (sec.count("<p"), sec_es.count("<p")))
+        check("W4 terms: no em or en dash, no 75 Hard, no 75-Day words in the half section", not DASH.search(sec + sec_es) and "75 Hard" not in sec + sec_es and not re.search(r"Adaptive|All-In|Day 75", sec + sec_es))
+        for pth in ("privacy/index.html", "privacy/consumer-health-data/index.html"):
+            h = page(pth)
+            check(f"W5 {pth}: 5K to Half Marathon data lines, EN and ES", "5K to Half Marathon" in h and 'aria-labelledby="es-half-' in h and not DASH.search(h))
+        check("W6 Doing a 5K copy: coming soon removed (page and EN/ES app copy)", "(coming soon)" not in page("doing-a-5k/index.html") and "(coming soon)" not in page("doing-a-5k/app/js/ladder/copy.js") and "(próximamente)" not in page("doing-a-5k/app/js/ladder/copy.js"))
+    else:
+        check("W1 (sales off) product page unchanged: Coming soon and Notify form", "Coming soon" in prod and "notify-form" in prod and "/app/#/buy" not in prod)
+        check("W2 (sales off) products.json card still coming_soon", card["status"] == "coming_soon")
+        check("W4 (sales off) terms still say not on sale yet", "not on sale yet" in sec)
 
     b.close()
 

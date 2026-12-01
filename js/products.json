@@ -120,15 +120,32 @@
       "typeLabel": "App",
       "title": "5K to Half Marathon",
       "description": "Build from 5K to 13.1 miles with structured runs, strength, and recovery in the app.",
-      "status": "coming_soon",
+      "status": "available",
       "image": {
         "svg": "/icons/logo.svg",
         "width": 512,
         "height": 512,
-        "alt": "5K to Half Marathon app (coming soon)"
+        "alt": "5K to Half Marathon app"
       },
-      "notifySubject": "Notify me: 5K to Half Marathon",
-      "actions": []
+      "actions": [
+        {
+          "kind": "link",
+          "label": "Get the app, $6.99",
+          "href": "/5k-to-half-marathon/app/#/buy",
+          "variant": "primary",
+          "newTab": false
+        },
+        {
+          "kind": "link",
+          "label": "Program details",
+          "href": "/5k-to-half-marathon/",
+          "variant": "secondary",
+          "newTab": false
+        }
+      ],
+      "tagline": "Build from 5K to 13.1 miles with structured runs, strength, and recovery.",
+      "price": "$6.99",
+      "note": "$6.99 one-time payment. 12 months of access. No automatic renewal. Refunds within 3 days."
     },
     {
       "id": "75-adaptive",
