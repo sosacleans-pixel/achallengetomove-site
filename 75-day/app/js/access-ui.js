@@ -28,6 +28,8 @@ export function runGate(env) {
     };
     const open = () => { env.setView(null); resolve(); };
     const back = () => start(null);
+    const rc = { name: "", email: "", from: "" }; // gift form values survive a language redraw
+    const EMAIL_OK = /^[^\s@,;<>"()]+@[^\s@,;<>"()]+\.[^\s@,;<>"()]+$/;
 
     /* ---- sign in ---- */
     function signIn({ notice = "", err = "", intent = null, sent = false } = {}) {
@@ -83,20 +85,29 @@ export function runGate(env) {
           <p id="acc-summary">${E("acc_summary", { end: fd(A.accessEnd(d)) })}</p>
           <p id="acc-refund" class="muted small">${E("acc_refund")}</p>
           <p class="muted small">${ext(TERMS_URL, t("acc_terms_link"))}</p>
-          ${notice ? `<p role="alert" id="acc-err">${E(notice)}</p>` : ""}
+          ${notice && notice !== "acc_rcpt_err" ? `<p role="alert" id="acc-err">${E(notice)}</p>` : ""}
           <button type="button" class="btn btn-primary btn-block" id="acc-buy-btn">${E("acc_buy_btn")}</button>
         </div>
         <div class="card" id="acc-gift">
           <h2>${E("acc_gift_heading")}</h2>
           <p id="acc-gift-summary">${E("acc_summary_gift", { redeemBy: fd(A.redeemBy(d)) })}</p>
+          <label class="field"><span>${E("acc_rcpt_name")}</span><input id="acc-rc-name" value="${esc(rc.name)}" maxlength="80" autocomplete="off"></label>
+          <label class="field"><span>${E("acc_rcpt_email")}</span><input id="acc-rc-email" type="email" value="${esc(rc.email)}" maxlength="254" autocomplete="off" inputmode="email" autocapitalize="none" spellcheck="false"></label>
+          <label class="field"><span>${E("acc_rcpt_from")}</span><input id="acc-rc-from" value="${esc(rc.from)}" maxlength="80" autocomplete="off"></label>
+          <p class="muted small" id="acc-rc-note">${E("acc_rcpt_note")}</p>
+          <p role="alert" id="acc-rc-err" class="small">${notice === "acc_rcpt_err" ? E("acc_rcpt_err") : ""}</p>
           <button type="button" class="btn btn-secondary btn-block" id="acc-gift-btn">${E("acc_gift_btn")}</button>
         </div>
         <p><button type="button" class="btn btn-secondary btn-block" id="acc-have-code">${E("acc_have_code")}</button></p>
         <p><button type="button" class="link-button" id="acc-so">${E("acc_signout")}</button></p>`;
       const go = async (kind) => {
+        if (kind === "gift") {
+          rc.name = ($("#acc-rc-name")?.value || "").trim(); rc.email = ($("#acc-rc-email")?.value || "").trim(); rc.from = ($("#acc-rc-from")?.value || "").trim();
+          if (!rc.name || !EMAIL_OK.test(rc.email)) return buy({ notice: "acc_rcpt_err" });
+        }
         $("#acc-buy-btn").disabled = true; $("#acc-gift-btn").disabled = true;
         try {
-          const url = await A.startCheckout(kind, lang());
+          const url = await A.startCheckout(kind, lang(), kind === "gift" ? rc : undefined);
           location.assign(url);
         } catch (x) {
           if (x.code === "signin") return signIn();
@@ -104,6 +115,7 @@ export function runGate(env) {
         }
       };
       show(render, () => {
+        for (const [id, k] of [["#acc-rc-name", "name"], ["#acc-rc-email", "email"], ["#acc-rc-from", "from"]]) $(id)?.addEventListener("input", (e) => { rc[k] = e.target.value; });
         $("#acc-buy-btn")?.addEventListener("click", () => go("purchase"));
         $("#acc-gift-btn")?.addEventListener("click", () => go("gift"));
         $("#acc-have-code")?.addEventListener("click", () => redeem());
@@ -148,7 +160,7 @@ export function runGate(env) {
         <div class="card" id="acc-gift-status">
           ${g ? `<p class="gift-code" id="acc-code" style="font-size:1.6rem;font-weight:900;letter-spacing:.06em">${esc(g.code)}</p>
             <button type="button" class="btn btn-secondary" id="acc-copy">${E("acc_copy")}</button>
-            <p>${E("acc_gift_lead")}</p>
+            <p id="acc-gift-lead">${g.recipient_email && g.recipient_name ? E("acc_gift_sent", { name: g.recipient_name, email: g.recipient_email }) : E("acc_gift_lead")}</p>
             <p id="acc-redeemby">${E("acc_gift_redeemby", { date: fd(g.redeem_by) })}</p>
             <p class="muted">${E("acc_gift_nofees")}</p>
             <p class="muted small" id="acc-refund">${E("acc_refund")}</p>
@@ -230,10 +242,14 @@ export function runGate(env) {
         <div class="card" id="acc-expired">
           ${endDate ? `<p>${E("acc_expired_on", { end: fd(endDate) })}</p>` : ""}
           <p id="acc-expiry-note">${E("acc_expiry_note")}</p>
-          <button type="button" class="btn btn-primary btn-block" id="acc-export">${E("acc_export")}</button>
+          <button type="button" class="btn btn-primary btn-block" id="acc-buy-again">${E("acc_buy_again")}</button>
+          <p><button type="button" class="btn btn-secondary btn-block" id="acc-redeem-gift">${E("acc_redeem_gift")}</button></p>
+          <button type="button" class="btn btn-secondary btn-block" id="acc-export">${E("acc_export")}</button>
           <p><button type="button" class="btn btn-secondary btn-block" id="acc-delete">${E("acc_delete")}</button></p>
           <p><button type="button" class="link-button" id="acc-so">${E("acc_signout")}</button></p>
         </div>`, () => {
+        $("#acc-buy-again")?.addEventListener("click", () => buy());
+        $("#acc-redeem-gift")?.addEventListener("click", () => redeem());
         $("#acc-export")?.addEventListener("click", () => env.exportData());
         $("#acc-delete")?.addEventListener("click", () => env.deleteData());
         $("#acc-so")?.addEventListener("click", () => { A.signOut(); signIn(); });

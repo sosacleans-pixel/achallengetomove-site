@@ -155,8 +155,11 @@ export async function fetchStatus() {
   return { state: body.state, access_end: body.access_end || null };
 }
 /** Returns the Stripe Checkout URL. Rejects with code "closed" (sales off), "signin", "network" or "server". */
-export async function startCheckout(kind, lang) {
-  const { status, body } = await call("s75-checkout", { kind, lang: lang === "es" ? "es" : "en" });
+export async function startCheckout(kind, lang, recipient) {
+  const payload = { kind, lang: lang === "es" ? "es" : "en" };
+  // A gift is emailed to the recipient: their name and email (and, optionally, the buyer's name) go to the checkout call, nowhere else.
+  if (kind === "gift" && recipient) Object.assign(payload, { recipient_name: recipient.name, recipient_email: recipient.email }, recipient.from ? { sender_name: recipient.from } : {});
+  const { status, body } = await call("s75-checkout", payload);
   if (status === 403) throw fail("closed", "closed", 403);
   if (status !== 200 || !body.ok || !/^https:\/\/checkout\.stripe\.com\//.test(String(body.url || ""))) throw fail("server", "server", status);
   return body.url;
@@ -166,7 +169,7 @@ export async function fetchGiftCode(sessionId) {
   if (status === 404) throw fail("pending", "pending", 404);
   if (status === 403) throw fail("notyours", "notyours", 403);
   if (status !== 200 || !body.ok) throw fail("server", "server", status);
-  return body; // { code, redeem_by, purchased_on, redeemed, refunded }
+  return body; // { code, redeem_by, purchased_on, redeemed, refunded, recipient_name, recipient_email }
 }
 export async function lookupGift(code) {
   const { status, body } = await call("s75-redeem-gift", { code, lookup: true });
