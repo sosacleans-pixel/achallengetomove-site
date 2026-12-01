@@ -1,4 +1,4 @@
-const CACHE = "doing-a-5k-v22-paywall";
+const CACHE = "doing-a-5k-v23-paywall";
 const ASSETS = [
   "./icons/icon.svg",
   "./icons/icon-192.png",

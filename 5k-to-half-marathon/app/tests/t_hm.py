@@ -140,7 +140,9 @@ with sync_playwright() as p:
     check("S0 sales off: Spanish", "aún no está a la venta" in txt(pg).lower())
     ctx.close()
     real_off = re.search(r"window\.ACTM_HM_SALES = \{ on: false \};", open(os.path.join(ROOT, "5k-to-half-marathon/app/js/sales.js")).read()) is not None
-    check("S0 the repo's sales.js has the switch OFF (this branch is the staged, sales-off app)", real_off or os.environ.get("HM_EXPECT_ON") == "1")
+    real_on = re.search(r"window\.ACTM_HM_SALES = \{ on: true \};", open(os.path.join(ROOT, "5k-to-half-marathon/app/js/sales.js")).read()) is not None
+    expect_on = os.environ.get("HM_EXPECT_ON") == "1"
+    check("S0 the repo's sales.js switch is " + ("ON (sales-on branch)" if expect_on else "OFF (staged app)"), real_on if expect_on else real_off)
 
     # ---------- sales on, signed out ----------
     be = Backend()
@@ -166,6 +168,7 @@ with sync_playwright() as p:
     check("B1 buy: refund text and terms link", "full refund within 3 days" in t and pg.locator("#acc-buy a[href='/purchase-terms/#app-5k-half'][target=_blank][rel~=noopener]").count() == 1)
     check("B1 buy: buttons", pg.inner_text("#acc-buy-btn").lower() == "buy for $6.99" and pg.inner_text("#acc-gift-btn").lower() == "buy as a gift for $6.99")
     check("B1 buy: no em or en dash", not DASH.search(t))
+    check("R1 buy and gift summary: readiness line before payment (EN)", pg.inner_text("#acc-prereq") == "For adults 18 and older who can already do 30 minutes of easy running or run-walk." and pg.inner_text("#acc-gift-prereq") == pg.inner_text("#acc-prereq"))
     shot(pg, "buy")
     pg.click("#acc-buy-btn"); pg.wait_for_selector("#stripe-stub")
     co = [c for c in be.calls if c[0] == "/functions/v1/hm-checkout"]
@@ -218,6 +221,7 @@ with sync_playwright() as p:
     t = txt(pg)
     check("ES1 buy in Spanish", "Pago único de $6.99" in t and "comprar por $6.99" in t.lower() and end_es in t, t[:300])
     check("ES1 no em or en dash", not DASH.search(t))
+    check("R1 buy and gift summary: readiness line before payment (ES)", pg.inner_text("#acc-prereq") == "Para adultos de 18 años o más que ya pueden hacer 30 minutos de carrera suave o de correr y caminar." and pg.inner_text("#acc-gift-prereq") == pg.inner_text("#acc-prereq"))
     shot(pg, "buy-es")
     pg.click("#lang-toggle"); pg.wait_for_selector("#acc-buy:has-text('One-time payment')")
     ctx.close()
@@ -326,6 +330,57 @@ with sync_playwright() as p:
         pg.wait_for_selector("#hm-plan-err", timeout=15000)
         check("P9 plan refused (403): error screen with Try again, no app, at most 2 plan calls (no reload loop)", pg.locator("#onboard-form").count() == 0 and pg.locator("#hm-plan-retry").count() == 1 and len([c for c in be.calls if c[0].endswith("hm-plan")]) <= 2, str(len(be.calls)))
         ctx.close()
+
+
+    # ---------- site pages: product page, hub card, terms, privacy, CHD, Doing a 5K copy ----------
+    def page(path): return open(os.path.join(ROOT, path), encoding="utf-8").read()
+    prod = page("5k-to-half-marathon/index.html"); terms = page("purchase-terms/index.html"); home = page("index.html")
+    cards = json.load(open(os.path.join(ROOT, "js/products.json"), encoding="utf-8"))
+    cards = cards if isinstance(cards, list) else cards["products"]
+    card = [c for c in cards if c["id"] == "5k-to-half-marathon"][0]
+    sec = terms.split('id="app-5k-half"')[1].split('<h3 id="app-75-day"')[0]
+    sec_es = terms.split('id="app-5k-half-es"')[1].split('<h4 id="app-75-day-es"')[0]
+    if expect_on:
+        check("W1 product page: buy link to the app, $6.99, 12 months, refund text, terms link", 'href="/5k-to-half-marathon/app/#/buy"' in prod and "$6.99 one-time payment" in prod and "12 months of access" in prod and 'href="/purchase-terms/#app-5k-half"' in prod)
+        check("W1 product page: no Coming soon badge, no Notify form", "Coming soon" not in prod and "notify-form" not in prod and "badge-live" in prod)
+        check("W1 product page: Spanish price line", "Pago único de $6.99" in prod)
+        check("W2 products.json card: available, $6.99, buy link", card["status"] == "available" and card["price"] == "$6.99" and card["actions"][0]["href"] == "/5k-to-half-marathon/app/#/buy" and "12 months" in card["note"])
+        check("W3 hub card says Available now, notify blurb no longer names the half", "hx-app-status--soon" not in home.split('href="/5k-to-half-marathon/"')[1].split("</a>")[0] and "Be the first to know when new challenges go live." in home)
+        check("W4 terms section (EN): live copy, price left to checkout, gifts, refunds, health, language", "not on sale yet" not in sec and "12-month Access Period" in sec and "Gifts." in sec and "Refunds." in sec and "Health." in sec and "Language." in sec and "Your data." in sec)
+        check("W4 terms section (ES) matches the EN paragraph count", "todavía no está a la venta" not in sec_es and sec.count("<p") == sec_es.count("<p"), (sec.count("<p"), sec_es.count("<p")))
+        check("W4 terms: no em or en dash, no 75 Hard, no 75-Day words in the half section", not DASH.search(sec + sec_es) and "75 Hard" not in sec + sec_es and not re.search(r"Adaptive|All-In|Day 75", sec + sec_es))
+        for pth in ("privacy/index.html", "privacy/consumer-health-data/index.html"):
+            h = page(pth)
+            check(f"W5 {pth}: 5K to Half Marathon data lines, EN and ES", "5K to Half Marathon" in h and 'aria-labelledby="es-half-' in h and not DASH.search(h))
+        # ---- legal review items that live in this branch (sales-on) ----
+        pv, chd, hsx = page("privacy/index.html"), page("privacy/consumer-health-data/index.html"), page("health-safety/index.html")
+        check("H3 privacy: gift recipients names 5K to Half Marathon (EN/ES), old wording gone", "For 75-Day and 5K to Half Marathon gifts, we ask for" in pv and "En los regalos de 75 días y de 5K to Half Marathon, pedimos" in pv and "For 75-Day gifts, we ask for" not in pv and "En los regalos de 75 días, pedimos" not in pv)
+        check("H3 CHD: purchase and gift details names 5K to Half Marathon (EN/ES), old wording gone", "For 75-Day and 5K to Half Marathon gifts, we email the gift code" in chd and "En los regalos de 75 días y de 5K to Half Marathon enviamos" in chd and "For 75-Day gifts, we email" not in chd and "En los regalos de 75 días enviamos" not in chd)
+        check("H7 terms: effort ratings and notes in the Your data lists (EN/ES)", "run and strength history, effort ratings and notes, push-up count" in terms and "tus valoraciones de esfuerzo y notas, tu número de flexiones" in terms)
+        check("H7 privacy: effort ratings and notes, race date and optional name in the never-sent lists (EN/ES)", "run and strength history, effort ratings and notes, push-up count" in pv and "Your run history, strength logs, effort ratings and notes, push-up count, running-base answers, race date, optional name and settings are never sent." in pv and "tus valoraciones de esfuerzo y notas, tu número de flexiones" in pv and "tus valoraciones de esfuerzo y notas, tu número de flexiones, tus respuestas sobre tu base de carrera, la fecha de tu carrera, tu nombre opcional y tus ajustes nunca se envían." in pv)
+        check("R4 privacy and CHD: no Google Fonts sentence for the half app, CHD names the half app as self-hosted", "loads its fonts from Google Fonts" not in pv + chd and "carga sus tipos de letra desde Google Fonts" not in pv + chd and "the 75-day apps and the 5K to Half Marathon app use fonts served from our own site" in chd)
+        check("R1/R3 product page: readiness line EN/ES, no 'without burning out'", "For adults 18 and older who can already do 30 minutes of easy running or run-walk." in prod and "Para adultos de 18 años o más que ya pueden hacer 30 minutos de carrera suave o de correr y caminar." in prod and "so you can build up gradually." in prod and "burning out" not in prod)
+        # Health and safety: the half section in EN and ES on the page and in the acknowledgement, version and hashes
+        import hashlib
+        hack = open(os.path.join(ROOT, "js", "health-ack.js"), encoding="utf-8").read()
+        T = json.loads(re.search(r"var T = (\{.*\});\n", hack).group(1))
+        ver = re.search(r'var VERSION = "([^"]+)"', hack).group(1)
+        for lang, hid in (("en", "5k-half"), ("es", "5k-half-es")):
+            sec_ids = [x[0] for x in T[lang]["sections"]]
+            body = dict((x[0], x[2]) for x in T[lang]["sections"]).get("5k-half", "")
+            rest = {k: v for k, v in T[lang].items() if k != "hash"}
+            ok_hash = hashlib.sha256(json.dumps(rest, ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest() == T[lang]["hash"]
+            paras = [x for x in body.split("\n\n")]
+            in_page = all(("<p>" + x.replace("&", "&amp;").replace("<", "&lt;") + "</p>") in hsx for x in paras)
+            check(f"H1 health-ack ({lang}): half section after the 10K section, 5 paragraphs, same text on the page, stored hash matches the screen text", sec_ids.index("5k-half") == sec_ids.index("10k") + 1 and len(paras) == 5 and in_page and f'id="{hid}"' in hsx and ok_hash, str(sec_ids))
+        check("H1 health-ack: VERSION bumped past hs-2026-11-22.3 and the page says Last updated December 1, 2026 (EN/ES)", ver == "hs-2026-12-01.1" and "Last updated: December 1, 2026" in hsx and "Última actualización: 1 de diciembre de 2026" in hsx, ver)
+        check("H1 health-ack: heat stroke 911 line and hyponatremia line in both languages", all(k in hack for k in ("signs of heat stroke", "hyponatremia", "señales de un golpe de calor", "hiponatremia")) and "call 911 (or your local emergency number) if you feel confused" in hack)
+        check("H1/H9 no em or en dash in the Health and safety page", not DASH.search(hsx))
+        check("W6 Doing a 5K copy: coming soon removed (page and EN/ES app copy)", "(coming soon)" not in page("doing-a-5k/index.html") and "(coming soon)" not in page("doing-a-5k/app/js/ladder/copy.js") and "(próximamente)" not in page("doing-a-5k/app/js/ladder/copy.js"))
+    else:
+        check("W1 (sales off) product page unchanged: Coming soon and Notify form", "Coming soon" in prod and "notify-form" in prod and "/app/#/buy" not in prod)
+        check("W2 (sales off) products.json card still coming_soon", card["status"] == "coming_soon")
+        check("W4 (sales off) terms still say not on sale yet", "not on sale yet" in sec)
 
     b.close()
 

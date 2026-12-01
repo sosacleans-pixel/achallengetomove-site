@@ -84,6 +84,7 @@ export function runGate(env) {
         <div class="card" id="acc-buy">
           <p><strong>${E("acc_includes")}</strong></p>
           <p id="acc-summary">${E("acc_summary", { end: fd(A.accessEnd(d)) })}</p>
+          <p id="acc-prereq">${E("acc_prereq")}</p>
           <p id="acc-refund" class="muted small">${E("acc_refund")}</p>
           <p class="muted small">${ext(TERMS_URL, t("acc_terms_link"))}</p>
           ${notice && notice !== "acc_rcpt_err" && notice !== "acc_rcpt_name_err" ? `<p role="alert" id="acc-err">${E(notice)}</p>` : ""}
@@ -92,6 +93,7 @@ export function runGate(env) {
         <div class="card" id="acc-gift">
           <h2>${E("acc_gift_heading")}</h2>
           <p id="acc-gift-summary">${E("acc_summary_gift", { redeemBy: fd(A.redeemBy(d)) })}</p>
+          <p id="acc-gift-prereq">${E("acc_prereq")}</p>
           <label class="field"><span>${E("acc_rcpt_name")}</span><input id="acc-rc-name" value="${esc(rc.name)}" maxlength="80" autocomplete="off"></label>
           <label class="field"><span>${E("acc_rcpt_email")}</span><input id="acc-rc-email" type="email" value="${esc(rc.email)}" maxlength="254" autocomplete="off" inputmode="email" autocapitalize="none" spellcheck="false"></label>
           <label class="field"><span>${E("acc_rcpt_from")}</span><input id="acc-rc-from" value="${esc(rc.from)}" maxlength="80" autocomplete="off"></label>
