@@ -1,3 +1,5 @@
+import { runGate } from "./access-ui.js";
+import * as ACCESS from "./access.js";
 import {
   loadState,
   saveState,
@@ -1504,6 +1506,7 @@ function renderSettings() {
       <p>${E("water_stop")}</p>
       <p class="muted small" id="results-line-settings">${E("results_line")}</p>
     </div>
+    ${accessCard()}
     <a class="btn btn-secondary btn-block" href="#/readiness" id="edit-readiness">${E("ready_edit")}</a>
     <button type="button" class="btn btn-secondary btn-block" id="export-json">Export JSON</button>
     <button type="button" class="btn btn-secondary btn-block" id="delete-photos">${E("delete_photos")}</button>
@@ -1533,6 +1536,11 @@ function bindSettings() {
       if (clamped !== Math.round(asMl)) toast("Water target adjusted to the allowed range");
     }
     commit(updateSettings(state, patch));
+  });
+  $("#acc-signout")?.addEventListener("click", () => {
+    ACCESS.signOut();
+    location.hash = "";
+    location.reload();
   });
   $("#export-json")?.addEventListener("click", () => {
     if (!confirm(t("export_confirm"))) return;
@@ -1631,6 +1639,40 @@ function bindRestart() {
   });
 }
 
+let gateView = null;
+
+function loadHealthAck() {
+  // With sales on, the acknowledgement comes after sign-in (sales.js loads it itself when sales are off).
+  if (window.ACTM_HEALTH_ACK || document.querySelector("script[data-ack-loader]")) return;
+  const sc = document.createElement("script");
+  sc.src = "../../js/health-ack.js";
+  sc.setAttribute("data-app", "75-day");
+  sc.setAttribute("data-ack-loader", "1");
+  document.body.appendChild(sc);
+}
+
+function exportForGate() {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([exportStateJson()], { type: "application/json" }));
+  a.download = "seventy-five-export.json";
+  a.click();
+}
+
+async function deleteForGate() {
+  if (!confirm(t("reset_confirm"))) return;
+  await deleteAllPhotos();
+  resetAllLocalData();
+  location.hash = "";
+  location.reload();
+}
+
+function accessCard() {
+  if (!ACCESS.salesOn()) return "";
+  const c = ACCESS.readCache();
+  const until = c?.access_end ? `<p>${E("acc_settings_until", { end: ACCESS.fullDate(c.access_end, getLang()) })}</p>` : "";
+  return `<div class="card" id="access-card"><h2>${E("acc_settings_title")}</h2>${until}<p class="muted small">${E("acc_settings_note")}</p><button type="button" class="btn btn-secondary" id="acc-signout">${E("acc_signout")}</button></div>`;
+}
+
 function init() {
   if (state) {
     state = processDayLocks(state);
@@ -1638,10 +1680,6 @@ function init() {
     syncBranding();
   }
   window.addEventListener("hashchange", render);
-  $("#lang-toggle")?.addEventListener("click", () => {
-    setLang(getLang() === "es" ? "en" : "es");
-    render();
-  });
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
   }
@@ -1649,4 +1687,31 @@ function init() {
   render();
 }
 
-init();
+function boot() {
+  $("#lang-toggle")?.addEventListener("click", () => {
+    setLang(getLang() === "es" ? "en" : "es");
+    langButton();
+    if (gateView) gateView();
+    else render();
+  });
+  if (!ACCESS.salesOn()) {
+    init();
+    return;
+  }
+  // Sales on: sign-in and the paid-access check come first. Then the Health and safety acknowledgement, then the
+  // readiness questions, then the track picker (render() already puts the readiness screen before any track).
+  langButton();
+  runGate({
+    main: $("#app-main"),
+    hideNav,
+    setView: (fn) => { gateView = fn; },
+    exportData: exportForGate,
+    deleteData: deleteForGate,
+  }).then(() => {
+    gateView = null;
+    loadHealthAck();
+    init();
+  });
+}
+
+boot();

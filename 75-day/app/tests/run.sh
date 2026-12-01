@@ -15,3 +15,4 @@ sleep 1
 python3 "$here/t_pages.py"
 python3 "$here/mkgeo.py"
 python3 "$here/t_main.py"
+python3 "$here/t_gate.py"

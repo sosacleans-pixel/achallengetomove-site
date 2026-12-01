@@ -26,7 +26,7 @@ check("F5 manifest name and short name", man["name"] == "A Challenge to Move: 75
 check("F3 CHD single date", "Updated: November 30, 2026." in chd and "November 29, 2026" not in chd)
 check("F4 ES companion apps paragraph and same-meaning line", "Las apps de 75 días (75 Adaptive y 75 All-In) también guardan" in priv and re.search(r'es-75-privacy.*?tienen el mismo significado', priv, re.S) is not None)
 check("terms still say not on sale yet", "These apps are not on sale yet." in terms and "Estas apps todavía no están a la venta." in terms)
-check("service worker cache bumped", "seventy-five-v6" in sw)
+check("service worker cache bumped", "seventy-five-v7" in sw)
 banned = ["75 " + "hard", "75" + "hard", "fris" + "ella", "1st " + "phorm", "no days off", "non-negotiable"]
 for rel in ("75-all-in/index.html", "75-adaptive/index.html", "purchase-terms/index.html", "privacy/index.html", "privacy/consumer-health-data/index.html", "index.html", "js/products.json"):
     t = rd(rel).lower()
