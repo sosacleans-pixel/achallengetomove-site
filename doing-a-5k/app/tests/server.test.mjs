@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import { execFileSync } from "node:child_process";
 const here = fileURLToPath(new URL(".", import.meta.url));
-globalThis.location = { hostname: "localhost" };
+globalThis.location = { hostname: "achallengetomove.com" }; // the live host: checkout is on. Preview hosts are checked below.
 const mem = new Map();
 globalThis.localStorage = { getItem: (k) => (mem.has(k) ? mem.get(k) : null), setItem: (k, v) => mem.set(k, String(v)), removeItem: (k) => mem.delete(k) };
 
@@ -24,6 +24,15 @@ assert.equal(C.SERVER.realCheckout, true, "live checkout on (go-live, Nov 22, 20
 { const role = JSON.parse(Buffer.from(C.SERVER.supabaseAnonKey.split(".")[1], "base64url").toString()).role;
   assert.equal(role, "anon", "only the PUBLIC anon key ships"); }
 assert.equal(S.serverEnabled(), true);
+// v7 preview safety: any host that is not achallengetomove.com keeps checkout simulated (config.js isStagingHost), so a preview can never reach live Stripe or Supabase.
+for (const host of ["localhost", "raw.githack.com", "sosacleans-pixel.github.io"]) {
+  globalThis.location = { hostname: host };
+  const Cs = await import(`../js/ladder/config.js?host=${host}`);
+  assert.equal(Cs.SERVER.realCheckout, false, `preview host ${host} stays simulated`);
+}
+globalThis.location = { hostname: "www.achallengetomove.com" };
+assert.equal((await import("../js/ladder/config.js?host=www")).SERVER.realCheckout, true);
+globalThis.location = { hostname: "achallengetomove.com" };
 assert.equal(CHECKOUT.mode, "stripe");
 assert.equal(isPreviewCheckout(), false);
 assert.equal(CHECKOUT.sessionEndpoint, "https://olncfwohfpgpmygxjpcm.supabase.co/functions/v1/ladder-checkout");

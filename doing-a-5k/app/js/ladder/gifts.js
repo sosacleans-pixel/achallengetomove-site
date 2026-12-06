@@ -103,18 +103,17 @@ export function giftReminderDates(gift) {
   return out;
 }
 
-/* Gift reminder email (Attorney memo §10.3, word for word, except the access sentence: PENDING ATTORNEY REVIEW,
- * the "14 weeks" sentence was swapped mechanically to the §11.2 plan-length wording), same body at every reminder point,
+/* Gift reminder email (Attorney memo §10.3, word for word, except the access sentence, which is now Attorney §15.5 as written (v7, Dec 6, 2026)), same body at every reminder point,
  * plus the STOP footer (gift and privacy copy, item 4). */
 export const GIFT_REMINDER_EMAIL = {
   en: {
     subject: "Your gift of {levelName}",
-    body: "Hello {recipientName},\n\nThis is a reminder from Coach Salim Heyaime LLC about a gift of {levelName} from {buyerName}.\n\nYou can redeem your gift code until {redeemByDate}. That date is 5 years from the purchase date. When you redeem it, you choose how many days a week to train, and you get access for the length of that plan plus 2 extra weeks, starting on the day you redeem.\n\nYour code: {code}\nRedeem here: {link}\n\nIf you have questions, email coachsalimheyaime@gmail.com.\n\nThank you,\nCoach Salim Heyaime LLC",
+    body: "Hello {recipientName},\n\nThis is a reminder from Coach Salim Heyaime LLC about a gift of {levelName} from {buyerName}.\n\nYou can redeem your gift code until {redeemByDate}. That date is 5 years from the purchase date. When you redeem it, you choose how many days a week to train, and you get access starting on the day you redeem: 20 weeks if you choose the 2-day plan, or 14 weeks if you choose 3, 4 or 5 days a week.\n\nYour code: {code}\nRedeem here: {link}\n\nIf you have questions, email coachsalimheyaime@gmail.com.\n\nThank you,\nCoach Salim Heyaime LLC",
     footer: "Don't want these reminders? Reply STOP or email coachsalimheyaime@gmail.com.",
   },
   es: {
     subject: "Tu regalo de {levelName}",
-    body: "Hola {recipientName}:\n\nEste es un recordatorio de Coach Salim Heyaime LLC sobre un regalo de {levelName} de parte de {buyerName}.\n\nPuedes canjear tu código de regalo hasta el {redeemByDate}. Esa fecha es 5 años a partir de la fecha de compra. Cuando lo canjees, eliges cuántos días a la semana entrenar y obtienes acceso durante la duración de ese plan más 2 semanas extra, a partir del día en que lo canjees.\n\nTu código: {code}\nCanjéalo aquí: {link}\n\nSi tienes preguntas, escribe a coachsalimheyaime@gmail.com.\n\nGracias,\nCoach Salim Heyaime LLC",
+    body: "Hola {recipientName}:\n\nEste es un recordatorio de Coach Salim Heyaime LLC sobre un regalo de {levelName} de parte de {buyerName}.\n\nPuedes canjear tu código de regalo hasta el {redeemByDate}. Esa fecha es 5 años a partir de la fecha de compra. Cuando lo canjees, eliges cuántos días a la semana entrenar y obtienes acceso a partir del día en que lo canjees: 20 semanas si eliges el plan de 2 días, o 14 semanas si eliges 3, 4 o 5 días a la semana.\n\nTu código: {code}\nCanjéalo aquí: {link}\n\nSi tienes preguntas, escribe a coachsalimheyaime@gmail.com.\n\nGracias,\nCoach Salim Heyaime LLC",
     footer: "¿No quieres estos recordatorios? Responde STOP o escribe a coachsalimheyaime@gmail.com.",
   },
 };

@@ -21,7 +21,7 @@ const cfg = {
   priceCents: Object.fromEntries(Object.entries(C.PRICES).map(([k, v]) => [k, Math.round(Number(v) * 100)])),
   accessWeeksByDays: C.ACCESS_WEEKS_BY_DAYS,
   giftCodeYears: index.giftCodeRedeemableYears,
-  headStartCoreIndex: index.placementStarts["walk-to-5k-from-week-6"].startCoreIndex,
+  headStartCoreIndex: (index.placementStarts["walk-to-5k-head-start"] || index.placementStarts["walk-to-5k-from-week-6"]).startCoreIndex,
   timeZone: "America/Denver",
   siteUrl: C.SERVER.siteUrl,
   levelNames: C.NAMES.levels,

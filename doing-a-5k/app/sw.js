@@ -1,4 +1,4 @@
-const CACHE = "doing-a-5k-v24-logos";
+const CACHE = "doing-a-5k-v26-ladder-v7";
 const ASSETS = [
   "./icons/icon.svg",
   "./icons/icon-192.png",
