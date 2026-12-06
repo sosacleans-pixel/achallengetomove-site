@@ -30,8 +30,8 @@ assert.equal(PRICES.restart, "2.99"); assert.equal(PRICES.repeat, "2.99");
 
 // ---- copy: Attorney §11 word for word, no banned names, no dashes ----
 assert.equal(COPY.en.tagline, "Walk to your first 5K, then run it faster or go the distance to 10K. Train 2 to 5 days a week.");
-// The ES tagline is a legal translation only, not a separately approved ES string (memo §15.2): marked pending.
-assert.match(COPY.es.tagline, /^\[Pending legal review\] Camina hasta tu primer 5K, luego córrelo más rápido o cubre la distancia hasta 10K\. Entrena de 2 a 5 días a la semana\.$/);
+assert.equal(COPY.es.tagline, "Camina hasta tu primer 5K, luego córrelo más rápido o llega hasta los 10K. Entrena de 2 a 5 días a la semana.");
+assert.ok(!/\[Pending legal review\]/.test(JSON.stringify(COPY)), "no pending-legal-review markers in shipped copy");
 const allCopy = JSON.stringify(COPY);
 for (const bad of [/Couch to 5K/i, /C25K/i, /Bridge to 10K/i, /B210K/i, /Ease into 10K/i, /Run Walk Run/i, /Couch-to-5K/i, /Doing a 5K: 10K/, /[\u2013\u2014]/]) assert.ok(!bad.test(allCopy), String(bad));
 assert.equal(tc("accessLine", { endDate: "Sat, Mar 13, 2027", accessWeeks: 14, planWeeks: 12 }), "Your access runs through Sat, Mar 13, 2027 (14 weeks from today; your plan is 12 weeks).");
@@ -90,6 +90,22 @@ for (const [d, wk, ws2, slot] of [[2, 8, 2, 16], [3, 6, 1, 16], [4, 5, 1, 17], [
   assert.equal(E.currentRun(g, "walk-to-5k").coreDone, 15); assert.equal(LEVELS[`walk-to-5k-${d}x`].slots[E.currentRun(g, "walk-to-5k").pointer].coreIndex, 16);
 }
 assert.equal(E.CONFIG.head_start_core_index, 16);
+  // 12-minute routing: before days, week-6 point; after days, actual calendar week (EN and ES, Attorney §15.5)
+  const en12 = COPY.en.check12Routing, es12 = COPY.es.check12Routing;
+  assert.match(en12, /from the week-6 point of the standard 3-day plan/);
+  assert.equal(COPY.es.tagline.startsWith("Camina hasta tu primer 5K, luego córrelo más rápido o llega hasta los 10K."), true);
+  assert.match(es12, /desde el punto de la semana 6 del plan estándar de 3 días/);
+  assert.match(es12, /ningún periodo de acceso\.$/);
+  assert.equal(E.check12RoutingLine(en12), en12);
+  assert.match(E.check12RoutingLine(en12, 2), /from week 8/);
+  assert.match(E.check12RoutingLine(en12, 3), /from week 6/);
+  assert.match(E.check12RoutingLine(en12, 4), /from week 5/);
+  assert.match(E.check12RoutingLine(en12, 5), /from week 4/);
+  assert.match(E.check12RoutingLine(es12, 2), /desde la semana 8/);
+  assert.match(E.check12RoutingLine(es12, 5), /desde la semana 4/);
+  assert.ok(!/week-6 point/.test(E.check12RoutingLine(en12, 2)));
+  assert.equal(index.restart.newAccess, "20 weeks for 2 days, or 14 weeks for 3, 4 or 5 days");
+  assert.equal(index.repeat.newAccess, index.restart.newAccess);
 // head start: Walk to 5K from core session 16 (week 6 anchor on the standard 3-day plan)
 const hs = E.grantPurchase(E.emptyState(), { levelId: "walk-to-5k", kind: "new", price: "6.99", daysPerWeek: 3, startCoreIndex: 16, today: D0 });
 assert.equal(E.currentRun(hs, "walk-to-5k").coreDone, 15);
@@ -265,7 +281,7 @@ assert.equal(E.windowStatus(fz, "5k-faster", addDays(D0, 45)).status, "finished"
   assert.ok(sep.includes("(Doing a 5K starting November 22, 2026, and Doing a 10K starting [10K DATE]):"), "one date per plan");
   const chdPage = readFileSync(join(here, "../../../privacy/consumer-health-data/index.html"), "utf8");
   assert.ok(chdPage.includes(C.chd65("umbrella", "en")) && !/Whole Food Plan starting|WHOLE FOOD|\[PUBLISH DATE\]|LAUNCH DATE\]/.test(chdPage));
-  for (const [f, en, es] of [["purchase-terms", "December 1, 2026", "1 de diciembre de 2026"], ["health-safety", "December 1, 2026", "1 de diciembre de 2026"]] /* date shown on main; v7 date is set at publish */) {
+  for (const [f, en, es] of [["purchase-terms", "December 6, 2026", "6 de diciembre de 2026"], ["health-safety", "December 6, 2026", "6 de diciembre de 2026"]]) {
     const h = readFileSync(join(here, `../../../${f}/index.html`), "utf8");
     assert.ok(h.includes(`Last updated: ${en}. · <span lang="es">Última actualización: ${es}.</span>`) && !h.includes("[PUBLISH DATE]"), f);
   }

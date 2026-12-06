@@ -5,7 +5,7 @@ import { todayISO, addDays, daysBetween, pretty, prettyFull, mmss, parseMmss, se
 import {
   CONFIG, LEVEL_IDS, DISPLAY_NAMES, DEFAULT_TRAIN_DAYS, REMINDERS, CORE_SESSIONS, applyIndex, applyLevels, emptyState, loadLadder, saveLadder, resetLadder,
   currentRun, grantPurchase, windowStatus, completeSlot, logRepeat, addLog, saveCheckin, getCheckin, setChdConsent,
-  requestDaysPerWeek, fitsAfterChange, headStartText, totalSessions, weekOf, dpw, accessEnd, accessWeeks, planWeeks,
+  requestDaysPerWeek, fitsAfterChange, headStartText, check12RoutingLine, totalSessions, weekOf, dpw, accessEnd, accessWeeks, planWeeks,
   computeStreak, repairOffer, inactiveDays, cantFinish, windowWarning, pickReminder, reminderText, badges, recap, fill,
 } from "./engine.js";
 import { todayStatus, projectSchedule, validTrainDays, levelData, isRunning, keyDayConflict } from "./scheduler.js";
@@ -268,7 +268,7 @@ function renderCheck12() {
           <li>Then an easy jog for up to 12:00. Tap Stop to walk.</li>
           <li>Then a 5:00 walk.</li>
         </ol>
-        <p><small>${esc(copy("check12Routing"))}</small></p>
+        <p><small>${esc(check12RoutingLine(copy("check12Routing"), Number(params().get("days")) || undefined))}</small></p>
         <label class="check-row"><input type="checkbox" id="c12-adult"> I am 18 or older.</label>
         <button type="button" class="btn btn-primary btn-block" id="c12-start" disabled>Start the check</button>
         <a class="btn btn-secondary btn-block" href="#l-start?q=2">Back</a>

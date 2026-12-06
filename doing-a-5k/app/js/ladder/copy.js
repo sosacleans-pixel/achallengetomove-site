@@ -1,6 +1,6 @@
 /* Customer copy from the Attorney's memo, word for word (EN and ES). v7 (Dec 6, 2026): §15.4 and §15.5 applied as written
- * (access 20 weeks on the 2-day plan, 14 weeks on the 3-, 4- and 5-day plans; head start; 10K safety paragraph 2). Strings marked
- * "[Pending legal review]" are not in the memo (ES tagline is a legal translation only; ES 12-minute routing line).
+ * (access 20 weeks on the 2-day plan, 14 weeks on the 3-, 4- and 5-day plans; head start; 10K safety paragraph 2).
+ * ES tagline and ES 12-minute routing line: Attorney §15.5, approved by Salim with publish (Dec 6, 2026, 3:48–3:49 PM MT).
  * §11 (v6: names, access by days a week, 2-day disclosure, 10K safety, timer caps, goal question, end-date
  * screen, restart and repeat), §12 and §13 (7:51 PM review: ES restart and warnings, finish screens, Web Manager copy), plus the unchanged approved text (§7.5 and §7.7 EN, §10.1 ES).
  * Level names are tokens {name:<id>} filled from config.js, so the name pick is a one-line swap there.
@@ -84,7 +84,7 @@ export const COPY = {
     "check12Routing": "Under 12:00 suggests {name:walk-to-5k} from week 1. 12:00 or more suggests {name:walk-to-5k} from the week-6 point of the standard 3-day plan. The check is free, counts toward nothing and starts no access window."
   },
   "es": {
-    "tagline": "[Pending legal review] Camina hasta tu primer 5K, luego córrelo más rápido o cubre la distancia hasta 10K. Entrena de 2 a 5 días a la semana.",
+    "tagline": "Camina hasta tu primer 5K, luego córrelo más rápido o llega hasta los 10K. Entrena de 2 a 5 días a la semana.",
     "termsLead": "Los planes para correr de A Challenge to Move se venden en tres niveles: A Challenge to Move: Walk to 5K, A Challenge to Move: 5K Faster y A Challenge to Move: 10K. La duración del plan depende de cuántos días a la semana entrenes: 18, 12, 10 o 9 semanas. Tu acceso dura 20 semanas si entrenas 2 días a la semana, o 14 semanas si entrenas 3, 4 o 5 días a la semana. Esta sección se aplica a estos planes en lugar del Periodo de acceso de 12 meses y de los términos de regalo y reembolso de arriba, cuando sean distintos.",
     "q1No": "Si caminar a paso ligero durante 30 minutos no te resulta cómodo ahora, es posible que este programa todavía no sea adecuado para ti. Consulta a tu médico antes de empezar. Si aun así quieres comenzar, {name:walk-to-5k} empieza sobre todo con caminata, y puedes repetir cualquier sesión las veces que quieras. Esta sugerencia no es una autorización médica.",
     "checkout": "Pago único de $[PRICE]. Esto no es una suscripción y no se renovará ni se te volverá a cobrar. Tu compra te da acceso a este nivel durante {accessWeeks} semanas, a partir de la fecha de compra. Como elegiste {days} días a la semana, tu plan dura {planWeeks} semanas y tu acceso dura {accessWeeks} semanas, hasta el {end date}. El acceso es de 20 semanas si entrenas 2 días a la semana, o de 14 semanas si entrenas 3, 4 o 5 días a la semana. Después, no podrás comenzar sesiones nuevas en este periodo. Tu historial, tus insignias y tu racha siguen visibles. Si el periodo termina antes de que termines, puedes reiniciar el mismo nivel por $2.99 durante 30 días, lo que inicia un nuevo periodo de acceso de la duración que corresponda a los días a la semana que elijas (20 semanas para 2 días, o 14 semanas para 3, 4 o 5 días). Después de esos 30 días, se aplica el precio regular. Repetir un nivel que ya terminaste cuesta $2.99 en cualquier momento y también inicia un nuevo periodo de acceso de ese mismo tipo. Puedes pedir un reembolso completo dentro de los 3 días (72 horas) posteriores a la compra escribiendo a coachsalimheyaime@gmail.com. Después de eso, todas las ventas son definitivas, salvo cuando la ley exija otra cosa. Los reembolsos se hacen al método de pago original. Un reembolso termina tu acceso.",
@@ -161,7 +161,7 @@ export const COPY = {
     "levelsFooter": "Entrena 2, 3, 4 o 5 días a la semana: 18, 12, 10 o 9 semanas. El acceso dura 20 semanas si entrenas 2 días a la semana, o 14 semanas si entrenas 3, 4 o 5 días a la semana. Verás la fecha exacta de término antes de comprar.",
     "midPlanNoFit": "Con {n} días a la semana, no queda tiempo suficiente para terminar las sesiones que faltan antes del {date}.",
     "timeOnFeet": "Tiempo en movimiento",
-    "check12Routing": "[Pending legal review] Menos de 12:00 sugiere {name:walk-to-5k} desde la semana 1. 12:00 o más sugiere {name:walk-to-5k} desde el punto de la semana 6 del plan estándar de 3 días. La comprobación es gratis, no cuenta para el plan y no inicia ningún período de acceso."
+    "check12Routing": "Menos de 12:00 sugiere {name:walk-to-5k} desde la semana 1. 12:00 o más sugiere {name:walk-to-5k} desde el punto de la semana 6 del plan estándar de 3 días. La comprobación es gratis, no cuenta para el plan y no inicia ningún periodo de acceso."
   }
 };
 

@@ -59,6 +59,21 @@ export function headStartText(days, levelId = "walk-to-5k") {
   return p ? `week ${p.week}, session ${p.weekSession}` : "the week-6 point of the standard 3-day plan";
 }
 
+/* 12-minute routing line (Attorney §15.5). Before days are chosen, use the week-6 point of the standard 3-day plan.
+ * After days are chosen, fill the actual calendar week of core 16: "from week {week}" / "desde la semana {week}". */
+const CHECK12_BEFORE = {
+  en: "from the week-6 point of the standard 3-day plan",
+  es: "desde el punto de la semana 6 del plan estándar de 3 días",
+};
+const CHECK12_AFTER = { en: "from week {week}", es: "desde la semana {week}" };
+export function check12RoutingLine(template, days) {
+  const lang = /desde el punto de la semana 6/.test(template) ? "es" : "en";
+  if (!days) return template;
+  const p = headStartPoint(days);
+  if (!p) return template;
+  return template.replace(CHECK12_BEFORE[lang], CHECK12_AFTER[lang].replace("{week}", String(p.week)));
+}
+
 export const DEFAULT_TRAIN_DAYS = { 2: [2, 6], 3: [1, 3, 6], 4: [1, 2, 4, 6], 5: [1, 2, 4, 5, 6] };
 
 export function emptyState() {

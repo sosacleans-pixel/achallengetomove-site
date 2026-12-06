@@ -92,11 +92,11 @@
  "restart": {
   "price": 2.99,
   "offerDaysAfterExpiry": 30,
-  "newAccess": "same access length as the plan"
+  "newAccess": "20 weeks for 2 days, or 14 weeks for 3, 4 or 5 days"
  },
  "repeat": {
   "price": 2.99,
-  "newAccess": "same access length as the plan"
+  "newAccess": "20 weeks for 2 days, or 14 weeks for 3, 4 or 5 days"
  },
  "defaultDays": {
   "2": [
