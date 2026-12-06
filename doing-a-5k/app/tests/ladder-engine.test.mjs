@@ -17,23 +17,36 @@ E.applyIndex(index);
 const LEVELS = Object.fromEntries(index.files.map((f) => { const j = JSON.parse(readFileSync(join(dataDir, f.file))); return [`${j.id}-${j.daysPerWeek}x`, j]; }));
 E.applyLevels(LEVELS);
 
-// ---- config: names in one place, never "Doing a 5K: 10K"; access = plan + 2 weeks ----
+// ---- config: names in one place, never "Doing a 5K: 10K"; access 20 or 14 weeks (v7) ----
 assert.deepEqual(E.LEVEL_IDS, ["walk-to-5k", "5k-faster", "10k"]);
 assert.deepEqual(E.DISPLAY_NAMES, NAMES.levels);
 assert.deepEqual(E.DISPLAY_NAMES, { "walk-to-5k": "A Challenge to Move: Walk to 5K", "5k-faster": "A Challenge to Move: 5K Faster", "10k": "A Challenge to Move: 10K" });
 for (const sch of Object.values(NAME_SCHEMES)) for (const n of Object.values(sch.levels)) assert.ok(!/Doing a 5K: 10K/.test(n));
-for (const d of [2, 3, 4, 5]) assert.equal(ACCESS_WEEKS_BY_DAYS[d], PLAN_WEEKS_BY_DAYS[d] + 2);
-assert.deepEqual(ACCESS_WEEKS_BY_DAYS, { 2: 20, 3: 14, 4: 12, 5: 11 });
+// v7 (Attorney §15.5): 20 weeks at 2 days a week, 14 weeks at 3, 4 or 5 days a week. No plan + 2 formula (it gave 12 and 11 weeks at 4 and 5 days).
+assert.deepEqual(ACCESS_WEEKS_BY_DAYS, { 2: 20, 3: 14, 4: 14, 5: 14 });
+assert.deepEqual(PLAN_WEEKS_BY_DAYS, { 2: 18, 3: 12, 4: 10, 5: 9 });
 assert.equal(TIMER_CAPS["10k-open"]["10k"], 5400);
 assert.equal(PRICES.restart, "2.99"); assert.equal(PRICES.repeat, "2.99");
 
 // ---- copy: Attorney §11 word for word, no banned names, no dashes ----
-assert.equal(COPY.en.tagline, "Walk to your first 5K, get faster, then go 10K. Train 2 to 5 days a week, one level at a time.");
-assert.equal(COPY.es.tagline, "Camina hasta tu primer 5K, corre más rápido y luego llega a 10K. Entrena de 2 a 5 días a la semana, un nivel a la vez.");
+assert.equal(COPY.en.tagline, "Walk to your first 5K, then run it faster or go the distance to 10K. Train 2 to 5 days a week.");
+// The ES tagline is a legal translation only, not a separately approved ES string (memo §15.2): marked pending.
+assert.match(COPY.es.tagline, /^\[Pending legal review\] Camina hasta tu primer 5K, luego córrelo más rápido o cubre la distancia hasta 10K\. Entrena de 2 a 5 días a la semana\.$/);
 const allCopy = JSON.stringify(COPY);
 for (const bad of [/Couch to 5K/i, /C25K/i, /Bridge to 10K/i, /B210K/i, /Ease into 10K/i, /Run Walk Run/i, /Couch-to-5K/i, /Doing a 5K: 10K/, /[\u2013\u2014]/]) assert.ok(!bad.test(allCopy), String(bad));
-assert.equal(tc("accessLine", { endDate: "Sat, Mar 13, 2027", accessWeeks: 14, planWeeks: 12 }), "Your access runs through Sat, Mar 13, 2027 (14 weeks from today: your 12-week plan plus 2 extra weeks).");
-assert.match(tc("headStart"), /^Suggested starting point: A Challenge to Move: Walk to 5K, beginning at week 6/);
+assert.equal(tc("accessLine", { endDate: "Sat, Mar 13, 2027", accessWeeks: 14, planWeeks: 12 }), "Your access runs through Sat, Mar 13, 2027 (14 weeks from today; your plan is 12 weeks).");
+// v7, Attorney §15.5 as written
+assert.deepEqual(COPY.en.daysOptions, ["2 days: 18 weeks (20 weeks of access)", "3 days: 12 weeks (14 weeks of access). Our standard plan.", "4 days: 10 weeks (14 weeks of access)", "5 days: 9 weeks (14 weeks of access)"]);
+assert.equal(COPY.en.storeNote, "$6.99 per level. One-time payment. Access lasts 20 weeks on the 2-day plan, or 14 weeks on the 3-, 4- or 5-day plan. No subscription.");
+assert.match(COPY.en.levelsFooter, /Access lasts 20 weeks if you train 2 days a week, or 14 weeks if you train 3, 4 or 5 days a week\./);
+assert.match(COPY.en.tenKSafety[1], /^Sessions can last up to about 85 minutes\. The 10K check-in timer stops at 90 minutes; with warm-up and cool-down, that day can last up to about 103 minutes\./);
+for (const k of ["termsLead", "checkout", "gift", "termsAccess", "twoDay", "twoDayGift", "levelsFooter", "storeNote", "giftAccess"]) for (const lang of ["en", "es"]) assert.ok(!/plus 2 (extra )?weeks|más 2 semanas/.test(COPY[lang][k]), `${lang}.${k}`);
+assert.match(COPY.en.twoDay, /Your access lasts 20 weeks, starting on the date of purchase/);
+assert.match(COPY.en.twoDayGift, /starting on the day you redeem/);
+assert.match(COPY.en.checkout, /14 weeks if you train 3, 4 or 5 days a week/);
+assert.match(tc("headStart"), /^Suggested starting point: A Challenge to Move: Walk to 5K, beginning at the week-6 point of the standard 3-day plan, which starts with longer jogs\. This is only a suggestion, not a medical clearance\. You can start at week 1\. After you pick how many days a week to train, you will see the exact starting week\.$/);
+assert.match(tc("check12Routing"), /12:00 or more suggests A Challenge to Move: Walk to 5K from the week-6 point of the standard 3-day plan\./);
+assert.ok(!/starting at week 6|from week 6/.test(JSON.stringify(COPY.en)));
 assert.equal(tc("cap90"), "Great work, that's 90 minutes on your feet. Log it as done, or edit your time if you finished.");
 assert.equal(tc("repeat", { levelName: "X", accessWeeks: 20 }), "One-time payment of $2.99 to repeat X: a new 20-week access window that starts at session 1.");
 assert.equal(COPY.en.tenKSafety.length, 4);
@@ -55,7 +68,7 @@ for (const l of Object.values(LEVELS)) {
   assert.equal(ten.length > 0, l.id === "10k", l.id);
 }
 
-// ---- access: plan length + 2 weeks from purchase, by days a week ----
+// ---- access (v7): 20 weeks at 2 days, 14 weeks at 3, 4 or 5 days, from purchase ----
 const D0 = "2026-12-07"; // a Monday
 let s = E.emptyState();
 s = E.grantPurchase(s, { levelId: "walk-to-5k", kind: "new", price: "6.99", daysPerWeek: 3, trainDays: [1, 3, 5], today: D0 });
@@ -63,12 +76,21 @@ let ws = E.windowStatus(s, "walk-to-5k", D0);
 assert.equal(ws.status, "active"); assert.equal(ws.day, 1); assert.equal(ws.daysLeft, 98);
 assert.equal(ws.run.windowEnd, addDays(D0, 97)); assert.equal(ws.run.accessWeeks, 14);
 assert.equal(E.totalSessions(s), 36);
-for (const [d, wk] of [[2, 20], [4, 12], [5, 11]]) {
+for (const [d, wk] of [[2, 20], [4, 14], [5, 14]]) {
   const x = E.grantPurchase(E.emptyState(), { levelId: "10k", kind: "new", price: "6.99", daysPerWeek: d, today: D0 });
   assert.equal(E.currentRun(x, "10k").windowEnd, addDays(D0, wk * 7 - 1), String(d));
   assert.equal(E.dpw(x), d); assert.deepEqual(x.settings.trainDays, E.DEFAULT_TRAIN_DAYS[d]);
 }
-// head start: Walk to 5K from core session 16 (week 6 anchor)
+// head start (v7): always core session 16; the real calendar week after days are picked (Attorney §15.4)
+for (const [d, wk, ws2, slot] of [[2, 8, 2, 16], [3, 6, 1, 16], [4, 5, 1, 17], [5, 4, 5, 20]]) {
+  const hp = E.headStartPoint(d); assert.deepEqual(hp, { week: wk, weekSession: ws2, coreIndex: 16 }, String(d));
+  const sl = LEVELS[`walk-to-5k-${d}x`].slots[slot - 1]; assert.equal(sl.coreIndex, 16, String(d)); assert.equal(sl.week, wk); assert.equal(sl.weekSession, ws2);
+  assert.equal(E.headStartText(d), `week ${wk}, session ${ws2}`);
+  const g = E.grantPurchase(E.emptyState(), { levelId: "walk-to-5k", kind: "new", price: "6.99", daysPerWeek: d, startCoreIndex: 16, today: D0 });
+  assert.equal(E.currentRun(g, "walk-to-5k").coreDone, 15); assert.equal(LEVELS[`walk-to-5k-${d}x`].slots[E.currentRun(g, "walk-to-5k").pointer].coreIndex, 16);
+}
+assert.equal(E.CONFIG.head_start_core_index, 16);
+// head start: Walk to 5K from core session 16 (week 6 anchor on the standard 3-day plan)
 const hs = E.grantPurchase(E.emptyState(), { levelId: "walk-to-5k", kind: "new", price: "6.99", daysPerWeek: 3, startCoreIndex: 16, today: D0 });
 assert.equal(E.currentRun(hs, "walk-to-5k").coreDone, 15);
 assert.equal(LEVELS["walk-to-5k-3x"].slots[E.currentRun(hs, "walk-to-5k").pointer].coreIndex, 16);
@@ -194,7 +216,7 @@ assert.equal(E.windowStatus(fz, "5k-faster", addDays(D0, 45)).status, "finished"
   const memo = readFileSync("/workspace/coach-salim/doing-a-5k-ladder-legal-review.md", "utf8");
   const s12 = memo.slice(memo.indexOf("## 12. Update"));
   for (const k of ["warn28", "warn14", "warn5", "restartDay0", "restartDay25"]) {
-    assert.ok(s12.includes(COPY.es[k]), `ES ${k} is §12 text`);
+    assert.ok(s12.replace(/periodo/g, "período").includes(COPY.es[k]), `ES ${k} is §12 text`); // memo says "periodo"; the site uses "período" (e3608dd)
     assert.ok(!/energía/.test(COPY.es[k]), `ES ${k} is not the CHD text`);
   }
   for (const k of ["warn28", "warn14", "warn5", "cantFinish"]) assert.ok(!/\$|2\.99/.test(COPY.es[k]), k);
@@ -243,7 +265,7 @@ assert.equal(E.windowStatus(fz, "5k-faster", addDays(D0, 45)).status, "finished"
   assert.ok(sep.includes("(Doing a 5K starting November 22, 2026, and Doing a 10K starting [10K DATE]):"), "one date per plan");
   const chdPage = readFileSync(join(here, "../../../privacy/consumer-health-data/index.html"), "utf8");
   assert.ok(chdPage.includes(C.chd65("umbrella", "en")) && !/Whole Food Plan starting|WHOLE FOOD|\[PUBLISH DATE\]|LAUNCH DATE\]/.test(chdPage));
-  for (const [f, en, es] of [["purchase-terms", "November 27, 2026", "27 de noviembre de 2026"], ["health-safety", "November 22, 2026", "22 de noviembre de 2026"]]) {
+  for (const [f, en, es] of [["purchase-terms", "December 1, 2026", "1 de diciembre de 2026"], ["health-safety", "December 1, 2026", "1 de diciembre de 2026"]] /* date shown on main; v7 date is set at publish */) {
     const h = readFileSync(join(here, `../../../${f}/index.html`), "utf8");
     assert.ok(h.includes(`Last updated: ${en}. · <span lang="es">Última actualización: ${es}.</span>`) && !h.includes("[PUBLISH DATE]"), f);
   }
@@ -281,7 +303,7 @@ assert.equal(E.windowStatus(fz, "5k-faster", addDays(D0, 45)).status, "finished"
   const C = await import("../js/ladder/config.js");
   assert.equal(C.NAME_SCHEME, "umbrella");
   assert.deepEqual(C.PRICES, { "walk-to-5k": "6.99", "5k-faster": "6.99", "10k": "6.99", restart: "2.99", repeat: "2.99" });
-  assert.deepEqual(C.ACCESS_WEEKS_BY_DAYS, { 2: 20, 3: 14, 4: 12, 5: 11 });
+  assert.deepEqual(C.ACCESS_WEEKS_BY_DAYS, { 2: 20, 3: 14, 4: 14, 5: 14 });
   assert.equal(C.TIMER_CAPS["5k-open"]["walk-to-5k"], 3600);
   assert.equal(C.TIMER_CAPS["5k-open"]["5k-faster"], 2700);
   assert.equal(C.TIMER_CAPS["10k-open"]["10k"], 5400);

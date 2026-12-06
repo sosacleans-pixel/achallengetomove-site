@@ -76,7 +76,7 @@
       "type": "app",
       "typeLabel": "App",
       "title": "5K and 10K plans",
-      "tagline": "Walk to your first 5K, get faster, then go 10K. Train 2 to 5 days a week, one level at a time.",
+      "tagline": "Walk to your first 5K, then run it faster or go the distance to 10K. Train 2 to 5 days a week.",
       "description": "Three levels: Walk to 5K, 5K Faster and 10K. The 10K level is for people who can already run a 5K. Guided sessions 2 to 5 days a week.",
       "learnMoreHref": "/doing-a-5k/",
       "status": "available",
@@ -110,7 +110,7 @@
         }
       ],
       "price": "$6.99 per level",
-      "note": "$6.99 per level. One-time payment. Access lasts your plan length plus 2 extra weeks. No subscription."
+      "note": "$6.99 per level. One-time payment. Access lasts 20 weeks on the 2-day plan, or 14 weeks on the 3-, 4- or 5-day plan. No subscription."
     },
     {
       "id": "5k-to-half-marathon",

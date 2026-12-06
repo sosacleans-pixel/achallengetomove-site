@@ -35,7 +35,7 @@ export function applyIndex(index) {
   CONFIG.warnings_days_left = index.warningsDaysLeft ?? CONFIG.warnings_days_left;
   CONFIG.restart_offer_days = index.restart?.offerDaysAfterExpiry ?? CONFIG.restart_offer_days;
   CONFIG.gift_code_years = index.giftCodeRedeemableYears ?? CONFIG.gift_code_years;
-  CONFIG.head_start_core_index = index.placementStarts?.["walk-to-5k-from-week-6"]?.startCoreIndex ?? CONFIG.head_start_core_index;
+  CONFIG.head_start_core_index = (index.placementStarts?.["walk-to-5k-head-start"] || index.placementStarts?.["walk-to-5k-from-week-6"])?.startCoreIndex ?? CONFIG.head_start_core_index;
 }
 /* LEVELS: { "<id>-<d>x": levelFile } */
 export function applyLevels(levels) {
@@ -43,6 +43,20 @@ export function applyLevels(levels) {
 }
 export function levelFile(levelId, days) {
   return FILES[`${levelId}-${days}x`];
+}
+
+/* Week-6 head start (Attorney §15.4, v7). The start is always core session 16 (CONFIG.head_start_core_index). Before the buyer picks days, the copy
+ * says "the week-6 point of the standard 3-day plan". After days are picked, use the real calendar week of that session from the level file:
+ * 2 days week 8 session 2, 3 days week 6 session 1, 4 days week 5 session 1, 5 days week 4 session 5. HEAD_START_FALLBACK mirrors those values if the file is not loaded. */
+const HEAD_START_FALLBACK = { 2: { week: 8, weekSession: 2 }, 3: { week: 6, weekSession: 1 }, 4: { week: 5, weekSession: 1 }, 5: { week: 4, weekSession: 5 } };
+export function headStartPoint(days, levelId = "walk-to-5k") {
+  const slot = levelFile(levelId, days)?.slots?.find((x) => x.core && x.coreIndex === CONFIG.head_start_core_index);
+  const f = slot ? { week: slot.week, weekSession: slot.weekSession } : HEAD_START_FALLBACK[days];
+  return f ? { ...f, coreIndex: CONFIG.head_start_core_index } : null;
+}
+export function headStartText(days, levelId = "walk-to-5k") {
+  const p = headStartPoint(days, levelId);
+  return p ? `week ${p.week}, session ${p.weekSession}` : "the week-6 point of the standard 3-day plan";
 }
 
 export const DEFAULT_TRAIN_DAYS = { 2: [2, 6], 3: [1, 3, 6], 4: [1, 2, 4, 6], 5: [1, 2, 4, 5, 6] };

@@ -1,5 +1,5 @@
 /* Running plan settings, all in one place. Decided by Salim on Nov 22, 2026, 8:38 PM MT: the
- * A Challenge to Move umbrella names, $6.99 per level, $2.99 restart and repeat, access = plan length + 2 weeks,
+ * A Challenge to Move umbrella names, $6.99 per level, $2.99 restart and repeat, access = 20 weeks (2 days a week) or 14 weeks (3, 4 or 5 days a week),
  * Walk to 5K 5K-session cap 60:00, 10K check-in cap 90:00. Launch dates are still placeholders (below).
  *
  * Names: umbrella (decided). The "doing" scheme is kept as the Attorney-approved fallback: "Doing a 5K" for the
@@ -42,8 +42,8 @@ export const SITE_STRINGS = {
     "termsHeadingEs": "Planes para correr de A Challenge to Move: Walk to 5K, 5K Faster y 10K",
     "termsNavEn": "Walk to 5K, 5K Faster and 10K",
     "termsNavEs": "Walk to 5K, 5K Faster y 10K",
-    "termsLeadEn": "A Challenge to Move running plans are sold as three levels: A Challenge to Move: Walk to 5K, A Challenge to Move: 5K Faster and A Challenge to Move: 10K. Plan length depends on how many days a week you train: 18, 12, 10 or 9 weeks. Your access lasts the length of your plan plus 2 extra weeks. This section applies to these plans in place of the 12-month Access Period and the gift and refund terms above, where they differ.",
-    "termsLeadEs": "Los planes para correr de A Challenge to Move se venden en tres niveles: A Challenge to Move: Walk to 5K, A Challenge to Move: 5K Faster y A Challenge to Move: 10K. La duración del plan depende de cuántos días a la semana entrenes: 18, 12, 10 o 9 semanas. Tu acceso dura la duración de tu plan más 2 semanas extra. Esta sección se aplica a estos planes en lugar del Período de acceso de 12 meses y de los términos de regalo y reembolso de arriba, cuando sean distintos.",
+    "termsLeadEn": "A Challenge to Move running plans are sold as three levels: A Challenge to Move: Walk to 5K, A Challenge to Move: 5K Faster and A Challenge to Move: 10K. Plan length depends on how many days a week you train: 18, 12, 10 or 9 weeks. Your access lasts 20 weeks if you train 2 days a week, or 14 weeks if you train 3, 4 or 5 days a week. This section applies to these plans in place of the 12-month Access Period and the gift and refund terms above, where they differ.",
+    "termsLeadEs": "Los planes para correr de A Challenge to Move se venden en tres niveles: A Challenge to Move: Walk to 5K, A Challenge to Move: 5K Faster y A Challenge to Move: 10K. La duración del plan depende de cuántos días a la semana entrenes: 18, 12, 10 o 9 semanas. Tu acceso dura 20 semanas si entrenas 2 días a la semana, o 14 semanas si entrenas 3, 4 o 5 días a la semana. Esta sección se aplica a estos planes en lugar del Periodo de acceso de 12 meses y de los términos de regalo y reembolso de arriba, cuando sean distintos.",
     "hsListEn": "the A Challenge to Move running plans (Walk to 5K, 5K Faster and 10K)",
     "hsListEs": "los planes para correr de A Challenge to Move (Walk to 5K, 5K Faster y 10K)",
     "chd53": "including the A Challenge to Move running plans (Walk to 5K, 5K Faster and 10K) and the 30-Day Whole Food Plan.",
@@ -60,8 +60,8 @@ export const SITE_STRINGS = {
     "termsHeadingEs": "Doing a 5K y Doing a 10K",
     "termsNavEn": "Doing a 5K and Doing a 10K",
     "termsNavEs": "Doing a 5K y Doing a 10K",
-    "termsLeadEn": "Doing a 5K and Doing a 10K are sold as three levels: Doing a 5K: Walk to 5K, Doing a 5K: 5K Faster and Doing a 10K. Plan length depends on how many days a week you train: 18, 12, 10 or 9 weeks. Your access lasts the length of your plan plus 2 extra weeks. This section applies to these plans in place of the 12-month Access Period and the gift and refund terms above, where they differ.",
-    "termsLeadEs": "Doing a 5K y Doing a 10K se venden en tres niveles: Doing a 5K: Walk to 5K, Doing a 5K: 5K Faster y Doing a 10K. La duración del plan depende de cuántos días a la semana entrenes: 18, 12, 10 o 9 semanas. Tu acceso dura la duración de tu plan más 2 semanas extra. Esta sección se aplica a estos planes en lugar del Período de acceso de 12 meses y de los términos de regalo y reembolso de arriba, cuando sean distintos.",
+    "termsLeadEn": "Doing a 5K and Doing a 10K are sold as three levels: Doing a 5K: Walk to 5K, Doing a 5K: 5K Faster and Doing a 10K. Plan length depends on how many days a week you train: 18, 12, 10 or 9 weeks. Your access lasts 20 weeks if you train 2 days a week, or 14 weeks if you train 3, 4 or 5 days a week. This section applies to these plans in place of the 12-month Access Period and the gift and refund terms above, where they differ.",
+    "termsLeadEs": "Doing a 5K y Doing a 10K se venden en tres niveles: Doing a 5K: Walk to 5K, Doing a 5K: 5K Faster y Doing a 10K. La duración del plan depende de cuántos días a la semana entrenes: 18, 12, 10 o 9 semanas. Tu acceso dura 20 semanas si entrenas 2 días a la semana, o 14 semanas si entrenas 3, 4 o 5 días a la semana. Esta sección se aplica a estos planes en lugar del Período de acceso de 12 meses y de los términos de regalo y reembolso de arriba, cuando sean distintos.",
     "hsListEn": "Doing a 5K (Walk to 5K and 5K Faster), Doing a 10K",
     "hsListEs": "Doing a 5K (Walk to 5K y 5K Faster), Doing a 10K",
     "chd53": "including Doing a 5K (Walk to 5K and 5K Faster), Doing a 10K and the 30-Day Whole Food Plan.",
@@ -135,9 +135,10 @@ for (const k of Object.keys(SITE_STRINGS)) {
 export const SITE = SITE_STRINGS[NAME_SCHEME];
 
 
-/* Access: plan length + 2 weeks (decided; Attorney §11.2). The exact end date is shown before purchase. */
+/* Access (v7, Dec 6, 2026; Attorney §15.5): 20 weeks (140 days) if you train 2 days a week, 14 weeks (98 days) if you train 3, 4 or 5 days a week.
+ * The exact end date is shown before purchase. Do not use plan length + 2 weeks (that gave 12 and 11 weeks at 4 and 5 days). */
 export const PLAN_WEEKS_BY_DAYS = { 2: 18, 3: 12, 4: 10, 5: 9 };
-export const ACCESS_WEEKS_BY_DAYS = { 2: 20, 3: 14, 4: 12, 5: 11 };
+export const ACCESS_WEEKS_BY_DAYS = { 2: 20, 3: 14, 4: 14, 5: 14 };
 
 /* Prices (decided): $6.99 per level. Restart and repeat $2.99. */
 export const PRICES = { "walk-to-5k": "6.99", "5k-faster": "6.99", "10k": "6.99", restart: "2.99", repeat: "2.99" };
@@ -157,8 +158,14 @@ export const STRIPE_IDS = {
  * device-only access. Turn it on only at launch, on Salim's yes, after the migration is applied, the edge functions
  * are deployed and the Stripe webhook exists. supabaseAnonKey is the project's PUBLIC anon key (the same one the
  * 22-Day app ships); it is not a secret. Never put a secret or service key here. */
+/* v7 preview safety: on any host that is not achallengetomove.com (a preview or staging copy), checkout stays simulated, so a preview can never
+ * reach live Stripe or Supabase. Node (the tests) has no location and keeps the live setting. */
+function isStagingHost() {
+  if (typeof location === "undefined") return false;
+  return !["achallengetomove.com", "www.achallengetomove.com"].includes(location.hostname);
+}
 export const SERVER = {
-  realCheckout: true,
+  realCheckout: !isStagingHost(),
   supabaseUrl: "https://olncfwohfpgpmygxjpcm.supabase.co",
   supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9sbmNmd29oZnBncG15Z3hqcGNtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE3MzQ0ODgsImV4cCI6MjEwNzMxMDQ4OH0.rcjQ4E2oPVyth1bboHvwRFqUtwAAAkmUw1TGwF20_Uc",
   /* Stripe returns buyers here: purchases, restarts and repeats to the app (level unlocks with the chosen days and

@@ -5,7 +5,7 @@ import { todayISO, addDays, daysBetween, pretty, prettyFull, mmss, parseMmss, se
 import {
   CONFIG, LEVEL_IDS, DISPLAY_NAMES, DEFAULT_TRAIN_DAYS, REMINDERS, CORE_SESSIONS, applyIndex, applyLevels, emptyState, loadLadder, saveLadder, resetLadder,
   currentRun, grantPurchase, windowStatus, completeSlot, logRepeat, addLog, saveCheckin, getCheckin, setChdConsent,
-  requestDaysPerWeek, fitsAfterChange, totalSessions, weekOf, dpw, accessEnd, accessWeeks, planWeeks,
+  requestDaysPerWeek, fitsAfterChange, headStartText, totalSessions, weekOf, dpw, accessEnd, accessWeeks, planWeeks,
   computeStreak, repairOffer, inactiveDays, cantFinish, windowWarning, pickReminder, reminderText, badges, recap, fill,
 } from "./engine.js";
 import { todayStatus, projectSchedule, validTrainDays, levelData, isRunning, keyDayConflict } from "./scheduler.js";
@@ -320,7 +320,7 @@ function renderLevels() {
     const href = harder ? `#l-levels?suggest=${suggest}${hs ? "&hs=1" : ""}&confirm=${id}` : daysHref(id, "new");
     let actions;
     if (isS && hs) {
-      actions = `<a class="btn btn-primary btn-block" href="${daysHref(id, "new", "resume", "&hs=1")}">Start at week 6</a>
+      actions = `<a class="btn btn-primary btn-block" href="${daysHref(id, "new", "resume", "&hs=1")}">Start at the week-6 point</a>
         <a class="btn btn-secondary btn-block" href="${daysHref(id, "new")}">Start at week 1</a>`;
     } else {
       const label = i < sIdx ? (suggest === "10k" && id === "5k-faster" ? "Sharpen your 5K first?" : "Start easier here") : `Choose ${DN(id)}`;
@@ -461,7 +461,7 @@ function renderCheckout() {
   const resumeAt = kind === "restart" && from === "resume" && prevRun ? (prevRun.coreDone || 0) + 1 : 1;
   const plan = `${days} days a week, ${planWeeks(days)} weeks, ${accessWeeks(days)} weeks of access`;
   const what =
-    kind === "new" ? `${DN(levelId)}: ${plan}${hs ? ", starting at week 6" : ""}`
+    kind === "new" ? `${DN(levelId)}: ${plan}${hs ? `, starting at ${headStartText(days)}` : ""}`
     : kind === "restart" ? `Restart ${DN(levelId)}: ${plan}, ${resumeAt > 1 ? `continue from core session ${resumeAt}` : "start from session 1"}`
     : `Repeat ${DN(levelId)}: ${plan}, starts at session 1`;
   const label = kind === "new" ? `Buy ${DN(levelId)}, $${price}` : kind === "restart" ? `Restart ${DN(levelId)}, $${price}` : `Repeat ${DN(levelId)}, $${price}`;
@@ -526,7 +526,7 @@ function renderReceipt() {
         <dt>Plan</dt><dd>${days} days a week, ${planWeeks(days)} weeks</dd>
         <dt>Access ends</dt><dd>${prettyFull(run.windowEnd)}</dd>
         <dt>Renewal</dt><dd>No automatic renewal</dd>
-        <dt>Starts at</dt><dd>${run.headStart ? "Week 6, " : ""}Session ${run.pointer + 1}</dd>
+        <dt>Starts at</dt><dd>${run.headStart ? `${esc(headStartText(days)[0].toUpperCase() + headStartText(days).slice(1))} (core session ${run.pointer + 1})` : `Session ${run.pointer + 1}`}</dd>
       </dl>
       <p><strong>${esc(line)}</strong></p>
       ${run.kind === "gift" ? "" : `<p class="buy-refund"><small>${esc(disclosureFor({ kind: run.kind, price: run.price, levelId, resumeAt: run.coreDone + 1, days, planWeeks: planWeeks(days), accessWeeks: run.accessWeeks, endDate: prettyFull(run.windowEnd) }))}</small></p>`}
@@ -1283,14 +1283,14 @@ function renderRedeem() {
     <div class="card ladder-card">
       <h2>${esc(g.buyerName)} gave you ${esc(DN(g.levelId))}</h2>
       ${g.message ? `<p class="ladder-gift-msg">"${esc(g.message)}"</p>` : ""}
-      <p class="muted"><small>Redeem by ${prettyFull(g.redeemBy)}. Your access starts when you redeem and lasts the length of your plan plus 2 extra weeks.</small></p>
+      <p class="muted"><small>Redeem by ${prettyFull(g.redeemBy)}. ${esc(copy("giftAccess"))}</small></p>
       <label class="check-row"><input type="checkbox" id="rd-adult"> I am 18 or older.</label>
       <p><a class="text-link" href="#l-start?gift=${esc(g.code)}">Take the placement check</a> (optional, recommended).</p>
       ${suggest ? `<p class="ladder-result">${esc(suggest === "walk-to-5k" && hs ? copy("headStart") : RESULT_LINE(DN(suggest)))}</p>` : ""}
       <fieldset class="field"><legend>Level to start</legend>
         ${LEVEL_IDS.slice(0, gIdx + 1).map((id) => `<label class="check-row"><input type="radio" name="pick" value="${id}" ${id === pick ? "checked" : ""}> ${esc(DN(id))}${id === g.levelId ? " (your gift)" : " (switch to a lower level)"}</label>`).join("")}
       </fieldset>
-      ${hs ? `<label class="check-row"><input type="checkbox" id="rd-hs" checked> Start at week 6 (uncheck to start at week 1)</label>` : ""}
+      ${hs ? `<label class="check-row"><input type="checkbox" id="rd-hs" checked> Start at ${p.get("days") ? esc(headStartText(cur)) : "the week-6 point of the standard 3-day plan"} (uncheck to start at week 1)</label>` : ""}
       ${pick === "10k" ? tenKSafety() : ""}
       <form id="days-form">
         <h3>${esc(copy("daysTitle"))}</h3>
