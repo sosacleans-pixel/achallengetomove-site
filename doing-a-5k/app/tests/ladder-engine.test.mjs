@@ -375,23 +375,30 @@ assert.equal(E.windowStatus(fz, "5k-faster", addDays(D0, 45)).status, "finished"
   const strip = (h) => h.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&");
   const priv = strip(readFileSync(join(here, "../../../privacy/index.html"), "utf8"));
   const chd = strip(readFileSync(join(here, "../../../privacy/consumer-health-data/index.html"), "utf8"));
-  const quote = (label) => { const i = s14.indexOf(label); const j = s14.indexOf("\n> ", i) + 3; return s14.slice(j, s14.indexOf("\n", j)); };
-  assert.ok(priv.includes(quote("**Privacy page, EN (final):**")), "privacy EN §14.5");
-  assert.ok(priv.includes(quote("**Privacy page, ES (final):**")), "privacy ES §14.5");
-  assert.ok(chd.includes(quote("**CHD page, EN (final), in the purchase-and-gift bullet:**")), "CHD EN §14.5");
-  assert.ok(chd.includes(quote("**CHD page, ES (final):**")), "CHD ES §14.5");
+  // Live H10 wording (Attorney 5K-to-half review H10) is current and controls. The §14.5 memo quotes no longer match the pages.
+  const H10 = {
+    privacyEn: "Gift recipients: When you buy a running-plan gift, we ask for the recipient's name and email address so we can deliver the gift code and send a few reminders about redeeming it. We use the recipient's email only for that purpose. We do not use it for marketing unless the recipient signs up on their own, and we never sell it. Reminders stop once the code is redeemed or refunded, after its redeem-by date, or if the recipient uses the STOP link in the email, replies STOP, or emails us to stop. Before the gift is redeemed, you can correct the recipient's email up to 3 times. We then send the delivery email to the new address, and if a delivery was already sent to the old address, we notify that address that the previous code no longer works. Please give us only the email of someone who would expect a gift from you. For 75-Day and 5K to Half Marathon gifts, we ask for the recipient's name and email address only to email them the gift code, and we don't send redemption reminders. We delete the recipient's name and email address once the code is redeemed or refunded, or its redeem-by date passes. If you give your name, we show it to the recipient as the sender. The recipient can ask us to delete their name and email address at any time. To ask us that, the recipient can write to coachsalimheyaime@gmail.com. A running-plan gift recipient can also stop reminders by writing to us, replying STOP, or using the STOP link in the email.",
+    privacyEs: "Destinatarios de regalos: Cuando compras un regalo de un plan para correr, te pedimos el nombre y el correo electrónico de la persona que lo recibe para entregarle el código de regalo y enviarle algunos recordatorios para canjearlo. Usamos ese correo solo para eso. No lo usamos para marketing a menos que la persona se registre por su cuenta, y nunca lo vendemos. Los recordatorios terminan cuando el código se canjea o se reembolsa, después de su fecha límite de canje, o si la persona usa el enlace STOP del correo, responde STOP o nos escribe para detenerlos. Antes de que el regalo se canjee, puedes corregir el correo de la persona que lo recibe hasta 3 veces. Entonces enviamos el correo de entrega a la nueva dirección y, si ya se había enviado una entrega a la dirección anterior, avisamos a esa dirección de que el código anterior ya no funciona. Danos solo el correo de alguien que espere un regalo tuyo. En los regalos de 75 días y de 5K to Half Marathon, pedimos el nombre y el correo electrónico de la persona que lo recibe solo para enviarle el código de regalo por correo, y no enviamos recordatorios de canje. Borramos el nombre y el correo electrónico de quien recibe el regalo cuando el código se canjea o se reembolsa, o cuando pasa su fecha límite de canje. Si das tu nombre, se lo mostramos a quien recibe el regalo como remitente. Esa persona puede pedirnos en cualquier momento que borremos su nombre y su correo electrónico. Para pedirlo, esa persona puede escribir a coachsalimheyaime@gmail.com. Quien recibe un regalo de un plan para correr también puede detener los recordatorios escribiéndonos, respondiendo STOP o usando el enlace STOP del correo.",
+    chdEn: "Gift checkout collects the recipient's name and email to deliver the gift, and, if you choose to give it, your name, which we show to the recipient as the sender. For the running plans, we also use the recipient's email to send redemption reminders, and to send a notice to a prior address if you correct the email before redemption. The recipient can stop those reminders with the STOP link, by replying STOP, or by emailing us. For 75-Day and 5K to Half Marathon gifts, we email the gift code to the recipient and we don't send redemption reminders. We collect no health data about a gift recipient unless they use the app and opt in themselves.",
+    chdEs: "En la compra de un regalo recopilamos el nombre y el correo electrónico de la persona que lo recibe, para entregar el regalo, y, si decides darlo, tu nombre, que mostramos a quien recibe el regalo como remitente. En los planes para correr también usamos el correo de esa persona para enviar recordatorios de canje y, si corriges el correo antes del canje, avisar a la dirección anterior. Esa persona puede detener esos recordatorios con el enlace STOP, respondiendo STOP o escribiéndonos. En los regalos de 75 días y de 5K to Half Marathon enviamos el código de regalo por correo electrónico a quien lo recibe y no enviamos recordatorios de canje. No recopilamos datos de salud de quien recibe un regalo a menos que use la app y dé su consentimiento por su cuenta.",
+  };
+  assert.ok(priv.includes(H10.privacyEn), "privacy EN H10");
+  assert.ok(priv.includes(H10.privacyEs), "privacy ES H10");
+  assert.ok(chd.includes(H10.chdEn), "CHD EN H10");
+  assert.ok(chd.includes(H10.chdEs), "CHD ES H10");
   assert.ok(!priv.includes("Reminders stop once the code is redeemed or refunded, or after its redeem-by date."), "7:16 PM privacy text replaced");
-  // Attorney 10:12 PM: each ES block in lang="es" under "Versión en español", with the same-meaning line in EN and ES
+  // Gift ES section under "Versión en español", with the same-meaning line in EN and ES.
+  // The pages also have later approved ES sections (Day 1 trial, 75-Day, 5K to Half Marathon), so do not require a single lang="es" block.
   for (const f of ["../../../privacy/index.html", "../../../privacy/consumer-health-data/index.html"]) {
     const h = readFileSync(join(here, f), "utf8");
-    const sec = h.match(/<section lang="es"[^>]*>\s*<h[34][^>]*>Versión en español<\/h[34]>([\s\S]*?)<\/section>/);
-    assert.ok(sec, `${f}: ES section with heading`);
-    assert.ok(/Destinatarios de regalos:|En la compra de un regalo/.test(sec[1]), `${f}: ES text inside the section`);
-    assert.ok(sec[1].includes("Las versiones en inglés y en español de este texto tienen el mismo significado."));
-    assert.ok(sec[1].includes('<span lang="en">The English and Spanish versions of this text have the same meaning.</span>'));
-    assert.equal((h.match(/lang="es"/g) || []).length, 1, `${f}: one ES block`);
+    const sections = [...h.matchAll(/<section lang="es"[^>]*>\s*<h[34][^>]*>Versión en español<\/h[34]>([\s\S]*?)<\/section>/g)];
+    assert.ok(sections.length >= 1, `${f}: ES section with heading`);
+    const gift = sections.find((sec) => /Destinatarios de regalos:|En la compra de un regalo/.test(sec[1]));
+    assert.ok(gift, `${f}: ES gift text inside an ES section`);
+    assert.ok(gift[1].includes("Las versiones en inglés y en español de este texto tienen el mismo significado."));
+    assert.ok(gift[1].includes('<span lang="en">The English and Spanish versions of this text have the same meaning.</span>'));
   }
-  assert.ok(!chd.includes("send redemption reminders. We collect no health data"), "7:16 PM CHD text replaced");
+  assert.ok(!chd.includes("Gift checkout collects only the recipient's name and email to deliver the gift and send redemption reminders"), "7:16 PM / §14.5-only CHD text replaced");
 }
 
 console.log("ladder engine: all checks passed");
