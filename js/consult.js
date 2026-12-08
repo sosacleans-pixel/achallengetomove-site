@@ -1,21 +1,21 @@
 /* App Wellness Consultation ($35, 45 min, online video). Optional card for the workout apps.
-   PREVIEW BUILD. Nothing here is live until Salim says yes. The policy and credit lines are Attorney's cleared text.
+   PREVIEW BUILD. Nothing here is live until Salim says yes. Card copy is card-copy-v2-CLEARED.md (Attorney, Dec 8).
 
    Config: window.CONSULT_CONFIG (see consult-config.js)
+     consultEnabled        Master switch. Default false = card hidden in production, even with a real booking URL.
      consultBookingUrl     One booking page (Cal.com with Stripe connected: pick a slot and pay $35 in one step).
-                           Placeholder "{{BOOKING_URL}}" (or empty, or "#") keeps the card HIDDEN in production.
-     consultPolicyText     Policy line under the button, EN. Filled with Attorney's cleared text (brief lines 25, 49).
+     consultPolicyText     Small print under the button, EN. Filled with the cleared v2 text.
                            Empty = the cleared default below is used.
-     consultPolicyTextEs   Same, ES (draft translation, for review). Empty = ES default below.
-     consultCreditNote     "$35 credited toward coaching" line, EN. Filled with the cleared card line (brief line 46).
-     consultCreditNoteEs   Same, ES (draft translation, for review).
+     consultPolicyTextEs   Same, ES, from the cleared v2 file. Empty = ES default below.
+     consultCreditNote     Optional extra line above the button, EN. Default "" = hidden, because the cleared v2
+     consultCreditNoteEs   credit wording is part of the body. Same, ES.
      consultTermsUrl       Consultation Terms page. Not live yet. Empty or placeholder = "Consultation Terms" stays
                            plain text (no link). Only an https URL turns it into a link (new tab, rel=noopener).
 
-   To hide the policy or credit line entirely, set it to false in config.
+   To hide the policy line, set consultPolicyText to false in config.
 
-   Preview flag: ?consultpreview=1 shows the card even while the URL is a placeholder. The button then uses "#"
-   and does nothing when tapped.
+   Preview flag: ?consultpreview=1 shows the card even while consultEnabled is false. If the booking URL is a
+   placeholder, the button uses "#" and does nothing when tapped.
 
    The card is added by this add-on only, in a spot each app picks (see PLACEMENTS). It is never on a gate, a sign-in,
    a checkout, a timer or onboarding screen, and it never blocks or delays starting a program. No popups, no motion. */
@@ -29,31 +29,31 @@
   var STRIPE_DIR = (script && script.getAttribute("data-stripe-dir")) || "/img/stripe/";
   var ID = "awc-consult";
 
+  /* Card copy: word for word from card-copy-v2-CLEARED.md (Attorney, Dec 8, 2026). The credit is part of the body. */
   var COPY = {
     en: {
-      title: "App Wellness Consultation",
-      button: "Book an App Wellness Consultation with Coach Salim, $35",
-      body: "Want to talk through your goals and your app workouts 1:1? Book an optional 45-minute online video consultation with Coach Salim.",
+      eyebrow: "Optional paid consultation",
+      title: "45-minute App Wellness Consultation",
+      body: "A full 45-minute online video call with Coach Salim about your own goals and your app workouts, with clear next steps. This is different from the free intro call, which is a short chat about whether coaching is a fit. $35, paid when you book. If you sign up for an eligible coaching package within 30 days of your consultation, the $35 comes off your first coaching payment.",
+      notice: "",
+      button: "Book the consultation, $35",
       newTab: "Opens the booking page in a new tab."
     },
-    /* ES: draft translation, for review. */
     es: {
-      title: "Consulta de Bienestar de la App",
-      button: "Reserva una Consulta de Bienestar de la App con Coach Salim, $35",
-      body: "\u00bfQuieres hablar de tus metas y de tus entrenamientos en la app, uno a uno? Reserva una consulta opcional de 45 minutos por videollamada en l\u00ednea con Coach Salim.",
+      eyebrow: "Consulta opcional de pago",
+      title: "Consulta de bienestar de la app de 45 minutos",
+      body: "Una videollamada en l\u00ednea de 45 minutos completos con Coach Salim sobre tus propios objetivos y tus entrenamientos de la app, con pr\u00f3ximos pasos claros. Es distinta de la llamada de introducci\u00f3n gratuita, que es una charla corta para ver si el coaching es para ti. Cuesta $35 y se paga al reservar. Si te inscribes en un paquete de coaching elegible dentro de los 30 d\u00edas posteriores a tu consulta, los $35 se descuentan de tu primer pago de coaching.",
+      notice: "La videollamada puede ser en espa\u00f1ol. La p\u00e1gina de reserva, los T\u00e9rminos de la Consulta y los correos est\u00e1n en ingl\u00e9s.",
+      button: "Reservar la consulta, $35",
       newTab: "Abre la p\u00e1gina de reservas en una pesta\u00f1a nueva."
     }
   };
-  /* Attorney-cleared lines (web-manager-brief.md lines 25 and 49: policy with the forfeit rule; line 46: credit).
-     Used when the config value is empty. Set the config value to false to hide a line. */
+  /* Small print (policy line) from card-copy-v2-CLEARED.md. Used when the config value is empty.
+     Set the config value to false to hide the line. */
   var CLEARED = {
     policy: {
-      en: "Optional. 45-minute online video call. $35 paid when you book. Full refund if you cancel within 3 business days of booking. After that, free changes up to 24 hours before; inside 24 hours or a missed call, the $35 isn't refunded (one courtesy reschedule). Details in the Consultation Terms.",
-      es: "Opcional. Videollamada en l\u00ednea de 45 minutos. Pagas $35 al reservar. Reembolso completo si cancelas dentro de los 3 d\u00edas h\u00e1biles despu\u00e9s de reservar. Despu\u00e9s de eso, cambios sin costo hasta 24 horas antes; dentro de las 24 horas o si no asistes a la llamada, los $35 no se reembolsan (un cambio de horario de cortes\u00eda). Consulta los detalles en los T\u00e9rminos de la Consulta."
-    },
-    credit: {
-      en: "The $35 is credited toward coaching if you sign up within 30 days.",
-      es: "Los $35 se acreditan a tu coaching si te inscribes dentro de los 30 d\u00edas."
+      en: "Optional. 45-minute online video call. $35 paid when you book. Full refund if you cancel within 3 business days of booking or at least 24 hours before your call. After that, if you cancel less than 24 hours before your call or miss it, the $35 isn't refunded, but you get one courtesy reschedule. Details in the Consultation Terms.",
+      es: "Opcional. Videollamada en l\u00ednea de 45 minutos. Los $35 se pagan al reservar. Reembolso completo si cancelas dentro de los 3 d\u00edas h\u00e1biles despu\u00e9s de reservar o al menos 24 horas antes de tu llamada. Pasado ese plazo, si cancelas con menos de 24 horas de aviso o no te presentas, los $35 no se reembolsan, pero tienes un cambio de horario de cortes\u00eda. Detalles en los T\u00e9rminos de la Consulta (en ingl\u00e9s)."
     }
   };
 
@@ -71,18 +71,22 @@
     if (!/^https:\/\//i.test(u)) return ""; /* only https booking pages */
     return u;
   }
-  function cardEnabled() { return !!bookingUrl() || previewFlag(); }
+  /* Off by default. The card shows in production only if consultEnabled is exactly true AND the booking URL is a
+     real https URL. ?consultpreview=1 shows it for review regardless of consultEnabled. */
+  function enabledFlag() { return cfg().consultEnabled === true; }
+  function cardEnabled() { return previewFlag() || (enabledFlag() && !!bookingUrl()); }
 
-  /* Policy and credit lines: config string if set, cleared default if empty, hidden if config is false. */
+  /* Policy (small print): config string if set, cleared v2 default if empty, hidden if config is false.
+     Extra credit line: only shown if the config sets a string. Default hidden (v2 credit is in the body). */
   function line(key, L) {
-    var name = key === "consultPolicyText" ? "policy" : "credit";
     /* false on the EN key hides the line in both languages; false on the ES key hides only ES. */
     if (cfg()[key] === false) return "";
     if (L === "es" && cfg()[key + "Es"] === false) return "";
     var v = cfg()[L === "es" ? key + "Es" : key];
     v = typeof v === "string" ? v.trim() : "";
     if (v) return v;
-    return CLEARED[name][L] || CLEARED[name].en;
+    if (key !== "consultPolicyText") return "";
+    return CLEARED.policy[L] || CLEARED.policy.en;
   }
   function termsUrl() {
     var u = String(cfg().consultTermsUrl || "").trim();
@@ -130,23 +134,25 @@
 
   /* ---- where the card goes, per app ---- */
   var PLACEMENTS = {
-    /* 22-Day: signed-in calendar home and day pages, after the page content (outside the React root). */
+    /* 22-Day: signed-in calendar home and day pages 1 to 21, after the page content (outside the React root).
+       Not Day 22: that page keeps only the existing free intro call invite (HQ, Dec 8). */
     "22-day": function () {
       var p = location.pathname.replace(/\/index\.html$/, "/");
       var isHome = p === "/";
-      var isDay = /^\/day\/([1-9]|1[0-9]|2[0-2])\/?$/.test(p);
+      var isDay = /^\/day\/([1-9]|1[0-9]|2[01])\/?$/.test(p);
       if (!isHome && !isDay) return null;
       if (!document.querySelector(".actm-topbar-nav--account")) return null; /* signed out: landing / sign-in */
       if (!document.querySelector("#root main")) return null;
       return { parent: document.body, before: null, after: document.getElementById("root") };
     },
-    /* Foundations: program home and each workout page, after the workout content, before the safety note. */
+    /* Foundations: program home and workout pages, after the workout content, before the safety note.
+       Not workout 2d (end of program): that page keeps only the existing free intro call invite (HQ, Dec 8). */
     "foundations": function () {
       var root = document.getElementById("app");
       if (!root || root.querySelector(".gate")) return null;
       var h = hashRoute();
       var isHome = h === "";
-      var isWorkout = /^w\/[12]\/[a-e]$/.test(h);
+      var isWorkout = /^w\/[12]\/[a-e]$/.test(h) && h !== "w/2/d";
       if (!isHome && !isWorkout) return null;
       var safety = root.querySelector(":scope > p.safety");
       return { parent: root, before: safety, after: null };
@@ -197,12 +203,15 @@
     if (preview && !url) {
       card.appendChild(el("p", { class: "awc-preview" }, L === "es" ? "Solo vista previa. El enlace de reserva a\u00fan no est\u00e1 listo." : "Preview only. The booking link is not set yet."));
     }
-    card.appendChild(el("p", { class: "awc-eyebrow" }, L === "es" ? "Opcional" : "Optional"));
+    card.appendChild(el("p", { class: "awc-eyebrow" }, c.eyebrow));
     card.appendChild(el("h2", { class: "awc-title", id: ID + "-title" }, c.title));
     card.appendChild(el("p", { class: "awc-body" }, c.body));
 
     var credit = line("consultCreditNote", L);
     if (credit) card.appendChild(el("p", { class: "awc-credit" }, credit));
+
+    /* ES only: required English-only notice, directly above the button, same size as the body. */
+    if (c.notice) card.appendChild(el("p", { class: "awc-notice" }, c.notice));
 
     var row = el("div", { class: "awc-actions" });
     var a = el("a", {

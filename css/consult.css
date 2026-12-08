@@ -22,6 +22,8 @@
   margin-bottom: 8px !important;
 }
 .awc-body { margin-bottom: 10px !important; }
+/* ES only: English-only notice above the button, same size as the body (inherits card font size). */
+.awc-notice { margin-bottom: 12px !important; }
 .awc-credit { margin-bottom: 12px !important; font-weight: 700; }
 .awc-actions {
   display: flex;
