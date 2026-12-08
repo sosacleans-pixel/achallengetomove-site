@@ -34,7 +34,7 @@
     en: {
       eyebrow: "Optional paid consultation",
       title: "45-minute App Wellness Consultation",
-      body: "A full 45-minute online video call with Coach Salim about your own goals and your app workouts, with clear next steps. This is different from the free intro call, which is a short chat about whether coaching is a fit. $35, paid when you book. If you sign up for an eligible coaching package within 30 days of your consultation, the $35 comes off your first coaching payment.",
+      body: "A full 45-minute online video call with Coach Salim about your own goals and your app workouts, with clear next steps. This is different from the free intro call, which is a short chat about whether coaching is a fit. $35, paid when you book. If you sign up for an eligible coaching program within 30 days of your consultation, the $35 comes off your upfront 12-week coaching payment.",
       notice: "",
       button: "Book the consultation, $35",
       newTab: "Opens the booking page in a new tab."
@@ -42,7 +42,7 @@
     es: {
       eyebrow: "Consulta opcional de pago",
       title: "Consulta de bienestar de la app de 45 minutos",
-      body: "Una videollamada en l\u00ednea de 45 minutos completos con Coach Salim sobre tus propios objetivos y tus entrenamientos de la app, con pr\u00f3ximos pasos claros. Es distinta de la llamada de introducci\u00f3n gratuita, que es una charla corta para ver si el coaching es para ti. Cuesta $35 y se paga al reservar. Si te inscribes en un paquete de coaching elegible dentro de los 30 d\u00edas posteriores a tu consulta, los $35 se descuentan de tu primer pago de coaching.",
+      body: "Una videollamada en l\u00ednea de 45 minutos completos con Coach Salim sobre tus propios objetivos y tus entrenamientos de la app, con pr\u00f3ximos pasos claros. Es distinta de la llamada de introducci\u00f3n gratuita, que es una charla corta para ver si el coaching es para ti. Cuesta $35 y se paga al reservar. Si te inscribes en un programa de coaching elegible dentro de los 30 d\u00edas posteriores a tu consulta, los $35 se descuentan de tu pago inicial de coaching de 12 semanas.",
       notice: "La videollamada puede ser en espa\u00f1ol. La p\u00e1gina de reserva, los T\u00e9rminos de la Consulta y los correos est\u00e1n en ingl\u00e9s.",
       button: "Reservar la consulta, $35",
       newTab: "Abre la p\u00e1gina de reservas en una pesta\u00f1a nueva."
