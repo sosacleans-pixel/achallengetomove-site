@@ -1,4 +1,4 @@
-const CACHE = "wf-plan-cache-v9-consult-preview";
+const CACHE = "wf-plan-cache-v9-consult-preview-2";
 const ASSETS = [
   "./icons/icon.svg",
   "./icons/icon-192.png",

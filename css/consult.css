@@ -99,3 +99,6 @@ body > .awc-card[data-app="22-day"] {
 }
 /* Foundations: sit in the app column, clear of the fixed rest timer. */
 #app > .awc-card[data-app="foundations"] { margin-top: 28px; }
+
+/* "Consultation Terms" link inside the policy line (only rendered when consultTermsUrl is set). */
+.awc-policy .awc-terms { color: inherit; text-decoration: underline; }

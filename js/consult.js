@@ -1,17 +1,21 @@
 /* App Wellness Consultation ($35, 45 min, online video). Optional card for the workout apps.
-   PREVIEW BUILD. Nothing here is live until Salim says yes and Attorney reviews the policy and credit lines.
+   PREVIEW BUILD. Nothing here is live until Salim says yes. The policy and credit lines are Attorney's cleared text.
 
    Config: window.CONSULT_CONFIG (see consult-config.js)
      consultBookingUrl     One booking page (Cal.com with Stripe connected: pick a slot and pay $35 in one step).
                            Placeholder "{{BOOKING_URL}}" (or empty, or "#") keeps the card HIDDEN in production.
-     consultPolicyText     Policy line, EN. Empty = hidden. Pending Attorney.
-     consultPolicyTextEs   Policy line, ES (for review). Empty = hidden.
-     consultCreditNote     "$35 credited toward coaching" line, EN. Empty = hidden. Pending Attorney.
-     consultCreditNoteEs   Same, ES (for review). Empty = hidden.
+     consultPolicyText     Policy line under the button, EN. Filled with Attorney's cleared text (brief lines 25, 49).
+                           Empty = the cleared default below is used.
+     consultPolicyTextEs   Same, ES (draft translation, for review). Empty = ES default below.
+     consultCreditNote     "$35 credited toward coaching" line, EN. Filled with the cleared card line (brief line 46).
+     consultCreditNoteEs   Same, ES (draft translation, for review).
+     consultTermsUrl       Consultation Terms page. Not live yet. Empty or placeholder = "Consultation Terms" stays
+                           plain text (no link). Only an https URL turns it into a link (new tab, rel=noopener).
+
+   To hide the policy or credit line entirely, set it to false in config.
 
    Preview flag: ?consultpreview=1 shows the card even while the URL is a placeholder. The button then uses "#"
-   and does nothing when tapped. The preview also fills the draft policy and credit lines when their config is empty,
-   so Salim can see them. Production never shows a draft line.
+   and does nothing when tapped.
 
    The card is added by this add-on only, in a spot each app picks (see PLACEMENTS). It is never on a gate, a sign-in,
    a checkout, a timer or onboarding screen, and it never blocks or delays starting a program. No popups, no motion. */
@@ -40,11 +44,12 @@
       newTab: "Abre la p\u00e1gina de reservas en una pesta\u00f1a nueva."
     }
   };
-  /* Draft lines shown only in the ?consultpreview=1 view while the config values are empty. */
-  var PREVIEW_DRAFT = {
+  /* Attorney-cleared lines (web-manager-brief.md lines 25 and 49: policy with the forfeit rule; line 46: credit).
+     Used when the config value is empty. Set the config value to false to hide a line. */
+  var CLEARED = {
     policy: {
-      en: "Optional. 45-minute online video call. $35 paid when you book. Free reschedule up to 24 hours before.",
-      es: "Opcional. Videollamada en l\u00ednea de 45 minutos. Pagas $35 al reservar. Puedes cambiar la hora sin costo hasta 24 horas antes."
+      en: "Optional. 45-minute online video call. $35 paid when you book. Full refund if you cancel within 3 business days of booking. After that, free changes up to 24 hours before; inside 24 hours or a missed call, the $35 isn't refunded (one courtesy reschedule). Details in the Consultation Terms.",
+      es: "Opcional. Videollamada en l\u00ednea de 45 minutos. Pagas $35 al reservar. Reembolso completo si cancelas dentro de los 3 d\u00edas h\u00e1biles despu\u00e9s de reservar. Despu\u00e9s de eso, cambios sin costo hasta 24 horas antes; dentro de las 24 horas o si no asistes a la llamada, los $35 no se reembolsan (un cambio de horario de cortes\u00eda). Consulta los detalles en los T\u00e9rminos de la Consulta."
     },
     credit: {
       en: "The $35 is credited toward coaching if you sign up within 30 days.",
@@ -67,6 +72,34 @@
     return u;
   }
   function cardEnabled() { return !!bookingUrl() || previewFlag(); }
+
+  /* Policy and credit lines: config string if set, cleared default if empty, hidden if config is false. */
+  function line(key, L) {
+    var name = key === "consultPolicyText" ? "policy" : "credit";
+    /* false on the EN key hides the line in both languages; false on the ES key hides only ES. */
+    if (cfg()[key] === false) return "";
+    if (L === "es" && cfg()[key + "Es"] === false) return "";
+    var v = cfg()[L === "es" ? key + "Es" : key];
+    v = typeof v === "string" ? v.trim() : "";
+    if (v) return v;
+    return CLEARED[name][L] || CLEARED[name].en;
+  }
+  function termsUrl() {
+    var u = String(cfg().consultTermsUrl || "").trim();
+    if (!u || u === "#" || /\{\{|\}\}/.test(u) || /TERMS_URL/i.test(u)) return "";
+    if (!/^https:\/\//i.test(u)) return "";
+    return u;
+  }
+  /* Writes the policy line. "Consultation Terms" / "T\u00e9rminos de la Consulta" becomes a link only if consultTermsUrl is set. */
+  function fillPolicy(p, text, L) {
+    var phrase = L === "es" ? "T\u00e9rminos de la Consulta" : "Consultation Terms";
+    var url = termsUrl();
+    var i = text.lastIndexOf(phrase);
+    if (!url || i < 0) { p.textContent = text; return; }
+    p.appendChild(document.createTextNode(text.slice(0, i)));
+    p.appendChild(el("a", { class: "awc-terms", href: url, target: "_blank", rel: "noopener" }, phrase));
+    p.appendChild(document.createTextNode(text.slice(i + phrase.length)));
+  }
 
   function ls(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
   function lang() {
@@ -168,8 +201,7 @@
     card.appendChild(el("h2", { class: "awc-title", id: ID + "-title" }, c.title));
     card.appendChild(el("p", { class: "awc-body" }, c.body));
 
-    var credit = String(cfg()[L === "es" ? "consultCreditNoteEs" : "consultCreditNote"] || "").trim();
-    if (!credit && preview) credit = PREVIEW_DRAFT.credit[L] || PREVIEW_DRAFT.credit.en;
+    var credit = line("consultCreditNote", L);
     if (credit) card.appendChild(el("p", { class: "awc-credit" }, credit));
 
     var row = el("div", { class: "awc-actions" });
@@ -196,14 +228,17 @@
     card.appendChild(row);
     card.appendChild(el("span", { class: "awc-sr", id: ID + "-newtab" }, c.newTab));
 
-    var policy = String(cfg()[L === "es" ? "consultPolicyTextEs" : "consultPolicyText"] || "").trim();
-    if (!policy && preview) policy = PREVIEW_DRAFT.policy[L] || PREVIEW_DRAFT.policy.en;
-    if (policy) card.appendChild(el("p", { class: "awc-policy" }, policy));
-    card.__awcSig = signature(L, url, preview, credit, policy);
+    var policy = line("consultPolicyText", L);
+    if (policy) {
+      var pol = el("p", { class: "awc-policy" });
+      fillPolicy(pol, policy, L);
+      card.appendChild(pol);
+    }
+    card.__awcSig = signature(L, url, preview, credit, policy, termsUrl());
     return card;
   }
-  function signature(L, url, preview, credit, policy) {
-    return [APP, L, url, preview ? 1 : 0, credit, policy].join("|");
+  function signature(L, url, preview, credit, policy, terms) {
+    return [APP, L, url, preview ? 1 : 0, credit, policy, terms].join("|");
   }
 
   var scheduled = false;
@@ -226,11 +261,9 @@
     var L = lang();
     var url = bookingUrl();
     var preview = previewFlag();
-    var credit = String(cfg()[L === "es" ? "consultCreditNoteEs" : "consultCreditNote"] || "").trim();
-    if (!credit && preview) credit = PREVIEW_DRAFT.credit[L] || PREVIEW_DRAFT.credit.en;
-    var policy = String(cfg()[L === "es" ? "consultPolicyTextEs" : "consultPolicyText"] || "").trim();
-    if (!policy && preview) policy = PREVIEW_DRAFT.policy[L] || PREVIEW_DRAFT.policy.en;
-    var sig = signature(L, url, preview, credit, policy);
+    var credit = line("consultCreditNote", L);
+    var policy = line("consultPolicyText", L);
+    var sig = signature(L, url, preview, credit, policy, termsUrl());
     if (have && have.__awcSig !== sig) { removeCard(); have = null; }
     if (!have) have = buildCard();
     var ref = slot.before || (slot.after ? slot.after.nextSibling : null);
