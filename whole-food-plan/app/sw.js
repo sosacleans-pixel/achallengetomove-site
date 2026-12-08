@@ -1,4 +1,4 @@
-const CACHE = "wf-plan-cache-v9";
+const CACHE = "wf-plan-cache-v9-consult-preview";
 const ASSETS = [
   "./icons/icon.svg",
   "./icons/icon-192.png",
@@ -26,6 +26,10 @@ const ASSETS = [
   "./js/grocery-links.js",
   "./js/grocerySheet.js",
   "./manifest.webmanifest",
+  "/css/consult.css",
+  "/js/consult-config.js",
+  "/js/consult.js",
+  "/img/stripe/powered-by-stripe-blurple.svg",
 ];
 
 self.addEventListener("install", (event) => {

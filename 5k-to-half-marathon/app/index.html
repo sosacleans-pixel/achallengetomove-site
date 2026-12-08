@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="./css/fonts.css">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="./css/app.css">
+  <link rel="stylesheet" href="/css/consult.css">
 </head>
 <body class="app-root">
   <a class="skip" href="#app">Skip to app</a>
@@ -29,5 +30,8 @@
   </footer>
   <script src="./js/sales.js"></script>
   <script type="module" src="./js/main.js"></script>
+  <!-- App Wellness Consultation ($35) optional card, bottom of Settings. PREVIEW: hidden unless CONSULT_CONFIG.consultBookingUrl is a real https URL, or ?consultpreview=1. -->
+  <script src="/js/consult-config.js" defer></script>
+  <script src="/js/consult.js" defer data-app="5k-to-half-marathon" data-stripe-dir="/img/stripe/"></script>
 </body>
 </html>

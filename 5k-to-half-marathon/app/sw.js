@@ -1,7 +1,7 @@
 /* Service worker for the 5K to Half Marathon app. Network first, so a change to sales.js (the sales switch) or the app
    always reaches people on their next visit; the cache is only for opening offline. The plan file is fetched from the
    server by the app (a different origin) and is not handled here. */
-const CACHE = "half-marathon-v3";
+const CACHE = "half-marathon-v3-consult-preview";
 const ASSETS = [
   "./",
   "./index.html",
@@ -30,6 +30,10 @@ const ASSETS = [
   "./icons/icon-512.png",
   "./icons/apple-touch-icon.png",
   "/styles.css",
+  "/css/consult.css",
+  "/js/consult-config.js",
+  "/js/consult.js",
+  "/img/stripe/powered-by-stripe-blurple.svg",
 ];
 
 self.addEventListener("install", (event) => {
