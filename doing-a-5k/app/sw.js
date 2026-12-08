@@ -1,4 +1,4 @@
-const CACHE = "doing-a-5k-v26-ladder-v7";
+const CACHE = "doing-a-5k-v27-consult-preview-7";
 const ASSETS = [
   "./icons/icon.svg",
   "./icons/icon-192.png",
@@ -42,6 +42,10 @@ const ASSETS = [
   "./data/outline/10k-4x.json",
   "./data/outline/10k-5x.json",
   "/styles.css",
+  "/css/consult.css",
+  "/js/consult-config.js",
+  "/js/consult.js",
+  "/img/stripe/powered-by-stripe-blurple.svg",
 ];
 
 self.addEventListener("install", (event) => {

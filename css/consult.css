@@ -1,0 +1,106 @@
+/* App Wellness Consultation card (optional). PREVIEW BUILD. No motion: no transitions or animations. */
+.awc-card {
+  box-sizing: border-box;
+  margin: 24px 0 8px;
+  padding: 20px;
+  border-radius: 20px;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.awc-card *, .awc-card *::before, .awc-card *::after { box-sizing: border-box; }
+.awc-card p, .awc-card h2 { margin: 0; }
+.awc-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 6px !important;
+}
+.awc-card .awc-title {
+  font-size: 1.35rem;
+  line-height: 1.15;
+  margin-bottom: 8px !important;
+}
+.awc-body { margin-bottom: 10px !important; }
+/* ES only: English-only notice above the button, same size as the body (inherits card font size). */
+.awc-notice { margin-bottom: 12px !important; }
+.awc-credit { margin-bottom: 12px !important; font-weight: 700; }
+.awc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 6px;
+}
+.awc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 14px 20px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  line-height: 1.25;
+  text-decoration: none;
+  max-width: 100%;
+}
+.awc-stripe { display: inline-flex; margin: 0; }
+.awc-stripe a { display: inline-flex; }
+.awc-stripe img { display: block; width: 106px; height: 24px; }
+.awc-policy { margin-top: 12px !important; font-size: 0.85rem; }
+.awc-preview {
+  display: inline-block;
+  margin-bottom: 10px !important;
+  padding: 3px 8px;
+  border: 1.5px dashed currentColor;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.awc-sr {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Light apps: 22-Day (cream) and the ACTM hub apps (paper). */
+.awc-light {
+  background: #fffdf8;
+  color: #1e1e1e;
+  border: 1px solid #e6dcc0;
+}
+.awc-light .awc-title { color: #1e1e1e; }
+.awc-light .awc-eyebrow { color: #5e584c; }
+.awc-light .awc-btn { background: #1e1e1e; color: #ffc700; border: 2px solid #1e1e1e; }
+.awc-light .awc-policy { color: #5e584c; }
+.awc-light .awc-preview { color: #5e584c; }
+
+/* Dark app: Functional Foundations. */
+.awc-dark {
+  background: #181816;
+  color: #f4f1ea;
+  border: 1px solid rgba(244, 241, 234, 0.14);
+  border-radius: 22px;
+}
+.awc-dark .awc-title { color: #f4f1ea; }
+.awc-dark .awc-eyebrow { color: #ffca10; }
+.awc-dark .awc-btn { background: transparent; color: #ffca10; border: 2px solid #ffca10; }
+.awc-dark .awc-policy { color: #cfcabd; }
+.awc-dark .awc-preview { color: #ffca10; }
+
+/* 22-Day: the card sits after the React root, so match the app's centered column. */
+body > .awc-card[data-app="22-day"] {
+  width: calc(100% - 2rem);
+  max-width: 30rem;
+  margin: -2.5rem auto 6rem;
+}
+/* Foundations: sit in the app column, clear of the fixed rest timer. */
+#app > .awc-card[data-app="foundations"] { margin-top: 28px; }
+
+/* "Consultation Terms" link inside the policy line (only rendered when consultTermsUrl is set). */
+.awc-policy .awc-terms { color: inherit; text-decoration: underline; }

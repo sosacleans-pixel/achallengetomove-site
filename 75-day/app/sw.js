@@ -1,4 +1,4 @@
-const CACHE = "seventy-five-v15";
+const CACHE = "seventy-five-v15-consult-preview-7";
 const ASSETS = [
   "./",
   "./index.html",
@@ -23,6 +23,10 @@ const ASSETS = [
   "./fonts/lato-700-latin.woff2",
   "./fonts/lato-900-latin.woff2",
   "../../js/health-ack.js",
+  "/css/consult.css",
+  "/js/consult-config.js",
+  "/js/consult.js",
+  "/img/stripe/powered-by-stripe-blurple.svg",
   "./manifest.webmanifest",
   "./icons/75-all-in.svg",
   "./icons/75-all-in-180.png",
