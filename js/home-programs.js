@@ -1,6 +1,6 @@
 /**
  * Homepage Programs — sourced from /js/products.json (catalogSection: programs).
- * All programs render as equal-size cards in the responsive grid.
+ * Coming-soon programs fill the grid; homeFeatured program renders full-width below.
  */
 (function () {
   const layout = document.getElementById("home-programs-layout");
@@ -242,8 +242,19 @@
         return;
       }
 
+      const featured = programs.find(function (p) {
+        return p.homeFeatured;
+      });
+      const gridPrograms = programs.filter(function (p) {
+        return !p.homeFeatured;
+      });
+
+      const gridHtml = gridPrograms.map(renderProgram).join("");
+
+      const featuredHtml = featured ? renderFeaturedProgram(featured) : "";
+
       layout.classList.add("program-grid", "program-grid--apps");
-      layout.innerHTML = programs.map(renderProgram).join("");
+      layout.innerHTML = featuredHtml + gridHtml;
     })
     .catch(function () {
       layout.innerHTML =
