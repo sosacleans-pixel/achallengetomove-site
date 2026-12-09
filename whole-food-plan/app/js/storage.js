@@ -95,6 +95,11 @@ export function parseDateKey(key) {
   return new Date(y, m - 1, d);
 }
 
+/* "2026-11-29" -> "Sunday, November 29, 2026" (shown to people; the ISO form stays the storage key). */
+export function formatDateLong(key, locale = "en-US") {
+  return parseDateKey(key).toLocaleDateString(locale, { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+}
+
 export function programDay(profile, today = new Date()) {
   if (!profile?.startDate) return 1;
   const start = parseDateKey(profile.startDate);

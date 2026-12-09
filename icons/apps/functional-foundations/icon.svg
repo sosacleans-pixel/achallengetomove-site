@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="Functional Foundations">
+  <rect width="1024" height="1024" rx="224" fill="#0E0E0C"/>
+  <g transform="translate(512 512)">
+    <g><circle cx="0" cy="0" r="404" fill="#FFCA10"/><rect x="-44.0" y="-250.0" width="88" height="30" rx="6" fill="#0E0E0C"/><rect x="-74.0" y="-212.0" width="148" height="30" rx="6" fill="#0E0E0C"/><rect x="-104.0" y="-174.0" width="208" height="30" rx="6" fill="#0E0E0C"/><rect x="-134.0" y="-136.0" width="268" height="30" rx="6" fill="#0E0E0C"/><circle cx="0" cy="0" r="348" fill="none" stroke="#0E0E0C" stroke-width="28"/><path fill="#0E0E0C" d="M-96.5478515625 167.71875V-55.71875H-7.1728515625V-12.173828125H-51.6064453125V23.373046875H-9.4580078125V66.41015625H-51.6064453125V167.71875Z M7.1728515625 167.71875V-55.71875H96.5478515625V-12.173828125H52.1142578125V23.373046875H94.2626953125V66.41015625H52.1142578125V167.71875Z"/></g>
+  </g>
+</svg>

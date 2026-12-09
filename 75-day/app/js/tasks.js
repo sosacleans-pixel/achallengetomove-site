@@ -1,54 +1,55 @@
 import { dateKey, parseDateKey, addDays } from "./dates.js";
 
-const ALL_IN_TASKS = [
-  {
-    id: "workouts",
-    label: "Two 45+ min workouts, 3+ hours apart (only one is normally outdoors)",
-    group: "movement",
-  },
-  { id: "nutrition", label: "Structured whole-food eating (no off-plan meals)", group: "fuel" },
-  { id: "alcohol", label: "No alcohol", group: "fuel" },
-  { id: "water", label: "Hit your water target", group: "fuel" },
-  { id: "reading", label: "10 pages or 15 min learning", group: "mind" },
-  { id: "photo", label: "Progress photo (on-device only)", group: "mind" },
-  { id: "sleep", label: "7+ hours sleep last night", group: "recovery" },
-];
+import { t } from "./i18n.js";
 
-const ADAPTIVE_TASKS = [
-  { id: "movement", label: "Workout or active recovery", group: "movement" },
-  { id: "nutrition", label: "Mostly whole foods (1 flexible meal/week)", group: "fuel" },
-  { id: "alcohol", label: "Limit alcohol — social occasions only", group: "fuel" },
-  { id: "water", label: "Water target", group: "fuel" },
-  { id: "reading", label: "10 min reading, learning, or mindfulness", group: "mind" },
-  { id: "checkin", label: "Daily check-in", group: "mind" },
-];
-
+/** Task labels are built when asked for, so the legal text follows the chosen language. */
 export function taskListForMode(mode) {
-  return mode === "adaptive" ? ADAPTIVE_TASKS : ALL_IN_TASKS;
+  if (mode === "adaptive") {
+    return [
+      { id: "movement", label: "Workout or active recovery", group: "movement" },
+      { id: "nutrition", label: "Mostly whole foods (1 flexible meal/week)", group: "fuel" },
+      { id: "alcohol", label: "Limit alcohol: social occasions only", group: "fuel" },
+      { id: "water", label: "Water target", group: "fuel" },
+      { id: "reading", label: "10 min reading, learning, or mindfulness", group: "mind" },
+      { id: "checkin", label: "Daily check-in", group: "mind" },
+    ];
+  }
+  return [
+    {
+      id: "workouts",
+      label: "Two 45+ min workouts, 3+ hours apart (one outdoors when safe, one easy)",
+      group: "movement",
+    },
+    { id: "nutrition", label: t("nutrition_tile"), group: "fuel" },
+    { id: "alcohol", label: "No alcohol", group: "fuel" },
+    { id: "water", label: "Hit your water target", group: "fuel" },
+    { id: "reading", label: "15 min reading or learning", group: "mind" },
+    { id: "checkin", label: "Daily check-in", group: "mind" },
+  ];
 }
 
+export const WATER_DEFAULT_ML = { metric: 2500, imperial: 2484 };
+const OZ_ML = 29.5735;
+
+export function defaultWaterMl(units) {
+  return units === "metric" ? WATER_DEFAULT_ML.metric : WATER_DEFAULT_ML.imperial;
+}
+
+/** Allowed water target range in ml. A person with a provider-set fluid limit may go lower. */
+export function waterBoundsMl(state, providerLimit = false) {
+  if (providerLimit) return { min: 500, max: 4000 };
+  if (state?.settings?.units === "imperial") return { min: Math.round(51 * OZ_ML), max: Math.round(135 * OZ_ML) };
+  return { min: 1500, max: 4000 };
+}
+
+/** The person's own water target, or null when none is set yet. We never raise it for them. */
 export function waterTargetMl(state) {
-  const s = state.settings || {};
-  if (s.waterTargetMl) return s.waterTargetMl;
-  if (state.mode === "adaptive") return 3000;
-  if (s.units === "imperial") return 3785;
-  return 3700;
-}
-
-export function minWaterFromWeight(state) {
-  const lb = state.settings?.bodyWeightLb;
-  if (!lb || lb <= 0) return null;
-  const oz = lb * 0.5;
-  if (state.settings?.units === "imperial") return Math.round(oz * 29.5735);
-  const kg = state.settings?.bodyWeightKg || lb * 0.453592;
-  return Math.round(kg * 33);
+  const v = state?.settings?.waterTargetMl;
+  return typeof v === "number" && v > 0 ? v : null;
 }
 
 export function defaultWaterTarget(state) {
-  const min = minWaterFromWeight(state);
-  const def = waterTargetMl(state);
-  if (min && def < min) return min;
-  return def;
+  return waterTargetMl(state);
 }
 
 export function dayHasWeatherException(day) {
@@ -70,7 +71,7 @@ function workoutsMeetAllIn(day) {
 
 function readingDoneAllIn(day) {
   const r = day.reading || {};
-  return (r.pages || 0) >= 10 || (r.minutes || 0) >= 15;
+  return (r.minutes || 0) >= 15;
 }
 
 function readingDoneAdaptive(day) {
@@ -79,6 +80,7 @@ function readingDoneAdaptive(day) {
 }
 
 function waterDone(day, targetMl) {
+  if (!targetMl) return false;
   return (day.waterMl || 0) >= targetMl;
 }
 
@@ -127,10 +129,17 @@ function movementDoneAdaptive(state, day, key) {
   return total >= targetMin;
 }
 
+export function safetyTasksFor(day) {
+  return Array.isArray(day?.safetyTasks) ? day.safetyTasks : [];
+}
+
 export function taskCompletion(state, key, taskId) {
   const day = state.days?.[key] || {};
   const target = defaultWaterTarget(state);
   const manual = day.tasks || {};
+
+  // A Safety day counts the tasks the person skipped for safety as done. It never causes a restart.
+  if (safetyTasksFor(day).includes(taskId)) return true;
 
   if (state.mode === "all-in") {
     switch (taskId) {
@@ -144,10 +153,8 @@ export function taskCompletion(state, key, taskId) {
         return waterDone(day, target) || !!manual.water;
       case "reading":
         return readingDoneAllIn(day) || !!manual.reading;
-      case "photo":
-        return !!day.photoThumbId || !!manual.photo;
-      case "sleep":
-        return !!manual.sleep;
+      case "checkin":
+        return checkinDone(day) || !!manual.checkin;
       default:
         return false;
     }

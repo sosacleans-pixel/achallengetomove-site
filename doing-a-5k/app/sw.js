@@ -1,4 +1,4 @@
-const CACHE = "doing-a-5k-v6";
+const CACHE = "doing-a-5k-v26-ladder-v7";
 const ASSETS = [
   "./icons/icon.svg",
   "./icons/icon-192.png",
@@ -10,13 +10,37 @@ const ASSETS = [
   "./js/app.js",
   "./js/plan.js",
   "./js/halfPlan.js",
+  "./js/coachData.js",
   "./js/coachStrength.js",
-  "./data/half-marathon-plan.json",
   "./js/storage.js",
   "./js/timer.js",
   "./js/strength.js",
   "./js/strength-timer.js",
   "./manifest.webmanifest",
+  "./css/ladder.css",
+  "./js/ladder/ui.js",
+  "./js/ladder/engine.js",
+  "./js/ladder/scheduler.js",
+  "./js/ladder/checkout.js",
+  "./js/ladder/dates.js",
+  "./js/ladder/gifts.js",
+  "./js/ladder/config.js",
+  "./js/ladder/copy.js",
+  "./js/ladder/server.js",
+  "./js/ladder/net.js",
+  "./data/outline/index.json",
+  "./data/outline/walk-to-5k-2x.json",
+  "./data/outline/walk-to-5k-3x.json",
+  "./data/outline/walk-to-5k-4x.json",
+  "./data/outline/walk-to-5k-5x.json",
+  "./data/outline/5k-faster-2x.json",
+  "./data/outline/5k-faster-3x.json",
+  "./data/outline/5k-faster-4x.json",
+  "./data/outline/5k-faster-5x.json",
+  "./data/outline/10k-2x.json",
+  "./data/outline/10k-3x.json",
+  "./data/outline/10k-4x.json",
+  "./data/outline/10k-5x.json",
   "/styles.css",
 ];
 
@@ -34,15 +58,24 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+/* Cache only this app's own public files, only good answers. Paid plan files never pass through here: they come from
+ * the ladder-plan function on supabase.co (another origin, ignored below) and live only in the signed-in user's own
+ * browser storage. Anything that carries an Authorization header is also left alone. */
 self.addEventListener("fetch", (event) => {
-  const url = new URL(event.request.url);
+  const req = event.request;
+  const url = new URL(req.url);
+  if (req.method !== "GET") return;
+  if (url.origin !== self.location.origin) return;
   if (!url.pathname.startsWith("/doing-a-5k/app/")) return;
+  if (req.headers.has("authorization")) return;
   event.respondWith(
-    caches.match(event.request).then((cached) => {
+    caches.match(req).then((cached) => {
       if (cached) return cached;
-      return fetch(event.request).then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE).then((cache) => cache.put(event.request, copy));
+      return fetch(req).then((res) => {
+        if (res.ok && res.type === "basic") {
+          const copy = res.clone();
+          caches.open(CACHE).then((cache) => cache.put(req, copy));
+        }
         return res;
       });
     })

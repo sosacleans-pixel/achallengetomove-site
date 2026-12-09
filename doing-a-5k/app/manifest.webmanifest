@@ -1,7 +1,7 @@
 {
-  "name": "Doing a 5K",
-  "short_name": "Doing a 5K",
-  "description": "Your first 5K, or go further to a half marathon.",
+  "name": "A Challenge to Move: 5K and 10K plans",
+  "short_name": "5K and 10K",
+  "description": "Walk to your first 5K, then run it faster or go the distance to 10K.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

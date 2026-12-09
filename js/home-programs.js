@@ -21,6 +21,12 @@
     return "mailto:" + NOTIFY_EMAIL + "?" + q.toString();
   }
 
+  /* App icon <img> from /js/app-icons.js (one icon per program). */
+  function appIcon(product, cls) {
+    const icons = window.ACTM_APP_ICONS;
+    return icons ? icons.img(product, cls, 52) : "";
+  }
+
   /* Stripe badge + refund line from /js/buy-trust.js (shared component). */
   const BUY_TRUST_HTML = (window.ACTM_BUY_TRUST && window.ACTM_BUY_TRUST.html) || "";
 
@@ -58,7 +64,6 @@
 
   function renderFooter(product) {
     if (product.status === "coming_soon") {
-      const subject = product.notifySubject || "Notify me: new program";
       const learnMore = product.learnMoreHref
         ? '<a class="text-link learn-more-link" href="' +
           escapeHtml(product.learnMoreHref) +
@@ -71,8 +76,8 @@
         (learnMore ? " program-card-footer--with-link" : "") +
         '">' +
         '<a class="btn btn-primary btn-small" href="' +
-        escapeHtml(mailtoNotify(subject)) +
-        '">Notify me</a>' +
+        escapeHtml(product.notifyHref || ("/?notify=" + (product.id || "") + "#notify")) +
+        '">Get notified</a>' +
         learnMore +
         "</div>"
       );
@@ -131,6 +136,62 @@
     );
   }
 
+  function renderFeaturedIcon(product) {
+    const icon = appIcon(product, "program-featured-icon");
+    if (icon) return icon;
+    const alt = product.image && product.image.alt ? escapeHtml(product.image.alt) : "";
+    const src =
+      product.image && product.image.svg ? escapeHtml(product.image.svg) : "/icons/logo.svg";
+    return (
+      '<img class="program-featured-icon" src="' +
+      src +
+      '" width="56" height="56" alt="' +
+      alt +
+      '" decoding="async">'
+    );
+  }
+
+  function renderFeaturedProgram(product) {
+    const tagline = product.tagline
+      ? '<p class="tagline">' + escapeHtml(product.tagline) + "</p>"
+      : "";
+    const price = product.price
+      ? '<span class="program-price-pill">' + escapeHtml(product.price) + "</span>"
+      : "";
+    const note = product.note
+      ? '<p class="program-note program-note--compact">' + escapeHtml(product.note) + "</p>"
+      : "";
+    const actions = renderFooter(product).replace(
+      "card-actions",
+      "card-actions card-actions--featured"
+    );
+
+    return (
+      '<article class="program-card program-card--tier program-card--featured" data-program-id="' +
+      escapeHtml(product.id) +
+      '">' +
+      '<div class="program-featured-inner">' +
+      '<div class="program-featured-col program-featured-col--text">' +
+      badge(product.status) +
+      '<div class="program-featured-title-row">' +
+      renderFeaturedIcon(product) +
+      "<h3>" +
+      escapeHtml(product.title) +
+      "</h3>" +
+      price +
+      "</div>" +
+      tagline +
+      '<p class="desc">' +
+      escapeHtml(product.description) +
+      "</p>" +
+      "</div>" +
+      '<div class="program-featured-col program-featured-col--actions">' +
+      note +
+      actions +
+      "</div></div></article>"
+    );
+  }
+
   function renderProgram(product) {
     const tagline = product.tagline
       ? '<p class="tagline">' + escapeHtml(product.tagline) + "</p>"
@@ -147,11 +208,15 @@
       escapeHtml(product.id) +
       '">' +
       '<div class="program-card-main">' +
+      '<div class="program-card-head">' +
+      appIcon(product, "program-card-icon") +
+      '<div class="program-card-head-text">' +
       badge(product.status) +
-      price +
       "<h3>" +
       escapeHtml(product.title) +
       "</h3>" +
+      "</div></div>" +
+      price +
       tagline +
       '<p class="desc">' +
       escapeHtml(product.description) +

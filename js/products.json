@@ -7,18 +7,6 @@
     {
       "id": "programs",
       "title": "Programs"
-    },
-    {
-      "id": "supplements",
-      "title": "Supplements",
-      "comingSoon": true,
-      "blurb": "Nutrition support to complement your training \u2014 launching here soon."
-    },
-    {
-      "id": "activewear",
-      "title": "Activewear",
-      "comingSoon": true,
-      "blurb": "Gear built for daily movement \u2014 launching here soon."
     }
   ],
   "products": [
@@ -28,8 +16,8 @@
       "type": "book",
       "typeLabel": "Paperback",
       "title": "A Challenge to Move: Your 22-Day Roadmap to Move Better and Feel Better",
-      "description": "Your practical guide to building a daily movement habit in just seven minutes a day \u2014 the foundation of the brand.",
-      "note": "Includes the 22-Day 7-Minute Workout app",
+      "description": "Your practical guide to building a daily movement habit in just seven minutes a day: the foundation of the brand.",
+      "note": "Includes the 22-Day / 7-Minute Workout Challenge app",
       "status": "available",
       "image": {
         "webp": "/img/book-cover.webp",
@@ -42,42 +30,33 @@
         {
           "kind": "link",
           "label": "Buy on Amazon",
-          "href": "https://www.amazon.com/dp/B0HN22P5F4",
+          "href": "https://www.amazon.com/dp/B0HN22P5F4?tag=jorgesheyaime-20",
           "variant": "primary",
           "newTab": true
         }
       ]
     },
     {
-      "id": "22-day-workout-app",
-      "learnMoreHref": "/22-day-7-minute-workout/",
+      "id": "whole-food-app",
       "catalogSection": "programs",
       "type": "app",
       "typeLabel": "App",
-      "title": "22-Day 7-Minute Workout",
-      "tagline": "Build the habit of movement with just 7 minutes a day.",
-      "description": "Guided 7-minute workouts, a 22-day calendar, and built-in exercise and rest timers.",
-      "price": "$4.99",
-      "note": "App only. Already have the book? Your app access is included.",
+      "title": "30-Day Whole Food Plan",
+      "tagline": "Reset how you eat in 30 days, one simple step at a time.",
+      "description": "30 days of whole-food eating with guided reintroduction after, so you learn what works for your body.",
+      "learnMoreHref": "/whole-food-plan/",
       "status": "available",
       "image": {
-        "svg": "/icons/logo.svg",
+        "svg": "/icons/apps/whole-food-plan/icon.svg",
         "width": 512,
         "height": 512,
-        "alt": "22-Day 7-Minute Workout app"
+        "alt": "30-Day Whole Food Plan app"
       },
       "actions": [
         {
           "kind": "link",
-          "label": "Try Day 1 free",
-          "href": "https://book.coachsalimheyaime.com/try/",
-          "variant": "secondary",
-          "newTab": true
-        },
-        {
-          "kind": "link",
-          "label": "Buy app, $4.99",
-          "href": "https://buy.stripe.com/6oU3cvauKetj5PcaqZ4ko02",
+          "label": "Buy app, $9.99",
+          "href": "https://buy.stripe.com/dRm6oHdGW4SJgtQbv34ko03",
           "variant": "primary",
           "newTab": true
         },
@@ -95,24 +74,31 @@
       "catalogSection": "programs",
       "type": "app",
       "typeLabel": "App",
-      "title": "Doing a 5K",
-      "tagline": "Go from walking to your first 5K in 8 to 12 weeks.",
-      "description": "Walk-run your way to a 5K finish line with a plan sized to your schedule.",
+      "title": "5K and 10K plans",
+      "tagline": "Walk to your first 5K, then run it faster or go the distance to 10K. Train 2 to 5 days a week.",
+      "description": "Three levels: Walk to 5K, 5K Faster and 10K. The 10K level is for people who can already run a 5K. Guided sessions 2 to 5 days a week.",
       "learnMoreHref": "/doing-a-5k/",
       "status": "available",
       "image": {
-        "svg": "/icons/logo.svg",
+        "svg": "/icons/apps/doing-a-5k/icon.svg",
         "width": 512,
         "height": 512,
-        "alt": "Doing a 5K app"
+        "alt": "A Challenge to Move running plans app"
       },
       "actions": [
         {
           "kind": "link",
-          "label": "Buy app, $6.99",
-          "href": "https://buy.stripe.com/14A6oH32iclb6TgeHf4ko04",
+          "label": "Find your level",
+          "href": "/doing-a-5k/app/#l-start",
           "variant": "primary",
-          "newTab": true
+          "newTab": false
+        },
+        {
+          "kind": "link",
+          "label": "Give as a gift",
+          "href": "/doing-a-5k/app/#l-gift",
+          "variant": "secondary",
+          "newTab": false
         },
         {
           "kind": "link",
@@ -122,7 +108,8 @@
           "newTab": false
         }
       ],
-      "price": "$6.99"
+      "price": "$6.99 per level",
+      "note": "$6.99 per level. One-time payment. Access lasts 20 weeks on the 2-day plan, or 14 weeks on the 3-, 4- or 5-day plan. No subscription."
     },
     {
       "id": "whole-food-app",
@@ -166,46 +153,32 @@
       "typeLabel": "App",
       "title": "5K to Half Marathon",
       "description": "Build from 5K to 13.1 miles with structured runs, strength, and recovery in the app.",
-      "status": "coming_soon",
+      "status": "available",
       "image": {
-        "svg": "/icons/logo.svg",
+        "svg": "/icons/apps/5k-to-half-marathon/icon.svg",
         "width": 512,
         "height": 512,
-        "alt": "5K to Half Marathon app (coming soon)"
-      },
-      "notifySubject": "Notify me: 5K to Half Marathon",
-      "actions": []
-    },
-    {
-      "id": "5k-2-pack",
-      "catalogSection": "programs",
-      "type": "bundle",
-      "typeLabel": "Bundle",
-      "title": "5K 2-Pack",
-      "tagline": "Both running plans for one price.",
-      "description": "Get Doing a 5K and 5K to Half Marathon together: start with your first 5K, then build to 13.1 miles.",
-      "note": "Includes: Doing a 5K + 5K to Half Marathon.",
-      "price": "$9.99",
-      "status": "checkout_pending",
-      "bundleIncludes": [
-        "doing-a-5k",
-        "5k-to-half-marathon"
-      ],
-      "image": {
-        "svg": "/icons/logo.svg",
-        "width": 512,
-        "height": 512,
-        "alt": "5K 2-Pack: Doing a 5K and 5K to Half Marathon"
+        "alt": "5K to Half Marathon app"
       },
       "actions": [
         {
-          "kind": "checkout_pending",
-          "label": "Buy 2-pack, $9.99",
-          "href": "#stripe-link-pending-5k-2pack",
+          "kind": "link",
+          "label": "Get the app, $6.99",
+          "href": "/5k-to-half-marathon/app/#/buy",
           "variant": "primary",
-          "pendingNote": "Checkout link pending"
+          "newTab": false
+        },
+        {
+          "kind": "link",
+          "label": "Program details",
+          "href": "/5k-to-half-marathon/",
+          "variant": "secondary",
+          "newTab": false
         }
-      ]
+      ],
+      "tagline": "Build from 5K to 13.1 miles with structured runs, strength, and recovery.",
+      "price": "$6.99",
+      "note": "$6.99 one-time payment. 12 months of access. No automatic renewal. Refunds within 3 days."
     },
     {
       "id": "75-adaptive",
@@ -215,22 +188,21 @@
       "typeLabel": "App",
       "title": "75 Adaptive",
       "tagline": "Show up every day, your way.",
-      "description": "75 days of daily movement, nutrition and habit tasks flexible to your schedule \u2014 no restart if you miss a day.",
-      "status": "checkout_pending",
+      "description": "75 days of daily movement, nutrition and habit tasks flexible to your schedule. No restart if you miss a day. Suggested starting point.",
+      "status": "available",
       "image": {
-        "svg": "/icons/logo.svg",
+        "svg": "/icons/apps/75-adaptive/icon.svg",
         "width": 512,
         "height": 512,
         "alt": "75 Adaptive app"
       },
-      "notifySubject": "Notify me: 75 Adaptive",
       "actions": [
         {
-          "kind": "checkout_pending",
-          "label": "Buy app, $9.99",
-          "href": "#stripe-link-pending-75-adaptive",
+          "kind": "link",
+          "label": "Get the app, $11",
+          "href": "/75-day/app/#/buy",
           "variant": "primary",
-          "pendingNote": "Checkout link pending"
+          "newTab": false
         },
         {
           "kind": "link",
@@ -240,7 +212,8 @@
           "newTab": false
         }
       ],
-      "price": "$9.99"
+      "price": "$11",
+      "note": "$11 one-time payment. One purchase includes 75 Adaptive and 75 All-In, with 12 months of access. No automatic renewal. Refunds within 3 days."
     },
     {
       "id": "75-all-in",
@@ -249,23 +222,22 @@
       "type": "app",
       "typeLabel": "App",
       "title": "75 All-In",
-      "tagline": "All in. No days off.",
-      "description": "75 straight days with every daily task completed. Miss a day and you start the 75 days over.",
-      "status": "checkout_pending",
+      "tagline": "All in for 75 days, with one easy session every day.",
+      "description": "75 days in a row of training, eating well, water, reading and a daily check-in. Miss a day and you begin again at Day 1. Safety days don't count against you for the tasks you mark.",
+      "status": "available",
       "image": {
-        "svg": "/icons/logo.svg",
+        "svg": "/icons/apps/75-all-in/icon.svg",
         "width": 512,
         "height": 512,
         "alt": "75 All-In app"
       },
-      "notifySubject": "Notify me: 75 All-In",
       "actions": [
         {
-          "kind": "checkout_pending",
-          "label": "Buy app, $9.99",
-          "href": "#stripe-link-pending-75-all-in",
+          "kind": "link",
+          "label": "Get the app, $11",
+          "href": "/75-day/app/#/buy",
           "variant": "primary",
-          "pendingNote": "Checkout link pending"
+          "newTab": false
         },
         {
           "kind": "link",
@@ -275,7 +247,8 @@
           "newTab": false
         }
       ],
-      "price": "$9.99"
+      "price": "$11",
+      "note": "$11 one-time payment. One purchase includes 75 Adaptive and 75 All-In, with 12 months of access. No automatic renewal. Refunds within 3 days."
     }
   ]
 }

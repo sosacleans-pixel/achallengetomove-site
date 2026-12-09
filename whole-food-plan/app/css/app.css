@@ -681,6 +681,15 @@ main.app-main {
   margin: 1rem 0;
 }
 
+.card .btn-block + .btn-block {
+  margin-top: 0.5rem;
+}
+
+.app-footer-links a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 .app-footer {
   max-width: var(--max);
   margin: 0 auto;

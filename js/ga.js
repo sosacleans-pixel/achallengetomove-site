@@ -1,7 +1,6 @@
 /* achallengetomove.com: Google Analytics 4 tag + event tracking (the ONLY GA file for this site).
- *
- * >>> To turn GA on: replace the placeholder below with the real Measurement ID (G-...). <<<
- * While GA_ID is still the placeholder, gtag.js is NOT loaded and nothing is sent anywhere.
+ * Measurement ID: G-CZNZSJ2290 (set in GA_ID below). If GA_ID is ever reset to a
+ * G-XXXX... placeholder, gtag.js is not loaded and nothing is sent.
  */
 (function () {
   'use strict';
@@ -15,7 +14,28 @@
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID);
     document.head.appendChild(s);
     window.gtag('js', new Date());
-    window.gtag('config', GA_ID);
+    if (window.ACTM_GA_APP) {
+      /* App mode (the 5K and 10K app): its URL hash can hold a magic-link token, a gift code or a Stripe
+         session id, so nothing from the hash or query string is ever sent. Only the screen name is.
+         No page_view is sent automatically; one is sent here and on each screen change. */
+      var cleanLoc = function () {
+        var h = (location.hash || '').replace(/^#/, '').split(/[?&]/)[0];
+        return location.origin + location.pathname + (/^[a-z0-9-]+$/i.test(h) ? '#' + h : '');
+      };
+      var cleanRef = function () {
+        try { return document.referrer ? new URL(document.referrer).origin + '/' : ''; } catch (e) { return ''; }
+      };
+      var view = function () {
+        var loc = cleanLoc();
+        window.gtag('set', { page_location: loc, page_referrer: cleanRef() });
+        window.gtag('event', 'page_view', { page_location: loc, page_referrer: cleanRef(), page_title: document.title });
+      };
+      window.gtag('config', GA_ID, { send_page_view: false, page_location: cleanLoc(), page_referrer: cleanRef() });
+      view();
+      window.addEventListener('hashchange', view);
+    } else {
+      window.gtag('config', GA_ID);
+    }
   }
 
   /* ---- GA4 events (same names and params on every Coach Salim site) ----

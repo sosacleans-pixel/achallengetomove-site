@@ -1,8 +1,8 @@
 /**
- * Coach half-marathon strength sessions (from half-marathon-plan.json).
+ * Coach half-marathon strength sessions (data is not shipped in this app, see coachData.js).
  */
 
-import coach from "../data/half-marathon-plan.json" with { type: "json" };
+import coach from "./coachData.js";
 
 const REST_SEC = 45;
 

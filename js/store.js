@@ -93,12 +93,22 @@
     const parts = [];
 
     if (product.status === "coming_soon") {
-      const subject = product.notifySubject || "Notify me: new product";
-      parts.push(
-        '<a class="btn btn-primary btn-small" href="' +
-          escapeHtml(mailtoNotify(subject)) +
-          '">Notify me</a>'
-      );
+      if (product.notifyHref) {
+        /* Coming-soon page with its own sign-up. No price, no buy button. */
+        parts.push(
+          '<a class="btn btn-primary btn-small" href="' +
+            escapeHtml(product.notifyHref) +
+            '">' +
+            escapeHtml(product.notifyLabel || "Get notified") +
+            "</a>"
+        );
+      } else {
+        parts.push(
+          '<a class="btn btn-primary btn-small" href="' +
+            escapeHtml("/?notify=" + (product.id || "") + "#notify") +
+            '">Get notified</a>'
+        );
+      }
       if (product.learnMoreHref) {
         parts.push(
           '<a class="btn btn-secondary btn-small" href="' +
@@ -168,7 +178,39 @@
       ? '<p class="product-price">' + escapeHtml(product.price) + "</p>"
       : "";
     const compact = product._compact ? " product-card--compact" : "";
-    const textOnly = !product.image ? " product-card--text-only" : "";
+    /* Programs with an app icon (/js/app-icons.js) show it at the top left beside the badge and title,
+       in place of the large media image. */
+    const icon = window.ACTM_APP_ICONS ? window.ACTM_APP_ICONS.img(product, "product-app-icon", 52) : "";
+    const textOnly = !product.image || icon ? " product-card--text-only" : "";
+
+    if (icon) {
+      return (
+        '<article class="product-card product-card--app-icon' +
+        compact +
+        textOnly +
+        '" data-product-id="' +
+        escapeHtml(product.id) +
+        '">' +
+        '<div class="product-card-head">' +
+        icon +
+        '<div class="product-card-head-text">' +
+        statusBadge(product.status) +
+        typeLabel +
+        "<h3>" +
+        title +
+        "</h3>" +
+        "</div></div>" +
+        '<div class="product-card-body"><div class="product-copy">' +
+        price +
+        tagline +
+        '<p class="product-desc">' +
+        desc +
+        "</p>" +
+        note +
+        renderActions(product) +
+        "</div></div></article>"
+      );
+    }
 
     return (
       '<article class="product-card' +

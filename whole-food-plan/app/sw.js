@@ -1,4 +1,4 @@
-const CACHE = "wf-plan-cache-v6";
+const CACHE = "wf-plan-cache-v9";
 const ASSETS = [
   "./icons/icon.svg",
   "./icons/icon-192.png",
@@ -9,15 +9,13 @@ const ASSETS = [
   "./css/app.css",
   "./js/app.js",
   "./js/storage.js",
+  "./js/gate.js",
+  "./js/net.js",
   "./js/calories.js",
   "./js/foodList.js",
   "./js/compliance.js",
   "./js/meals.js",
   "./js/mealTime.js",
-  "./data/days.json",
-  "./data/foods.json",
-  "./data/meals.json",
-  "./data/master-list.json",
   "./js/masterFood.js",
   "./js/planGenerator.js",
   "./js/grocery.js",
@@ -44,14 +42,22 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
+/* Only this app's own public files are cached, and only good answers. Content (guide, food database, meals) comes from
+ * the wf-content function on supabase.co after sign-in: it is a POST on another origin, never handled here, and it
+ * lives only in the signed-in user's own browser storage. Any request carrying an Authorization header, any other
+ * origin and anything under /auth/ is left alone. */
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   if (request.method !== "GET") return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+  if (request.headers.has("authorization")) return;
+  if (url.pathname.includes("/auth/") || url.pathname.includes("/functions/")) return;
   event.respondWith(
     caches.match(request).then((cached) => {
       const fetched = fetch(request)
         .then((response) => {
-          if (response.ok && request.url.startsWith(self.location.origin)) {
+          if (response.ok && response.type === "basic") {
             const copy = response.clone();
             caches.open(CACHE).then((cache) => cache.put(request, copy));
           }
