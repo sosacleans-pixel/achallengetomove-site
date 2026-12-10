@@ -43,6 +43,9 @@ export async function renderCompletionCard({ name, mode, stats, includePhotoBlob
     `Best streak: ${stats.bestStreak}`,
   ];
   if (showAttempt) lines.push(`Attempt: ${stats.attemptNumber}`);
+  // Accurate counts (Attorney Q7): only when grace days are on, and only the ones that were used.
+  if (stats.reportDayCounts && stats.graceDays) lines.push(`Grace days used: ${stats.graceDays}`);
+  if (stats.reportDayCounts && stats.safetyDays) lines.push(`Safety days: ${stats.safetyDays}`);
   ctx.fillStyle = "#1e1e1e";
   let y = 360;
   for (const line of lines) {

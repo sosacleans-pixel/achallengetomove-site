@@ -23,6 +23,10 @@ import {
   setStartDate,
   markDayClosed,
   honestyRestart,
+  graceDaysLeft,
+  canSafetyOnGraceDay,
+  applySafetyToGraceDay,
+  acknowledgeGraceDay,
   setDay0Photo,
   updateDay0,
   startKeepGoing,
@@ -63,6 +67,7 @@ import {
   defaultWaterMl,
 } from "./tasks.js";
 import { t, rich, getLang, setLang } from "./i18n.js";
+import { flags } from "./flags.js";
 import {
   loadReadiness,
   readinessDone,
@@ -594,7 +599,7 @@ function renderPicker() {
         <img src="./icons/75-all-in-192.png" alt="" width="64" height="64">
         <h2>75 All-In</h2>
         <p class="muted small">${E("allin_tagline")}</p>
-        <p class="muted" id="allin-note">${E("allin_desc")}</p>
+        <p class="muted" id="allin-note">${E(flags.graceDays ? "allin_desc_grace" : "allin_desc")}</p>
         ${flags.medical ? `<p class="muted small"><strong>${E("allin_not_suggested")}</strong></p>` : ""}
       </button>`;
   const adaptive = `<button type="button" class="mode-card is-suggested" data-mode="adaptive" id="mode-adaptive">
@@ -860,6 +865,17 @@ function bindPrep() {
   $("#prep-done")?.addEventListener("click", () => navigate("today"));
 }
 
+/** After a grace day is used: the plain facts (Attorney text), a way to turn it into a Safety day if that is what it was, and "Got it". No countdown, no pressure. */
+function graceNoticeHtml() {
+  if (!flags.graceDays || state.mode !== "all-in") return "";
+  const k = Object.keys(state.days || {}).filter((x) => state.days[x]?.graceDay && !state.days[x].graceAck).sort().pop();
+  if (!k) return "";
+  const late = canSafetyOnGraceDay(state, k);
+  return `<div class="notice" id="grace-notice" data-day="${k}"><p>${E("grace_used", { grace_left: graceDaysLeft(state) })}</p>
+    ${late ? `<p>${E("late_safety_q")}</p><button type="button" class="btn btn-secondary btn-block" id="grace-safety">${E("late_safety_btn")}</button>` : ""}
+    <button type="button" class="btn btn-secondary btn-block" id="grace-ok">${E("grace_ok")}</button></div>`;
+}
+
 function renderToday() {
   const key = workKey();
   const dayNum = programDayIndex(state.startDate, key);
@@ -902,6 +918,7 @@ function renderToday() {
     <h1 class="page-title">Day ${dayNum} of 75</h1>
     ${why ? `<p class="why-banner">"${esc(why)}"</p>` : ""}
     <p class="muted">${formatShortDate(key)} · Attempt ${state.attemptNumber || 1}</p>
+    ${graceNoticeHtml()}
     <div class="stat-row">
       <span class="stat-pill">Streak: ${streak}</span>
       ${state.bestStreak ? `<span class="stat-pill">Best: ${state.bestStreak}</span>` : ""}
@@ -934,6 +951,8 @@ function bindToday() {
     commit(toggleTask(state, key, id));
   });
   $("#water-quick")?.addEventListener("click", () => commit(addWater(state, key, waterIncrementMl())));
+  $("#grace-ok")?.addEventListener("click", (e) => { const k = e.target.closest("#grace-notice")?.dataset.day; if (k) commit(acknowledgeGraceDay(state, k), { skipLocks: true }); });
+  $("#grace-safety")?.addEventListener("click", (e) => { const k = e.target.closest("#grace-notice")?.dataset.day; if (k) commit(applySafetyToGraceDay(state, k), { skipLocks: true }); });
   $("#close-day")?.addEventListener("click", () => navigate("day-complete"));
   bindSafety();
 }
@@ -1303,6 +1322,15 @@ function renderProgress() {
     <div class="progress-grid" id="progress-grid">${dots.join("")}</div>`;
 }
 
+/** Accurate recap (Attorney Q7): "You finished all 75 days (3 with grace days)", never "75 perfect days". Real counts of grace and Safety days; only when grace days are on. */
+function finishDaysLine(stats) {
+  if (!stats.reportDayCounts || stats.daysComplete < 75) return "";
+  const parts = [];
+  if (stats.graceDays) parts.push(t(stats.graceDays === 1 ? "finish_with_grace_one" : "finish_with_grace_many", { n: stats.graceDays }));
+  if (stats.safetyDays) parts.push(t(stats.safetyDays === 1 ? "finish_with_safety_one" : "finish_with_safety_many", { n: stats.safetyDays }));
+  return `<p id="finish-days-line">${E("finish_all_days", { extra: parts.length ? ` (${parts.join(", ")})` : "" })}</p>`;
+}
+
 function renderFinish() {
   const stats = computeProgramStats(state);
   const d0 = state.journey?.day0 || {};
@@ -1317,6 +1345,7 @@ function renderFinish() {
         <li>Best streak: ${stats.bestStreak}</li>
         <li>Attempts: ${stats.attempts + 1} (current #${stats.attemptNumber})</li>
       </ul>
+      ${finishDaysLine(stats)}
       <p class="muted small" id="results-line">${E("results_line")}</p>
     </div>
     <div class="card" id="finish-compare">
@@ -1591,7 +1620,7 @@ function renderRestart() {
   return `
     <div class="card restart-panel" id="restart-screen">
       <h1 class="page-title">${E("restart_title")}</h1>
-      <p>${E("restart_body", { n, best: state.bestStreak || 0 })}</p>
+      <p>${E(flags.graceDays ? "restart_body_grace" : "restart_body", { n, best: state.bestStreak || 0 })}</p>
       <p class="muted">Attempt ${state.attemptNumber || 1} ended at Day ${n}. Best streak: ${state.bestStreak || 0}.</p>
       ${late ? `<div class="notice" id="late-safety-block"><p>${E("late_safety_q")}</p><button type="button" class="btn btn-primary btn-block" id="late-safety">${E("late_safety_btn")}</button></div>` : ""}
       ${restartPatternCheck(state) ? `<div class="notice" id="restart-pattern"><p>${R("restart_pattern")}</p></div>` : ""}

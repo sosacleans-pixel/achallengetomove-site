@@ -4,6 +4,7 @@ import { programDayIndex } from "./program.js";
 import { readinessFlags, clearReadiness, READINESS_KEY, SAFETY_KEY } from "./readiness.js";
 import { LANG_KEY_NAME } from "./i18n.js";
 import { defaultWaterMl } from "./tasks.js";
+import { flags, GRACE_PER_ATTEMPT } from "./flags.js";
 
 export const STORAGE_KEY = "seventy-five-v1";
 
@@ -236,6 +237,44 @@ export function applyLateSafetyDay(state, now = getClockNow()) {
   return next;
 }
 
+/** Grace days used in the current attempt (state.days holds only this attempt; it is cleared when a new attempt begins). */
+export function graceDaysUsed(state) {
+  return Object.values(state?.days || {}).filter((d) => d?.graceDay).length;
+}
+export function graceDaysLeft(state) {
+  return Math.max(0, GRACE_PER_ATTEMPT - graceDaysUsed(state));
+}
+/** Days with a Safety day, for the recap. Never counted against grace. */
+export function safetyDaysUsed(state) {
+  return Object.values(state?.days || {}).filter((d) => d?.safetyDay).length;
+}
+
+/** Use a grace day on an incomplete day. The day counts for the streak and the attempt goes on. */
+function useGraceDay(state, key, now = getClockNow()) {
+  const day = ensureDay(state, key);
+  state.days[key] = { ...day, evaluated: true, complete: true, dayClosed: true, graceDay: true, graceAt: now.toISOString(), graceAck: false };
+  return state;
+}
+
+/** A grace day within the last 3 days can still become a Safety day (sick, injured, warning signs, not safe, told to rest). The grace day is given back. */
+export function canSafetyOnGraceDay(state, key, now = getClockNow()) {
+  if (!state?.days?.[key]?.graceDay) return false;
+  const age = daysBetween(key, dateKey(now));
+  return age >= 0 && age <= LATE_SAFETY_DAYS;
+}
+export function applySafetyToGraceDay(state, key, now = getClockNow()) {
+  if (!canSafetyOnGraceDay(state, key, now)) return state;
+  const all = taskListForMode(state.mode).map((tk) => tk.id);
+  const open = all.filter((id) => !taskCompletion({ ...state, days: { ...state.days, [key]: { ...state.days[key], graceDay: false } } }, key, id));
+  let next = setSafetyDay({ ...state, days: { ...state.days, [key]: { ...state.days[key], graceDay: false } } }, key, open.length ? open : all);
+  next.days[key] = { ...next.days[key], graceDay: false, graceAt: null, graceAck: true, dayClosed: true, evaluated: true, complete: true };
+  return next;
+}
+export function acknowledgeGraceDay(state, key) {
+  if (!state?.days?.[key]?.graceDay) return state;
+  return { ...state, days: { ...state.days, [key]: { ...state.days[key], graceAck: true } } };
+}
+
 /** Process locked days for All-In restarts. */
 export function processDayLocks(state, now = getClockNow()) {
   if (!state || state.mode !== "all-in" || state.pendingRestart) return state;
@@ -255,6 +294,8 @@ export function processDayLocks(state, now = getClockNow()) {
     const complete = tasksOk && closed;
     next.days[k] = { ...next.days[k], evaluated: true, complete };
     if (!complete) {
+      // Grace days (flag off today): an incomplete day uses one if any is left; only a day with none left restarts.
+      if (flags.graceDays && graceDaysLeft(next) > 0) { useGraceDay(next, k, now); continue; }
       return triggerRestart(next, k, tasksOk && !closed ? "honesty" : "missed");
     }
   }
@@ -340,6 +381,11 @@ export function markDayClosed(state, key, { honesty = true } = {}) {
 
 export function honestyRestart(state, key) {
   let next = markDayClosed(state, key, { honesty: false });
+  // "Not today": an incomplete day. With a grace day left (flag off today) it uses one and the attempt goes on.
+  if (flags.graceDays && graceDaysLeft(next) > 0) {
+    next = { ...next, days: { ...next.days } };
+    return useGraceDay(next, key);
+  }
   next = triggerRestart(next, key, "honesty");
   return next;
 }
@@ -433,6 +479,8 @@ export function setSafetyDay(state, key, taskIds) {
     safetyDay: ids.length > 0,
     safetyAt: ids.length ? getClockNow().toISOString() : null,
   };
+  // A Safety day never uses a grace day: if this day had one, it is given back.
+  if (ids.length > 0 && next.days[key].graceDay) next.days[key] = { ...next.days[key], graceDay: false, graceAt: null };
   return next;
 }
 

@@ -179,6 +179,8 @@ export function taskCompletion(state, key, taskId) {
 }
 
 export function dayFullyComplete(state, key) {
+  // A grace day keeps the streak going (Salim, Dec 9 2026). It is set only after a day is locked, and only when flags.graceDays is on.
+  if (state.days?.[key]?.graceDay) return true;
   const tasks = taskListForMode(state.mode);
   return tasks.every((t) => taskCompletion(state, key, t.id));
 }
