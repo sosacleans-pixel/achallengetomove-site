@@ -1,5 +1,23 @@
-const CACHE = "doing-a-5k-v26-ladder-v7";
+importScripts("./js/fe/push-sw.js"); // Follow-Up Engine reminders (push). Harmless until a person turns them on.
+const CACHE = "doing-a-5k-v26-ladder-v7-fe1";
 const ASSETS = [
+  "./js/fe/adapter.js",
+  "./js/fe/api.js",
+  "./js/fe/apps-copy.json",
+  "./js/fe/apps.json",
+  "./js/fe/boot.js",
+  "./js/fe/card.js",
+  "./js/fe/copy.en.json",
+  "./js/fe/copy.es.json",
+  "./js/fe/copy.js",
+  "./js/fe/engine.js",
+  "./js/fe/main.js",
+  "./js/fe/push-sw.js",
+  "./js/fe/push.js",
+  "./js/fe/strings.js",
+  "./js/fe/sync.js",
+  "./js/fe/ui.js",
+  "./js/fe/util.js",
   "./icons/icon.svg",
   "./icons/icon-192.png",
   "./icons/icon-512.png",

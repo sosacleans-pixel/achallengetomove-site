@@ -1,0 +1,212 @@
+{
+  "_status": "APPROVED by Attorney (final check 8:11 PM MT) and Salim Heyaime (yes at 8:19 PM MT), Dec 9 2026. Final English and Spanish wording. Spanish unsubscribe button and error are interim until Coach Fit's strings land.",
+  "_lang": "es",
+  "reminders": {
+    "day1": {
+      "push_title": "El Día 1 te espera",
+      "push_body": "Empieza poco a poco. Una primera sesión corta basta para iniciar tu racha.",
+      "email_subject": "Tu primer día te espera en {app}",
+      "email_body": "Hola,\n\nTu primer día en {app} está listo cuando tú lo estés. Empieza poco a poco, hazlo simple y deja que tu racha crezca un día a la vez.\n\nNos vemos adentro,\nCoach Salim",
+      "in_app": "Te damos la bienvenida a {app}. El Día 1 te espera."
+    },
+    "daily": {
+      "push_title": "Racha de {streak} días. ¡Sigue así!",
+      "push_body": "El día {day} de {required} te espera. Una sesión corta mantiene viva tu racha.",
+      "email_subject": "Tu racha de {streak} días te espera",
+      "email_body": "Hola,\n\nLlevas una racha de {streak} días, y el día {day} de {required} ya está listo. Una sesión corta hoy la mantiene en marcha.\n\n¡Tú puedes!\nCoach Salim",
+      "in_app": "Racha de {streak} días. El día {day} de {required} te espera."
+    },
+    "save_used": {
+      "push_title": "Un pase de racha te cubrió",
+      "push_body": "Sigues con una racha de {streak} días. Retoma hoy y sigue adelante.",
+      "email_subject": "Tu racha de {streak} días está a salvo",
+      "email_body": "Hola,\n\nA todos nos pasa. Un pase de racha cubrió el día de ayer, así que sigues con una racha de {streak} días. Retoma hoy donde lo dejaste.\n\nCoach Salim",
+      "in_app": "Un pase de racha cubrió el día de ayer. Sigues con una racha de {streak} días."
+    },
+    "repair_offer": {
+      "push_title": "Recupera tu racha de {streak} días",
+      "push_body": "Una Tarea de recuperación de racha corta y fácil hoy la trae de vuelta. Tienes 48 horas.",
+      "email_subject": "Recupera tu racha de {streak} días",
+      "email_body": "Hola,\n\nSe pasó un día, y no pasa nada. Haz la Tarea de recuperación de racha, una sesión corta y fácil de más o menos la mitad de un día normal, y tu racha de {streak} días vuelve. Está disponible por 48 horas.\n\nCoach Salim",
+      "in_app": "Haz hoy la Tarea de recuperación de racha para recuperar tu racha de {streak} días."
+    },
+    "floor_offer": {
+      "push_title": "Hoy cuenta un paso pequeño",
+      "push_body": "¿Poco tiempo o energía? Una versión corta también te hace avanzar.",
+      "email_subject": "Un paso pequeño también cuenta",
+      "email_body": "Hola,\n\nHan pasado un par de días, y no pasa nada. Hoy prueba la versión corta de tu sesión. Un paso pequeño también cuenta y hace más fácil el siguiente.\n\nCoach Salim",
+      "in_app": "Prueba hoy la versión corta. Un paso pequeño también cuenta."
+    },
+    "comeback": {
+      "push_title": "Retoma donde lo dejaste",
+      "push_body": "El día {day} te espera cuando quieras. Tu progreso está guardado.",
+      "email_subject": "El día {day} te espera",
+      "email_body": "Hola,\n\nSin prisa. Tu progreso está guardado, así que puedes retomar donde lo dejaste, en el día {day}. Una sesión corta es una buena forma de volver a empezar.\n\nCoach Salim",
+      "in_app": "Qué bueno verte de nuevo. Retoma donde lo dejaste, en el día {day}."
+    },
+    "paused": {
+      "push_title": "Pausamos tus recordatorios",
+      "push_body": "Tu progreso está guardado. Abre la app cuando quieras y retoma donde lo dejaste.",
+      "email_subject": "Recordatorios en pausa, progreso guardado",
+      "email_body": "Hola,\n\nPor ahora pausamos tus recordatorios para no llenar tu bandeja de entrada. Tu progreso está guardado. Los recordatorios vuelven después de tu próximo entrenamiento, y puedes retomar donde lo dejaste cuando quieras.\n\nCoach Salim",
+      "in_app": "Los recordatorios están en pausa. Tu progreso está guardado. Los recordatorios vuelven después de tu próximo entrenamiento, y puedes retomar donde lo dejaste cuando quieras."
+    },
+    "warn_28": {
+      "push_title": "Te quedan {left} días de acceso",
+      "push_body": "Tu acceso llega hasta el {end_date}. Tu progreso está guardado.",
+      "email_subject": "Te quedan {left} días de acceso",
+      "email_body": "Hola,\n\nUn aviso rápido: tu acceso llega hasta el {end_date}, es decir, dentro de {left} días. Las sesiones constantes de aquí a entonces te mantienen en movimiento. Tu progreso sigue guardado.\n\nCoach Salim",
+      "in_app": "Te quedan {left} días de acceso, hasta el {end_date}. Las sesiones constantes te ayudan a llegar."
+    },
+    "warn_14": {
+      "push_title": "Te quedan {left} días de acceso",
+      "push_body": "Tu acceso llega hasta el {end_date}. Unas cuantas sesiones por semana te mantienen en marcha.",
+      "email_subject": "Te quedan {left} días de acceso",
+      "email_body": "Hola,\n\nUn aviso: tu acceso llega hasta el {end_date}, es decir, dentro de {left} días. Unas cuantas sesiones por semana te mantienen en marcha. Tu progreso sigue guardado.\n\nCoach Salim",
+      "in_app": "Te quedan {left} días de acceso, hasta el {end_date}. Unas cuantas sesiones por semana te mantienen en marcha."
+    },
+    "warn_5": {
+      "push_title": "Te quedan {left} días de acceso",
+      "push_body": "Tu acceso llega hasta el {end_date}. Cada sesión que logres cuenta.",
+      "email_subject": "Te quedan {left} días de acceso",
+      "email_body": "Hola,\n\nUn último aviso: tu acceso llega hasta el {end_date}, es decir, dentro de {left} días. Cada sesión que logres cuenta. Tu progreso guardado no se borra cuando termina el acceso.\n\nCoach Salim",
+      "in_app": "Te quedan {left} días de acceso, hasta el {end_date}. Cada sesión que logres cuenta."
+    },
+    "cant_finish": {
+      "push_title": "Un aviso sobre tu acceso",
+      "push_body": "Ya no quedan días suficientes para terminar en este período. Sigue avanzando mientras esté abierto.",
+      "email_subject": "Un aviso sobre tu período de acceso",
+      "email_body": "Hola,\n\nAviso: ya no quedan días suficientes para terminar en este período de acceso. Sigue avanzando mientras esté abierto, porque cada sesión cuenta. Tu progreso guardado no se borra cuando termina el acceso.\n\nCoach Salim",
+      "in_app": "Ya no quedan días suficientes para terminar en este período de acceso. Sigue avanzando mientras esté abierto. Tu progreso guardado no se borra cuando termina el acceso."
+    }
+  },
+  "in_app": {
+    "milestone_3": "Racha de 3 días. Estás tomando impulso.",
+    "milestone_7": "Racha de 7 días. Eso es constancia de verdad. ¡Sigue así!",
+    "milestone_14": "Racha de 14 días. Qué bien que sigas aquí.",
+    "milestone_21": "Racha de 21 días. Es una racha que vale la pena celebrar.",
+    "milestone_30": "Racha de 30 días. ¡Qué racha! Date el crédito por cada día que te presentaste.",
+    "finisher_22_day": "Lo lograste. Completaste los 22 días. Te hiciste una promesa y la cumpliste. Estoy orgulloso de ti. Coach Salim",
+    "finisher_foundations": "Terminaste Foundations. Cada sesión contó. Date el crédito que mereces. Coach Salim",
+    "save_earned": "Ganaste un pase de racha. Cubre un día que no puedas entrenar y mantiene tu racha. Puedes guardar hasta 3.",
+    "grace_used": "Un día de gracia mantuvo tu racha. Días de gracia restantes: {grace_left}. Los Días de seguridad son aparte.",
+    "repair_task_card": "Tarea de recuperación de racha: una sesión corta y fácil, de más o menos la mitad de un día normal. Termínala en las 48 horas siguientes al día que no entrenaste para recuperar tu racha. Una Tarea de recuperación de racha en cualquier período de 7 días.",
+    "streak_card_label": "Racha",
+    "saves_label": "Pases de racha",
+    "push_permission_ask": "¿Quieres un recordatorio diario? Podemos enviarte un mensaje corto al día, más o menos un día después de tu último entrenamiento, solo si todavía no has entrenado. Muestra tu racha, tu conteo de días o las fechas de tu acceso, nunca datos de salud, y puede aparecer en la pantalla de bloqueo. Puedes desactivarlo cuando quieras en Ajustes o en tu navegador. Para enviarlos, guardamos con tu cuenta los días que completas y tu racha. Tus notas, fotos y otras anotaciones se quedan en tu dispositivo. Consulta nuestra Política de privacidad.",
+    "email_opt_in_label": "Envíame recordatorios por correo (opcional)",
+    "timing_adaptive_label": "Recuérdame más o menos un día después de mi último entrenamiento (recomendado)",
+    "timing_fixed_label": "Recuérdame a la misma hora cada día",
+    "unsubscribe_done": "Listo, ya no recibirás correos de recordatorio de las apps de Coach Salim Heyaime LLC. Aun así te escribiremos sobre tu cuenta, por ejemplo enlaces para iniciar sesión, recibos y cuándo está por terminar tu acceso. Los recordatorios push son aparte: desactívalos en los ajustes de tu app si quieres. Puedes volver a activar los correos de recordatorio en los ajustes de tu app cuando quieras.",
+    "unsubscribe_button": "Dejar de recibir recordatorios por correo",
+    "unsubscribe_error": "No pudimos terminar. Escríbenos a coachsalimheyaime@gmail.com y te daremos de baja de los recordatorios.",
+    "email_footer": "Coach Salim Heyaime LLC. Recibes esto porque elegiste los correos de recordatorio en una de nuestras apps. Deja de recibir los correos de recordatorio con un clic (enlace). Eso detiene los recordatorios de entrenamiento de todas nuestras apps. Aun así te escribiremos sobre tu cuenta, por ejemplo enlaces para iniciar sesión, recibos y cuándo está por terminar tu acceso. Preguntas: coachsalimheyaime@gmail.com.",
+    "notice_footer": "Coach Salim Heyaime LLC. Este es un mensaje de cuenta sobre tu acceso a {app}, no un recordatorio. Lo recibes aunque hayas desactivado los recordatorios. Para dejar de recibir los correos de recordatorio de entrenamiento, usa el enlace de cualquier correo de recordatorio o los ajustes de tu app. Preguntas: coachsalimheyaime@gmail.com.",
+    "streak_notice": "Novedad: tu racha. Ahora guardamos con tu cuenta los días que completas y la hora en que terminaste cada entrenamiento, para que tu racha funcione en cualquier dispositivo. Tus notas, fotos y otras anotaciones se quedan en tu dispositivo. Consulta nuestra Política de privacidad.",
+    "streak_notice_ok": "Entendido",
+    "whole_food_on_plan_day": "Un día en el plan es un día en que registras tus comidas y sigues el plan de ese día.",
+    "grace_explainer_75": "Tienes 3 días de gracia cada vez que empiezas el programa, y un día de gracia evita que empieces de nuevo. Cuando no puedas terminar tu lista, un día de gracia mantiene tu racha. Si el clima no es seguro, si estás enfermo o lesionado, o si sientes alguna señal de alerta, usa un Día de seguridad. Las tareas que marcas para un Día de seguridad nunca te cuestan la racha ni gastan un día de gracia. Termina tus otras tareas, o agrégalas al Día de seguridad. Siempre puedes pasar un entrenamiento al interior.",
+    "best_label": "Mejor",
+    "workouts_progress": "{done} de {total} entrenamientos",
+    "milestone_finisher_label": "{required} Finisher"
+  },
+  "settings": {
+    "off_notice": "Los recordatorios aún no están disponibles en tu cuenta. Vuelve pronto.",
+    "fixed_slot_note": "Tu horario actual se mantiene igual hasta que decidas cambiarlo.",
+    "adaptive_explainer": "Para elegir la hora de tu recordatorio, usamos la hora en que terminas cada entrenamiento. Ya guardamos esa hora junto con tu registro de entrenamientos, no usamos tu ubicación y la usamos solo para programar tus recordatorios. ¿Prefieres una hora fija? Elige \"Recuérdame a la misma hora cada día.\"",
+    "push_on_note": "Los recordatorios push están activados en este dispositivo.",
+    "push_blocked_help": "Las notificaciones están bloqueadas para este sitio. Para permitirlas, abre la configuración del sitio en tu navegador, cambia Notificaciones a Permitir y vuelve a tocar Activar recordatorios push.",
+    "push_why": "Un recordatorio corto te ayuda a mantener tu racha. Nunca muestra datos de salud.",
+    "push_after_first": "Podrás activar los recordatorios push después de tu primer entrenamiento.",
+    "email_explainer": "Coach Salim Heyaime LLC te enviará recordatorios cortos de entrenamiento por correo para las apps que uses, como máximo un mensaje al día entre todas. Sin anuncios. Cada correo tiene un enlace para dejar de recibirlos con un clic. Aun así te escribiremos sobre tu cuenta, por ejemplo enlaces para iniciar sesión, recibos y cuándo está por terminar tu acceso. Para enviarlos, guardamos con tu cuenta los días que completas y tu racha. Tus notas, fotos y otras anotaciones se quedan en tu dispositivo. Consulta nuestra Política de privacidad.",
+    "ask_card": "¿Quieres un recordatorio diario? Podemos enviarte un mensaje corto al día, más o menos un día después de tu último entrenamiento, solo si todavía no has entrenado. Muestra tu racha, tu conteo de días o las fechas de tu acceso, nunca datos de salud, y puede aparecer en la pantalla de bloqueo. Puedes desactivarlo cuando quieras en Ajustes o en tu navegador. Para enviarlos, guardamos con tu cuenta los días que completas y tu racha. Tus notas, fotos y otras anotaciones se quedan en tu dispositivo. Consulta nuestra Política de privacidad.",
+    "settings_title": "Ajustes de recordatorios",
+    "timing_title": "Horario de recordatorios",
+    "timing_fixed_pill": "Fijo: {slot}",
+    "timing_adaptive_pill": "Adaptable",
+    "quiet_from": "Silencio desde",
+    "quiet_until": "Silencio hasta",
+    "push_title": "Recordatorios push",
+    "push_on_btn": "Activar recordatorios push",
+    "push_off_btn": "Desactivar recordatorios push",
+    "email_title": "Recordatorios por correo",
+    "email_checkbox": "Envíame recordatorios por correo (opcional)",
+    "switch_adaptive_btn": "Cambiar al horario adaptable",
+    "ask_yes": "Activar recordatorios",
+    "ask_no": "Ahora no",
+    "saved": "Guardado",
+    "save_error": "No se pudo guardar, inténtalo de nuevo",
+    "switched_msg": "Cambiaste al horario adaptable. Activa abajo los recordatorios que quieras.",
+    "push_on_msg": "Los recordatorios push están activados",
+    "push_off_msg": "Los recordatorios push están desactivados",
+    "push_blocked_msg": "Las notificaciones están bloqueadas en este navegador",
+    "turn_on_error": "No se pudo activar, inténtalo de nuevo",
+    "switch_error": "No se pudo cambiar, inténtalo de nuevo",
+    "pill_on": "Activado",
+    "pill_off": "Desactivado",
+    "pill_blocked": "Bloqueado en el navegador"
+  },
+  "repair_tasks": {
+    "22_day": {
+      "title": "Tarea de recuperación de racha de 22 Días",
+      "total_minutes": "unos 6",
+      "intro": "Una sesión corta y fácil, de más o menos la mitad de un día normal. Muévete a un ritmo fácil.",
+      "warmup": [
+        "Marcha en el lugar: 30 segundos",
+        "Jacks sin salto, suaves: 30 segundos"
+      ],
+      "main": [
+        "Sentadillas (hasta una silla si quieres): 30 segundos de trabajo, 5 de descanso",
+        "Flexiones con las manos elevadas (manos en un mostrador o en la pared): 30 segundos de trabajo, 5 de descanso",
+        "Subidas al escalón bajo, sujeta el pasamanos: 30 segundos de trabajo, 5 de descanso",
+        "Zancadas hacia atrás alternadas, sujeta una silla o la pared: 30 segundos de trabajo, 5 de descanso"
+      ],
+      "finisher": [
+        "Plancha, con las rodillas abajo si quieres: 30 segundos",
+        "Plancha lateral sobre el codo, con la rodilla de abajo apoyada si quieres: 15 segundos por lado"
+      ],
+      "cooldown": [
+        "Gato y vaca: 6 repeticiones lentas",
+        "Respiración lenta: 5 respiraciones, inhalando por la nariz y exhalando por la boca"
+      ],
+      "safety": [
+        "Mantén cada movimiento fácil. Usa una silla firme contra la pared y un escalón antideslizante.",
+        "Detente si sientes molestia aguda o que empeora, mareo, dolor u opresión en el pecho, o falta de aire inusual, y sigue la información de Salud y seguridad."
+      ]
+    },
+    "foundations": {
+      "title": "Tarea de recuperación de racha de Foundations",
+      "total_minutes": "unos 15",
+      "intro": "Una sesión corta y fácil, de más o menos la mitad de un entrenamiento de la Semana 1. Sin equipo, en las dos semanas.",
+      "warmup": [
+        "Marcha en el lugar: 60 segundos",
+        "Balanceos de tobillo (rodilla sobre los dedos, talón abajo): 8 por lado",
+        "Sentadilla hasta una silla: 6 repeticiones lentas"
+      ],
+      "main": [
+        "Sentadilla a la silla: 2 series de 8, descanso de 45 segundos",
+        "Bisagra de cadera con las manos en la cintura: 2 series de 8, descanso de 45 segundos",
+        "Flexión inclinada (manos en un mostrador o mesa firme): 2 series de 6, descanso de 45 segundos"
+      ],
+      "finisher": [
+        "Plancha sobre los antebrazos, desde las rodillas si lo necesitas: 2 series de 20 segundos, descanso de 30 segundos",
+        "Puente de glúteos: 2 series de 10, descanso de 30 segundos"
+      ],
+      "cooldown": [
+        "Estiramiento en figura de 4 boca arriba: 30 segundos por lado",
+        "Postura del niño: 45 segundos",
+        "Respiración lenta: 5 respiraciones, inhalando por la nariz y exhalando por la boca"
+      ],
+      "safety": [
+        "En la sentadilla, lleva la cadera hacia atrás y mantén el pecho en alto. Usa una silla firme contra la pared.",
+        "Termina cada serie cuando cambie tu postura. Detente si sientes molestia aguda o que empeora, mareo, dolor u opresión en el pecho, o falta de aire inusual, y sigue la información de Salud y seguridad."
+      ]
+    }
+  },
+  "slot_labels": {
+    "morning": "por la mañana (07:00)",
+    "afternoon": "por la tarde (12:30)",
+    "evening": "por la noche (18:00)"
+  },
+  "_slot_labels_status": "Coach Fit, Dec 9 2026: Spanish 'por la mañana / por la tarde / por la noche' so 'mañana' is not read as 'tomorrow'. Clock times (live 22-Day slot times 07:00, 12:30, 18:00) added by Web Manager. Attorney cleared these slot labels, Dec 9 2026 (kept as is)."
+}

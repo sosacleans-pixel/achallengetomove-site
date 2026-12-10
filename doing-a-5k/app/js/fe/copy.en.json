@@ -1,0 +1,212 @@
+{
+  "_status": "APPROVED by Attorney (final check 8:11 PM MT) and Salim Heyaime (yes at 8:19 PM MT), Dec 9 2026. Final English and Spanish wording. Spanish unsubscribe button and error are interim until Coach Fit's strings land.",
+  "_lang": "en",
+  "reminders": {
+    "day1": {
+      "push_title": "Day 1 is ready",
+      "push_body": "Start small. A short first session is all it takes to begin your streak.",
+      "email_subject": "Your first day is ready in {app}",
+      "email_body": "Hi,\n\nYour first day in {app} is ready whenever you are. Start small, keep it simple, and let your streak build one day at a time.\n\nSee you in there,\nCoach Salim",
+      "in_app": "Welcome to {app}. Day 1 is ready when you are."
+    },
+    "daily": {
+      "push_title": "{streak}-day streak. Keep it going",
+      "push_body": "Day {day} of {required} is ready. A short session keeps your streak alive.",
+      "email_subject": "Your {streak}-day streak is waiting",
+      "email_body": "Hi,\n\nYou're on a {streak}-day streak, and Day {day} of {required} is ready. A short session today keeps it going.\n\nYou've got this,\nCoach Salim",
+      "in_app": "{streak}-day streak. Day {day} of {required} is ready when you are."
+    },
+    "save_used": {
+      "push_title": "A streak save covered you",
+      "push_body": "You're still on a {streak}-day streak. Pick up today and keep it rolling.",
+      "email_subject": "Your {streak}-day streak is safe",
+      "email_body": "Hi,\n\nLife happens. A streak save covered yesterday, so you're still on a {streak}-day streak. Pick up today where you left off.\n\nCoach Salim",
+      "in_app": "A streak save covered yesterday. You're still on a {streak}-day streak."
+    },
+    "repair_offer": {
+      "push_title": "Win back your {streak}-day streak",
+      "push_body": "A short, easy Repair Task today brings it back. You have 48 hours.",
+      "email_subject": "Win back your {streak}-day streak",
+      "email_body": "Hi,\n\nA day slipped by, and that's okay. Do the Repair Task, a short and easy session about half a normal day, and your {streak}-day streak is back. It's open for 48 hours.\n\nCoach Salim",
+      "in_app": "Do the Repair Task today to win back your {streak}-day streak."
+    },
+    "floor_offer": {
+      "push_title": "A smaller step today counts",
+      "push_body": "Short on time or energy? A shorter version still moves you forward.",
+      "email_subject": "A smaller step still counts",
+      "email_body": "Hi,\n\nIt's been a couple of days, and that's okay. Today, try the shorter version of your session. A small step still counts, and it makes the next one easier.\n\nCoach Salim",
+      "in_app": "Try the short version today. A small step still counts."
+    },
+    "comeback": {
+      "push_title": "Pick up where you left off",
+      "push_body": "Day {day} is ready whenever you are. Your progress is saved.",
+      "email_subject": "Day {day} is ready when you are",
+      "email_body": "Hi,\n\nNo rush. Your progress is saved, so you can pick up where you left off at Day {day}. One short session is a great way to start again.\n\nCoach Salim",
+      "in_app": "Welcome back. Pick up where you left off at Day {day}."
+    },
+    "paused": {
+      "push_title": "We're pausing your reminders",
+      "push_body": "Your progress is saved. Open the app any time to pick up where you left off.",
+      "email_subject": "Reminders paused, progress saved",
+      "email_body": "Hi,\n\nWe're pausing your reminders for now so we don't fill up your inbox. Your progress is saved. Reminders start again after your next workout, and you can pick up where you left off any time.\n\nCoach Salim",
+      "in_app": "Reminders are paused. Your progress is saved. Reminders start again after your next workout, and you can pick up where you left off any time."
+    },
+    "warn_28": {
+      "push_title": "{left} days left on your access",
+      "push_body": "Your access runs through {end_date}. Your progress is saved.",
+      "email_subject": "{left} days left on your access",
+      "email_body": "Hi,\n\nA quick note: your access runs through {end_date}, which is {left} days from now. Steady sessions between now and then will keep you moving. Your progress stays saved.\n\nCoach Salim",
+      "in_app": "{left} days left on your access, through {end_date}. Steady sessions get you there."
+    },
+    "warn_14": {
+      "push_title": "{left} days left on your access",
+      "push_body": "Your access runs through {end_date}. A few sessions a week keep you moving.",
+      "email_subject": "{left} days left on your access",
+      "email_body": "Hi,\n\nA heads-up: your access runs through {end_date}, which is {left} days from now. A few sessions a week will keep you moving. Your progress stays saved.\n\nCoach Salim",
+      "in_app": "{left} days left on your access, through {end_date}. A few sessions a week keep you moving."
+    },
+    "warn_5": {
+      "push_title": "{left} days left on your access",
+      "push_body": "Your access runs through {end_date}. Every session you fit in still counts.",
+      "email_subject": "{left} days left on your access",
+      "email_body": "Hi,\n\nA final heads-up: your access runs through {end_date}, which is {left} days from now. Every session you fit in still counts. Your saved progress isn't deleted when access ends.\n\nCoach Salim",
+      "in_app": "{left} days left on your access, through {end_date}. Every session you fit in still counts."
+    },
+    "cant_finish": {
+      "push_title": "A quick note on your access",
+      "push_body": "There aren't enough days left to finish in this access period. Keep going while it's open.",
+      "email_subject": "A note about your access period",
+      "email_body": "Hi,\n\nHeads up: there aren't enough days left to finish in this access period. Keep going while it's open, because every session still counts. Your saved progress isn't deleted when access ends.\n\nCoach Salim",
+      "in_app": "There aren't enough days left to finish in this access period. Keep going while it's open. Your saved progress isn't deleted when access ends."
+    }
+  },
+  "in_app": {
+    "milestone_3": "A 3-day streak. You're building momentum.",
+    "milestone_7": "A 7-day streak. That's real consistency. Keep it going.",
+    "milestone_14": "A 14-day streak. Look at you, showing up.",
+    "milestone_21": "A 21-day streak. That's a streak to be proud of.",
+    "milestone_30": "A 30-day streak. What a run. Give yourself credit for every day you showed up.",
+    "finisher_22_day": "You did it. All 22 days are done. You made a promise to yourself and you kept it. Proud of you. Coach Salim",
+    "finisher_foundations": "You finished Foundations. Every session counted. Be proud of that. Coach Salim",
+    "save_earned": "You earned a streak save. It covers one missed day and keeps your streak going. You can hold up to 3.",
+    "grace_used": "A grace day kept your streak going. Grace days left: {grace_left}. Safety days are separate.",
+    "repair_task_card": "Repair Task: a short, easy session, about half a normal day. Finish it within 48 hours of the missed day to win back your streak. One Repair Task in any 7 days.",
+    "streak_card_label": "Streak",
+    "saves_label": "Streak saves",
+    "push_permission_ask": "Want a daily reminder? We can send one short message a day, about a day after your last workout, only if you haven't worked out yet. It shows your streak, day count or access dates, never health details, and it may appear on your lock screen. Turn it off any time in Settings or in your browser. To send them, we save the days you complete and your streak with your account. Your notes, photos and other entries stay on your device. See our Privacy Policy.",
+    "email_opt_in_label": "Email me reminders (optional)",
+    "timing_adaptive_label": "Remind me about a day after my last workout (recommended)",
+    "timing_fixed_label": "Remind me at the same time each day",
+    "unsubscribe_done": "You're unsubscribed from reminder emails. You won't get workout reminder emails from Coach Salim Heyaime LLC apps anymore. We will still email you about your account, such as sign-in links, receipts and when your access is about to end. Push reminders are separate, so turn them off in your app settings if you want. You can turn reminder emails back on in your app settings any time.",
+    "unsubscribe_button": "Unsubscribe from reminder emails",
+    "unsubscribe_error": "We could not finish that. Email coachsalimheyaime@gmail.com and we will unsubscribe you.",
+    "email_footer": "Coach Salim Heyaime LLC. You're getting this because you chose reminder emails in one of our apps. Unsubscribe from reminder emails with one click (link). That stops workout reminders from all our apps. We will still email you about your account, such as sign-in links, receipts and when your access is about to end. Questions: coachsalimheyaime@gmail.com.",
+    "notice_footer": "Coach Salim Heyaime LLC. This is an account message about your access to {app}, not a reminder. You get it even if you have turned reminders off. To stop workout reminder emails, use the link in any reminder email or your app settings. Questions: coachsalimheyaime@gmail.com.",
+    "streak_notice": "New: your streak. We now save the days you complete, and the time you finished each workout, with your account, so your streak works on any device. Your notes, photos and other entries stay on your device. See our Privacy Policy.",
+    "streak_notice_ok": "Got it",
+    "whole_food_on_plan_day": "An on-plan day is a day you log your meals and follow that day's plan.",
+    "grace_explainer_75": "You get 3 grace days each time you begin the program, and a grace day keeps you from starting over. When you can't finish your list, a grace day keeps your streak going. If the weather isn't safe, if you're sick or hurt, or if you feel any warning sign, use a Safety day instead. The tasks you mark for a Safety day never cost you a streak or use up a grace day. Finish your other tasks, or add them to the Safety day. You can always move a workout indoors.",
+    "best_label": "Best",
+    "workouts_progress": "{done} of {total} workouts",
+    "milestone_finisher_label": "{required} Finisher"
+  },
+  "settings": {
+    "off_notice": "Reminders are not available on your account yet. Check back soon.",
+    "fixed_slot_note": "Your current reminder time stays the same until you choose to switch.",
+    "adaptive_explainer": "To time your reminder, we use the time you finish each workout. We already save that time with your workout log, we don't use your location, and we use it only to schedule your reminders. Prefer a set time? Choose \"Remind me at the same time each day.\"",
+    "push_on_note": "Push reminders are on for this device.",
+    "push_blocked_help": "Notifications are blocked for this site. To allow them, open your browser's site settings, set Notifications to Allow, then come back and tap Turn on push reminders.",
+    "push_why": "A quick reminder helps you keep your streak going. It never shows health details.",
+    "push_after_first": "You can turn on push reminders after your first workout.",
+    "email_explainer": "Coach Salim Heyaime LLC will email you short workout reminders for the apps you use, at most one message a day across all of them. No ads. Every email has a one-click unsubscribe link. We will still email you about your account, such as sign-in links, receipts and when your access is about to end. To send them, we save the days you complete and your streak with your account. Your notes, photos and other entries stay on your device. See our Privacy Policy.",
+    "ask_card": "Want a daily reminder? We can send one short message a day, about a day after your last workout, only if you haven't worked out yet. It shows your streak, day count or access dates, never health details, and it may appear on your lock screen. Turn it off any time in Settings or in your browser. To send them, we save the days you complete and your streak with your account. Your notes, photos and other entries stay on your device. See our Privacy Policy.",
+    "settings_title": "Reminder settings",
+    "timing_title": "Reminder timing",
+    "timing_fixed_pill": "Fixed: {slot}",
+    "timing_adaptive_pill": "Adaptive",
+    "quiet_from": "Quiet from",
+    "quiet_until": "Quiet until",
+    "push_title": "Push reminders",
+    "push_on_btn": "Turn on push reminders",
+    "push_off_btn": "Turn off push reminders",
+    "email_title": "Email reminders",
+    "email_checkbox": "Email me reminders (optional)",
+    "switch_adaptive_btn": "Switch to adaptive timing",
+    "ask_yes": "Turn on reminders",
+    "ask_no": "Not now",
+    "saved": "Saved",
+    "save_error": "Could not save, try again",
+    "switched_msg": "Switched to adaptive timing. Turn on the reminders you want below.",
+    "push_on_msg": "Push reminders are on",
+    "push_off_msg": "Push reminders are off",
+    "push_blocked_msg": "Notifications are blocked in this browser",
+    "turn_on_error": "Could not turn on, try again",
+    "switch_error": "Could not switch, try again",
+    "pill_on": "On",
+    "pill_off": "Off",
+    "pill_blocked": "Blocked in browser"
+  },
+  "repair_tasks": {
+    "22_day": {
+      "title": "22-Day Repair Task",
+      "total_minutes": "about 6",
+      "intro": "A short, easy session, about half of a normal day. Move at an easy pace.",
+      "warmup": [
+        "March in place: 30 seconds",
+        "Step jacks, slow: 30 seconds"
+      ],
+      "main": [
+        "Squats (to a chair if you like): 30 seconds work, 5 seconds rest",
+        "Hands-elevated push-ups (hands on a counter or the wall): 30 seconds work, 5 seconds rest",
+        "Step-ups on a low step, hold the rail: 30 seconds work, 5 seconds rest",
+        "Alternating reverse lunges, hold a chair or wall: 30 seconds work, 5 seconds rest"
+      ],
+      "finisher": [
+        "Plank, knees down if you like: 30 seconds",
+        "Elbow side plank, bottom knee down if you like: 15 seconds each side"
+      ],
+      "cooldown": [
+        "Cat and cow: 6 slow reps",
+        "Slow breathing: 5 slow breaths, in through the nose and out through the mouth"
+      ],
+      "safety": [
+        "Keep every move easy. Use a sturdy chair against a wall and a non-slip step.",
+        "Stop if you feel sharp or worsening discomfort, dizziness, chest pain or pressure, or unusual shortness of breath, and follow the Health and safety information."
+      ]
+    },
+    "foundations": {
+      "title": "Foundations Repair Task",
+      "total_minutes": "about 15",
+      "intro": "A short, easy session, about half of a Week 1 workout. No equipment needed, in both weeks.",
+      "warmup": [
+        "March in place: 60 seconds",
+        "Ankle rocks (knee over toes, heel down): 8 each side",
+        "Squat to a chair: 6 slow reps"
+      ],
+      "main": [
+        "Chair squat: 2 sets of 8, rest 45 seconds",
+        "Hip hinge, hands on hips: 2 sets of 8, rest 45 seconds",
+        "Incline push-up (hands on a counter or sturdy table): 2 sets of 6, rest 45 seconds"
+      ],
+      "finisher": [
+        "Forearm plank, from your knees if needed: 2 sets of 20 seconds, rest 30 seconds",
+        "Glute bridge: 2 sets of 10, rest 30 seconds"
+      ],
+      "cooldown": [
+        "Figure 4 stretch on your back: 30 seconds each side",
+        "Child's pose: 45 seconds",
+        "Slow breathing: 5 breaths in through the nose, out through the mouth"
+      ],
+      "safety": [
+        "Sit back and keep your chest tall on the squat. Use a sturdy chair against a wall.",
+        "Stop each set when your form changes. Stop if you feel sharp or worsening discomfort, dizziness, chest pain or pressure, or unusual shortness of breath, and follow the Health and safety information."
+      ]
+    }
+  },
+  "slot_labels": {
+    "morning": "Morning (07:00)",
+    "afternoon": "Afternoon (12:30)",
+    "evening": "Evening (18:00)"
+  },
+  "_slot_labels_status": "Coach Fit, Dec 9 2026: Spanish 'por la mañana / por la tarde / por la noche' so 'mañana' is not read as 'tomorrow'. Clock times (live 22-Day slot times 07:00, 12:30, 18:00) added by Web Manager. Attorney cleared these slot labels, Dec 9 2026 (kept as is)."
+}

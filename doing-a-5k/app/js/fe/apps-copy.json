@@ -1,0 +1,54 @@
+{
+  "_status": "PROPOSED by Web Manager, Dec 10 2026. NOT cleared by Attorney or Coach Fit. Adapted from the approved 22-Day wording. The live UI shows none of this until Attorney clears it and this status is changed to approved.",
+  "_note": "Keys are group.key (in_app.* or settings.*). A per-app key replaces the shared string for that app only. No em or en dashes.",
+  "apps": {
+    "doing-a-5k": {
+      "en": {
+        "in_app.streak_notice": "New: streak reminders. If you turn on reminders, we save the days you complete in this app, the time you finished each workout, and your streak with your account, so we can time your reminders. Until you do, nothing leaves your device. Your notes, photos and other entries always stay on your device. See our Privacy Policy."
+      },
+      "es": {
+        "in_app.streak_notice": "Novedad: recordatorios de racha. Si activas los recordatorios, guardamos con tu cuenta los días que completas en esta app, la hora en que terminaste cada entrenamiento y tu racha, para poder programar tus recordatorios. Hasta entonces, nada sale de tu dispositivo. Tus notas, fotos y otras anotaciones siempre se quedan en tu dispositivo. Consulta nuestra Política de privacidad."
+      }
+    },
+    "half-marathon": {
+      "en": {
+        "in_app.streak_notice": "New: streak reminders. If you turn on reminders, we save the days you complete in this app, the time you finished each workout, and your streak with your account, so we can time your reminders. Until you do, nothing leaves your device. Your notes, photos and other entries always stay on your device. See our Privacy Policy."
+      },
+      "es": {
+        "in_app.streak_notice": "Novedad: recordatorios de racha. Si activas los recordatorios, guardamos con tu cuenta los días que completas en esta app, la hora en que terminaste cada entrenamiento y tu racha, para poder programar tus recordatorios. Hasta entonces, nada sale de tu dispositivo. Tus notas, fotos y otras anotaciones siempre se quedan en tu dispositivo. Consulta nuestra Política de privacidad."
+      }
+    },
+    "whole-food": {
+      "en": {
+        "in_app.streak_notice": "New: streak reminders. If you turn on reminders, we save only that a day counted, and your streak, with your account, so we can time your reminders. Until you do, nothing leaves your device. Your meals, notes and other entries always stay on your device. See our Privacy Policy.",
+        "in_app.whole_food_care_line": "If food rules start to feel stressful or frightening, stop and talk with a healthcare provider. ANAD Helpline 1-888-375-7767; call or text 988 in a crisis.",
+        "settings.ask_card": "Want a daily reminder? We can send one short message a day, about a day after the last day you logged, only if you haven't logged yet. It shows your streak or access dates, never what you eat or any health details, and it may appear on your lock screen. Turn it off any time in Settings or in your browser. To send them, we save that a day counted, and your streak, with your account. Your meals, notes and other entries stay on your device. See our Privacy Policy.",
+        "settings.push_why": "A quick reminder helps you keep your streak going. It never shows what you eat or any health details.",
+        "settings.push_after_first": "You can turn on push reminders after your first logged day."
+      },
+      "es": {
+        "in_app.streak_notice": "Novedad: recordatorios de racha. Si activas los recordatorios, guardamos con tu cuenta solo que un día cuenta, y tu racha, para poder programar tus recordatorios. Hasta entonces, nada sale de tu dispositivo. Tus comidas, notas y otras anotaciones siempre se quedan en tu dispositivo. Consulta nuestra Política de privacidad.",
+        "in_app.whole_food_care_line": "Si las reglas de comida empiezan a sentirse estresantes o te dan miedo, detente y habla con un profesional de la salud. Línea de ayuda de ANAD 1-888-375-7767; en una crisis, llama o envía un texto al 988.",
+        "settings.ask_card": "¿Quieres un recordatorio diario? Podemos enviarte un mensaje corto al día, más o menos un día después del último día que registraste, solo si todavía no has registrado. Muestra tu racha o las fechas de tu acceso, nunca lo que comes ni datos de salud, y puede aparecer en la pantalla de bloqueo. Puedes desactivarlo cuando quieras en Ajustes o en tu navegador. Para enviarlos, guardamos con tu cuenta que un día cuenta, y tu racha. Tus comidas, notas y otras anotaciones se quedan en tu dispositivo. Consulta nuestra Política de privacidad.",
+        "settings.push_why": "Un recordatorio corto te ayuda a mantener tu racha. Nunca muestra lo que comes ni datos de salud.",
+        "settings.push_after_first": "Puedes activar los recordatorios push después de tu primer día registrado."
+      }
+    },
+    "75-day": {
+      "en": {
+        "in_app.streak_notice": "New: streak reminders. If you turn on reminders, we save the days you complete (including Safety days and grace days), the time you finished each day, and your streak with your account, so we can time your reminders. Until you do, nothing leaves your device. Your readiness answers, notes, photos, measurements and other entries always stay on your device. See our Privacy Policy."
+      },
+      "es": {
+        "in_app.streak_notice": "Novedad: recordatorios de racha. Si activas los recordatorios, guardamos con tu cuenta los días que completas (incluidos los Días de seguridad y los días de gracia), la hora en que terminaste cada día y tu racha, para poder programar tus recordatorios. Hasta entonces, nada sale de tu dispositivo. Tus respuestas de preparación, notas, fotos, medidas y otras anotaciones siempre se quedan en tu dispositivo. Consulta nuestra Política de privacidad."
+      }
+    },
+    "foundations": {
+      "en": {
+        "in_app.streak_notice": "New: your streak. Your streak and streak saves are kept on this device only. We do not receive them. See our Privacy Policy."
+      },
+      "es": {
+        "in_app.streak_notice": "Novedad: tu racha. Tu racha y tus pases de racha se guardan solo en este dispositivo. No los recibimos. Consulta nuestra Política de privacidad."
+      }
+    }
+  }
+}
