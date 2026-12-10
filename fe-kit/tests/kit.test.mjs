@@ -36,7 +36,7 @@ test("engine UI mode: nothing without ?fe=1 unless the server flag is on; Founda
   assert.equal(engineUiMode({ adapter: { localOnly: true, liveFlag: false } }), "off");
   assert.equal(engineUiMode({ status: { ok: true, data: { enabled: true } } }), "live");
 });
-test("per-app strings are not cleared yet, so live mode stays closed", () => { assert.equal(appPackApproved(), false); });
+test("per-app strings are APPROVED (Attorney 6:12 AM MT, Coach Fit 6:13 AM MT, Salim 6:14 AM MT, Dec 10 2026)", () => { assert.equal(appPackApproved(), true); });
 
 const apps = JSON.parse(fs.readFileSync(new URL("../apps-copy.json", import.meta.url)));
 const BAD = /[\u2013\u2014\u00AE\u2122]|75 Hard|\{\{|undefined|hurry|last chance|only \d+ left|don't miss|ends soon/i;

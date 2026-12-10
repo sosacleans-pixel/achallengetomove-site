@@ -1,5 +1,5 @@
 {
-  "_status": "PROPOSED by Web Manager, Dec 10 2026. NOT cleared by Attorney or Coach Fit. Adapted from the approved 22-Day wording. The live UI shows none of this until Attorney clears it and this status is changed to approved.",
+  "_status": "APPROVED by Attorney (cleared 6:12 AM MT), Coach Fit (care line, 6:13 AM MT) and Salim Heyaime (yes at 6:14 AM MT), Dec 10 2026. Final wording of the per-app EN and ES strings, unchanged from the cleared heads.",
   "_note": "Keys are group.key (in_app.* or settings.*). A per-app key replaces the shared string for that app only. No em or en dashes.",
   "apps": {
     "doing-a-5k": {
