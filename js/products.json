@@ -190,7 +190,7 @@
       "typeLabel": "App",
       "title": "75 All-In",
       "tagline": "All in for 75 days, with one easy session every day.",
-      "description": "75 days in a row of training, eating well, water, reading and a daily check-in. Miss a day and you begin again at Day 1, unless you use one of your 3 grace days. Safety days don't count against you for the tasks you mark and never use a grace day.",
+      "description": "75 days in a row of training, eating well, water, reading and a daily check-in. Miss a day and you begin again at Day 1, unless you use one of your 3 grace days. Safety days don't count against you for the tasks you mark, and those tasks never use a grace day.",
       "status": "available",
       "image": {
         "svg": "/icons/apps/75-all-in/icon.svg",
