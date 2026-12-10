@@ -1,8 +1,26 @@
+importScripts("./js/fe/push-sw.js"); // Follow-Up Engine reminders (push). Harmless until a person turns them on.
 /* Service worker for the 5K to Half Marathon app. Network first, so a change to sales.js (the sales switch) or the app
    always reaches people on their next visit; the cache is only for opening offline. The plan file is fetched from the
    server by the app (a different origin) and is not handled here. */
-const CACHE = "half-marathon-v3";
+const CACHE = "half-marathon-v3-fe1";
 const ASSETS = [
+  "./js/fe/adapter.js",
+  "./js/fe/api.js",
+  "./js/fe/apps-copy.json",
+  "./js/fe/apps.json",
+  "./js/fe/boot.js",
+  "./js/fe/card.js",
+  "./js/fe/copy.en.json",
+  "./js/fe/copy.es.json",
+  "./js/fe/copy.js",
+  "./js/fe/engine.js",
+  "./js/fe/main.js",
+  "./js/fe/push-sw.js",
+  "./js/fe/push.js",
+  "./js/fe/strings.js",
+  "./js/fe/sync.js",
+  "./js/fe/ui.js",
+  "./js/fe/util.js",
   "./",
   "./index.html",
   "./css/app.css",
