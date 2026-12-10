@@ -1,4 +1,4 @@
-// Node tests for the 75-Day grace-day logic (flag off by default). Run: node --test 75-day/app/tests/grace.test.mjs
+// Node tests for the 75-Day grace-day logic (flag on in the shipped app; the tests set it per case). Run: node --test 75-day/app/tests/grace.test.mjs
 import test from "node:test"; import assert from "node:assert/strict";
 globalThis.window = globalThis.window || {};
 const { flags, GRACE_PER_ATTEMPT } = await import("../js/flags.js");
@@ -21,9 +21,9 @@ function doDay(s, key, { closed = true } = {}) {
 }
 test.beforeEach(() => { flags.graceDays = false; });
 
-test("grace days are OFF in the shipped flags file", async () => {
+test("grace days are ON in the shipped flags file (go-live December 9, 2026)", async () => {
   const fs = await import("node:fs");
-  assert.match(fs.readFileSync(new URL("../js/flags.js", import.meta.url), "utf8"), /export const flags = \{ graceDays: false \}/);
+  assert.match(fs.readFileSync(new URL("../js/flags.js", import.meta.url), "utf8"), /export const flags = \{ graceDays: true \}/);
   assert.equal(GRACE_PER_ATTEMPT, 3);
 });
 

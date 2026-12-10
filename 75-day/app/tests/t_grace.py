@@ -1,4 +1,4 @@
-# Browser check of the 75-Day grace UI. The flag is forced ON for this test only (flags.js is intercepted); the shipped file stays OFF.
+# Browser check of the 75-Day grace UI. The flag is forced ON or OFF per case (flags.js is intercepted); the shipped file is ON since go-live.
 # Run from the repo root through run.sh, or: ACTM_BASE=http://127.0.0.1:8821/75-day/app/ python3 75-day/app/tests/t_grace.py
 from t_lib import *
 FLAG_ON = "export const flags = { graceDays: true };\nexport const GRACE_PER_ATTEMPT = 3;\n"
