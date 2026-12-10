@@ -95,7 +95,7 @@ assert.equal(E.CONFIG.head_start_core_index, 16);
   assert.match(en12, /from the week-6 point of the standard 3-day plan/);
   assert.equal(COPY.es.tagline.startsWith("Camina hasta tu primer 5K, luego córrelo más rápido o llega hasta los 10K."), true);
   assert.match(es12, /desde el punto de la semana 6 del plan estándar de 3 días/);
-  assert.match(es12, /ningún periodo de acceso\.$/);
+  assert.match(es12, /ningún período de acceso\.$/);
   assert.equal(E.check12RoutingLine(en12), en12);
   assert.match(E.check12RoutingLine(en12, 2), /from week 8/);
   assert.match(E.check12RoutingLine(en12, 3), /from week 6/);
