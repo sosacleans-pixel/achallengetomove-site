@@ -41,6 +41,11 @@ export const STR = {
     en: "75 days in a row of training, eating well, water, reading and a daily check-in. Miss a day and you begin again at Day 1. Safety days don't count against you for the tasks you mark.",
     es: "75 días seguidos de entrenamiento, buena alimentación, agua, lectura y un registro diario. Si fallas un día, vuelves a empezar en el Día 1. Los Días de seguridad no cuentan en tu contra para las tareas que marques.",
   },
+  // Grace days (Attorney text of Dec 9 2026, pr-review section 2). Shown only when flags.graceDays is on; allin_desc above is used while it is off.
+  allin_desc_grace: {
+    en: "75 days in a row of training, eating well, water, reading and a daily check-in. Miss a day and you begin again at Day 1, unless you use one of your 3 grace days. Safety days don't count against you for the tasks you mark, and those tasks never use a grace day.",
+    es: "75 días seguidos de entrenamiento, buena alimentación, agua, lectura y un registro diario. Si fallas un día, vuelves a empezar en el Día 1, a menos que uses uno de tus 3 días de gracia. Los Días de seguridad no cuentan en tu contra para las tareas que marques, y esas tareas nunca gastan un día de gracia.",
+  },
   adaptive_desc: {
     en: "75 days on your schedule, with no restarts. Suggested starting point.",
     es: "75 días a tu ritmo, sin reinicios. Punto de partida sugerido.",
@@ -240,6 +245,25 @@ export const STR = {
     en: "Day {n} wasn't complete, so this attempt ends here. That's information, not failure. Your best streak ({best}) and your attempt history are saved. Begin again whenever you're ready: today, after a rest, or in 75 Adaptive.",
     es: "El Día {n} no se completó, así que este intento termina aquí. Es información, no un fracaso. Tu mejor racha ({best}) y tu historial de intentos se guardan. Vuelve a empezar cuando estés listo: hoy, después de descansar o en 75 Adaptive.",
   },
+  restart_body_grace: {
+    en: "Day {n} wasn't complete and you have no grace days left, so this attempt ends here. That's information, not failure. Your best streak ({best}) and your attempt history are saved. Begin again whenever you're ready: today, after a rest, or in 75 Adaptive.",
+    es: "El Día {n} no se completó y ya no te quedan días de gracia, así que este intento termina aquí. Es información, no un fracaso. Tu mejor racha ({best}) y tu historial de intentos se guardan. Vuelve a empezar cuando estés listo: hoy, después de descansar o en 75 Adaptive.",
+  },
+  // Coach Fit / Attorney text (grace_used in the shared pack). "Got it" and "Entendido" are Attorney's button words for the one-time cards.
+  grace_used: {
+    en: "A grace day kept your streak going. Grace days left: {grace_left}. Safety days are separate.",
+    es: "Un día de gracia mantuvo tu racha. Días de gracia restantes: {grace_left}. Los Días de seguridad son aparte.",
+  },
+  grace_ok: { en: "Got it", es: "Entendido" },
+  // INTERIM Spanish (Attorney re-check R5, cleared by Attorney Dec 9 2026). Coach Fit may improve these before go-live.
+  finish_all_days: { en: "You finished all 75 days{extra}.", es: "Terminaste los 75 días{extra}." },
+  finish_with_grace_one: { en: "1 with a grace day", es: "1 con un día de gracia" },
+  finish_with_grace_many: { en: "{n} with grace days", es: "{n} con días de gracia" },
+  finish_with_safety_one: { en: "1 with a Safety day", es: "1 con un Día de seguridad" },
+  finish_with_safety_many: { en: "{n} with Safety days", es: "{n} con Días de seguridad" },
+  // Share card lines (INTERIM Spanish, Attorney R5).
+  card_grace_days_used: { en: "Grace days used: {n}", es: "Días de gracia usados: {n}" },
+  card_safety_days: { en: "Safety days: {n}", es: "Días de seguridad: {n}" },
   restart_begin: { en: "Begin again at Day 1", es: "Empezar de nuevo en el Día 1" },
   restart_switch: { en: "Switch to 75 Adaptive", es: "Cambiar a 75 Adaptive" },
   restart_rest: { en: "Rest first", es: "Descansar primero" },

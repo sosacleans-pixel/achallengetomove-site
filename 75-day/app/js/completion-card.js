@@ -2,6 +2,8 @@
     The card is drawn fresh on a canvas, so it carries no photo metadata or location data.
     It never prints "My why", check-ins, notes, weight or waist. The name is a separate optional field. */
 
+import { t } from "./i18n.js";
+
 export async function renderCompletionCard({ name, mode, stats, includePhotoBlob = null, showAttempt = true }) {
   const w = 1080;
   const h = 1350;
@@ -43,6 +45,9 @@ export async function renderCompletionCard({ name, mode, stats, includePhotoBlob
     `Best streak: ${stats.bestStreak}`,
   ];
   if (showAttempt) lines.push(`Attempt: ${stats.attemptNumber}`);
+  // Accurate counts (Attorney Q7): only when grace days are on, and only the ones that were used.
+  if (stats.reportDayCounts && stats.graceDays) lines.push(t("card_grace_days_used", { n: stats.graceDays }));
+  if (stats.reportDayCounts && stats.safetyDays) lines.push(t("card_safety_days", { n: stats.safetyDays }));
   ctx.fillStyle = "#1e1e1e";
   let y = 360;
   for (const line of lines) {

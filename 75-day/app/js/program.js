@@ -1,3 +1,4 @@
+import { flags } from "./flags.js";
 import { addDays, daysBetween, dateKey, getClockNow } from "./dates.js";
 import { dayCompletionRatio, dayFullyComplete, taskListForMode, taskCompletion } from "./tasks.js";
 import { MILESTONE_DAYS } from "./rules.js";
@@ -90,6 +91,8 @@ export function computeProgramStats(state) {
   let waterTotal = 0;
   let daysLogged = 0;
   let daysComplete = 0;
+  let graceDays = 0;
+  let safetyDays = 0;
 
   for (let i = 1; i <= 75; i++) {
     const k = addDays(state.startDate, i - 1);
@@ -97,6 +100,8 @@ export function computeProgramStats(state) {
     if (!day) continue;
     daysLogged++;
     if (dayFullyComplete(state, k)) daysComplete++;
+    if (day.graceDay) graceDays++;
+    if (day.safetyDay) safetyDays++;
     if (day.workouts?.length) {
       workouts += day.workouts.length;
       minutes += day.workouts.reduce((s, w) => s + (w.minutes || 0), 0);
@@ -112,6 +117,9 @@ export function computeProgramStats(state) {
     waterTotal,
     daysLogged,
     daysComplete,
+    graceDays,
+    safetyDays,
+    reportDayCounts: !!flags.graceDays,   // the recap and the share card list grace and Safety days only when grace days are on
     attempts: state.attempts?.length || 0,
     attemptNumber: state.attemptNumber || 1,
     bestStreak: state.bestStreak || 0,

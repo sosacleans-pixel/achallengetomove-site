@@ -1,5 +1,6 @@
 /** Original copy: daily rules for onboarding. */
 import { t } from "./i18n.js";
+import { flags } from "./flags.js";
 
 export function programIntro(mode) {
   if (mode === "adaptive") {
@@ -10,7 +11,7 @@ export function programIntro(mode) {
   }
   return {
     title: "75 All-In",
-    body: t("allin_desc"),
+    body: t(flags.graceDays ? "allin_desc_grace" : "allin_desc"),
   };
 }
 
