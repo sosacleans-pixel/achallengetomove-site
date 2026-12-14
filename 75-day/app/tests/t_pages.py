@@ -22,7 +22,7 @@ for n, h in (("all-in", allin), ("adaptive", adapt)):
     check(f"{n} on sale: Available now, buy button goes into the app (no payment link on the page)", "buy.stripe" not in h and "stripe" not in h.lower() and "Coming soon" not in h and 'href="/75-day/app/#/buy"' in h and "Available now" in h)
     check(f"G1 {n} one-purchase line (EN and ES)", "One purchase includes 75 Adaptive and 75 All-In." in h and "Una compra incluye 75 Adaptive y 75 All-In." in h)
     check(f"G6 {n} refund wording is the canonical text", REF_EN in h and REF_ES in h)
-    check(f"{n} notify form removed", "notify-form" not in h and "formsubmit" not in h)
+    check(f"{n} notify form removed", "notify-form" not in h and "actm-notify" not in h)
 check("F5 all-in title, og, twitter", allin.count("A Challenge to Move: 75 All-In | Structured 75-Day Habit Challenge App") == 3)
 check("F5 all-in h1", "<h1>75 All-In: A Structured 75-Day Habit Challenge</h1>" in allin)
 check("F5 adaptive title, og, twitter", adapt.count("A Challenge to Move: 75 Adaptive | Flexible 75-Day Habit Challenge App") == 3)
@@ -51,7 +51,7 @@ prods = {p["id"]: p for p in json.loads(rd("js/products.json"))["products"]}
 check("P10 products.json notes: one purchase includes both tracks", all(prods[i]["note"] == "$11 one-time payment. One purchase includes 75 Adaptive and 75 All-In, with 12 months of access. No automatic renewal. Refunds within 3 days." for i in ("75-adaptive", "75-all-in")))
 check("products.json: both 75 cards available at $11 with the in-app buy link, no notify fields", all(prods[i]["status"] == "available" and prods[i]["price"] == "$11" and prods[i]["actions"][0]["href"] == "/75-day/app/#/buy" and "notifyHref" not in prods[i] for i in ("75-adaptive", "75-all-in")))
 check("home cards: 75 apps show Available now (5K to Half Marathon too once it is on sale)", rd("index.html").count("hx-app-status--soon") == 0 and "75 Adaptive</span>" in rd("index.html"))
-check("G10 no launch mail: nothing in the site repo sends email to the notify list", "formsubmit" not in rd("75-all-in/index.html"))
+check("G10 no launch mail: nothing in the site repo sends email to the notify list", "actm-notify" not in rd("75-all-in/index.html"))
 check("sales switch is ON in this branch", 'window.ACTM_75_SALES = { on: true };' in rd("75-day/app/js/sales.js"))
 check("service worker cache bumped", "seventy-five-v15" in sw)
 GS_EN = "Access starts on the day the gift is redeemed, or the day after the recipient's current access ends if they already have access."

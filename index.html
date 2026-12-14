@@ -211,10 +211,8 @@
       <div class="wrap notify-inner">
         <h2 id="notify-heading">Get notified when new challenges launch</h2>
         <p>Be the first to know when new challenges go live.</p>
-        <form class="notify-form" id="notify-form" action="https://formsubmit.co/coachsalimheyaime@gmail.com" method="POST" novalidate>
-          <input type="hidden" name="_subject" value="A Challenge to Move: notify me">
-          <input type="hidden" name="_template" value="table">
-          <input type="text" name="_honey" class="notify-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <form class="notify-form" id="notify-form" action="https://olncfwohfpgpmygxjpcm.supabase.co/functions/v1/actm-notify" method="POST" novalidate>
+          <input type="text" name="company" class="notify-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label for="notify-email">Email address</label>
           <input id="notify-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="notify-hint notify-status">
           <button class="btn btn-primary" type="submit">Notify me</button>

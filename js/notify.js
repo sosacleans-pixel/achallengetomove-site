@@ -1,4 +1,4 @@
-/* Notify-me sign-up: posts to FormSubmit via AJAX and shows an inline thank-you. */
+/* Notify-me sign-up: posts to the Supabase Edge Function actm-notify (stores the sign-up and emails Coach Salim) and shows an inline thank-you. */
 (function () {
   "use strict";
   var form = document.getElementById("notify-form");
@@ -6,7 +6,7 @@
   var email = document.getElementById("notify-email");
   var status = document.getElementById("notify-status");
   var button = form.querySelector('button[type="submit"]');
-  var ENDPOINT = "https://formsubmit.co/ajax/coachsalimheyaime@gmail.com";
+  var ENDPOINT = "https://olncfwohfpgpmygxjpcm.supabase.co/functions/v1/actm-notify";
 
   function say(msg) {
     status.textContent = msg;
@@ -27,22 +27,18 @@
       return;
     }
     email.removeAttribute("aria-invalid");
-    var honey = form.querySelector('input[name="_honey"]');
+    var honey = form.querySelector('input[name="company"]');
     var payload = {
       email: email.value.trim(),
-      _subject: "A Challenge to Move: notify me",
-      _template: "table",
-      _honey: honey ? honey.value : ""
+      company: honey ? honey.value : ""
     };
     // List tag: a form can name its list and subject with hidden fields (list, lang, _subject, program),
     // e.g. a list-specific sign-up. The homepage form sends the same fields as before.
     // A ?notify=75-adaptive#notify link from a "Get notified" button can set the subject too.
-    ["_subject", "list", "lang", "program"].forEach(function (name) {
+    ["list", "lang", "program"].forEach(function (name) {
       var f = form.querySelector('input[type="hidden"][name="' + name + '"]');
       if (f && f.value) payload[name] = f.value;
     });
-    var consentNote = document.getElementById("notify-consent");
-    if (consentNote) payload.consent_note = (consentNote.textContent || "").replace(/\s+/g, " ").trim();
     button.disabled = true;
     button.setAttribute("aria-busy", "true");
     say(msg("sending", "Sending…"));
@@ -54,11 +50,11 @@
     })
       .then(function (res) {
         return res.json().then(function (data) {
-          if (!res.ok || (data && String(data.success) === "false")) throw new Error("failed");
+          if (!res.ok || !data || data.ok !== true) throw new Error("failed");
         });
       })
       .then(function () {
-        // GA4: sign_up only after FormSubmit confirms success (no email or other personal data sent).
+        // GA4: sign_up only after the server confirms success (no email or other personal data sent).
         if (typeof window.gtag === "function") window.gtag("event", "sign_up", { method: "notify_form" });
         form.hidden = true;
         say(msg("ok", "Thank you! You're on the list. We'll email you when new challenges launch."));
@@ -90,8 +86,6 @@
       "5k-to-half-marathon": "5K to Half Marathon"
     };
     var label = names[program] || program.replace(/-/g, " ");
-    var subjectField = form.querySelector('input[type="hidden"][name="_subject"]');
-    if (subjectField) subjectField.value = "Notify me: " + label;
     var programField = form.querySelector('input[type="hidden"][name="program"]');
     if (!programField) {
       programField = document.createElement("input");
