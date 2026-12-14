@@ -2834,3 +2834,9 @@ section {
 .hx-hero2--calm .hx-hero2-book img {
   box-shadow: 0 22px 44px rgba(14, 14, 12, 0.22);
 }
+
+/* Sharpen 2026-12: footer fine-print links, hero app link, notify note */
+.hx-footer-fine a { text-decoration: underline; text-underline-offset: 2px; }
+.hx-hero2--calm .hx-hero2-link { font-weight: 700; color: var(--charcoal); text-decoration: underline; text-underline-offset: 3px; }
+.notify-note { margin-top: 0.75rem; font-size: 0.95rem; }
+.notify-note a { text-decoration: underline; text-underline-offset: 2px; }

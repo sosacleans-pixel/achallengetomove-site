@@ -4,19 +4,6 @@
   <script src="/js/ga.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>
-    (function () {
-      var dest = "https://coachsalimheyaime.com/picks/";
-      function shouldGo(hash) {
-        var h = String(hash || "").replace(/^#/, "").toLowerCase();
-        return h === "coachs-picks" || h === "coach-picks" || h === "picks";
-      }
-      if (shouldGo(location.hash)) location.replace(dest);
-      window.addEventListener("hashchange", function () {
-        if (shouldGo(location.hash)) location.replace(dest);
-      });
-    })();
-  </script>
   <title>A Challenge to Move | Fitness &amp; Wellness Challenge Apps</title>
   <meta name="description" content="Move better, eat better and feel better with app-guided challenges from Coach Salim Heyaime. Start with 7 minutes a day and level up from there.">
   <link rel="canonical" href="https://achallengetomove.com/">
@@ -25,13 +12,13 @@
   <meta property="og:title" content="A Challenge to Move | Fitness &amp; Wellness Challenge Apps">
   <meta property="og:description" content="Move better, eat better and feel better with app-guided challenges from Coach Salim Heyaime. Start with 7 minutes a day and level up from there.">
   <meta property="og:url" content="https://achallengetomove.com/">
-  <meta property="og:image" content="https://achallengetomove.com/img/og-card.png">
+  <meta property="og:image" content="https://achallengetomove.com/img/og-card.png?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="A Challenge to Move | Fitness &amp; Wellness Challenge Apps">
   <meta name="twitter:description" content="Move better, eat better and feel better with app-guided challenges from Coach Salim Heyaime. Start with 7 minutes a day and level up from there.">
-  <meta name="twitter:image" content="https://achallengetomove.com/img/og-card.png">
+  <meta name="twitter:image" content="https://achallengetomove.com/img/og-card.png?v=2">
   <meta name="theme-color" content="#0E0E0C">
   <script type="application/ld+json">
   {
@@ -120,7 +107,6 @@
       <nav class="site-nav" aria-label="Primary">
         <a class="nav-link" href="/#apps">Programs</a>
         <a class="nav-link" href="/book/">Book</a>
-        <a class="nav-link" href="https://coachsalimheyaime.com/picks/" target="_blank" rel="noopener">Coach&rsquo;s Picks</a>
         <a class="nav-link" href="https://coachsalimheyaime.com/#programs" target="_blank" rel="noopener">Coaching</a>
         <a class="nav-cta" href="/book/">Start now</a>
       </nav>
@@ -135,12 +121,13 @@
           <p class="hx-hero2-line">Guided apps, eating plans and a book that turn one small daily challenge into a habit you keep.</p>
           <div class="hx-hero2-actions">
             <a class="btn btn-primary btn-big" href="#apps">Find your challenge</a>
+            <a class="hx-hero2-link" href="https://app.coachsalimheyaime.com" target="_blank" rel="noopener">Have the book? Open your app</a>
           </div>
         </div>
         <a class="hx-hero2-book" href="/book/" aria-label="Get the book, A Challenge to Move">
           <picture>
             <source srcset="/img/book-cover.webp" type="image/webp">
-            <img src="/img/book-cover.jpg" width="625" height="1000" alt="A Challenge to Move book cover" decoding="async">
+            <img src="/img/book-cover.jpg" width="625" height="1000" alt="A Challenge to Move book cover" decoding="async" fetchpriority="high">
           </picture>
         </a>
       </div>
@@ -213,9 +200,9 @@
         <div>
           <p class="hx-kicker hx-kicker--dark">Coaching</p>
           <h2 id="about-heading">Want a coach in your corner?</h2>
-          <p>Coach Salim Heyaime has coached online clients around the world since 2017. He created <em>A Challenge to Move</em> to make wellness approachable: a few focused minutes a day, not hours at the gym. Ready for a plan built around you? Work with him 1:1.</p>
+          <p>Coach Salim Heyaime has coached online clients across the USA and the Americas since 2017. He created <em>A Challenge to Move</em> to make wellness approachable: a few focused minutes a day, not hours at the gym. Ready for a plan built around you? Work with him 1:1.</p>
         </div>
-        <a class="btn btn-dark btn-big" href="https://coachsalimheyaime.com/#programs" target="_blank" rel="noopener">Explore coaching <span aria-hidden="true">&#8599;</span></a>
+        <a class="btn btn-dark btn-big" href="https://coachsalimheyaime.com/#contact" target="_blank" rel="noopener">Request a free 15-minute intro call <span aria-hidden="true">&#8599;</span></a>
       </div>
     </section>
 
@@ -232,7 +219,7 @@
           <input id="notify-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="notify-hint notify-status">
           <button class="btn btn-primary" type="submit">Notify me</button>
         </form>
-        <p id="notify-hint" class="visually-hidden">We'll only use your email to tell you when new challenges launch.</p>
+        <p id="notify-hint" class="notify-note">We use your email only to tell you when new challenges launch. <a href="/privacy/">Privacy</a></p>
         <p id="notify-status" class="notify-status" role="status" aria-live="polite" tabindex="-1"></p>
       </div>
     </section>
