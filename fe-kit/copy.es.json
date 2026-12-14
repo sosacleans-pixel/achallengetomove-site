@@ -87,7 +87,7 @@
     "milestone_21": "Racha de 21 días. Es una racha que vale la pena celebrar.",
     "milestone_30": "Racha de 30 días. ¡Qué racha! Date el crédito por cada día que te presentaste.",
     "finisher_22_day": "Lo lograste. Completaste los 22 días. Te hiciste una promesa y la cumpliste. Estoy orgulloso de ti. Coach Salim",
-    "finisher_foundations": "Terminaste Foundations. Cada sesión contó. Date el crédito que mereces. Coach Salim",
+    "finisher_foundations": "Terminaste Foundational Strength. Cada sesión contó. Date el crédito que mereces. Coach Salim",
     "save_earned": "Ganaste un pase de racha. Cubre un día que no puedas entrenar y mantiene tu racha. Puedes guardar hasta 3.",
     "grace_used": "Un día de gracia mantuvo tu racha. Días de gracia restantes: {grace_left}. Los Días de seguridad son aparte.",
     "repair_task_card": "Tarea de recuperación de racha: una sesión corta y fácil, de más o menos la mitad de un día normal. Termínala en las 48 horas siguientes al día que no entrenaste para recuperar tu racha. Una Tarea de recuperación de racha en cualquier período de 7 días.",
@@ -175,7 +175,7 @@
       ]
     },
     "foundations": {
-      "title": "Tarea de recuperación de racha de Foundations",
+      "title": "Tarea de recuperación de racha de Foundational Strength",
       "total_minutes": "unos 15",
       "intro": "Una sesión corta y fácil, de más o menos la mitad de un entrenamiento de la Semana 1. Sin equipo, en las dos semanas.",
       "warmup": [

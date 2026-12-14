@@ -100,7 +100,7 @@
     "schedule_note": "No fixed days: the program says to space the 4 workouts through the week. Rest days are neutral; a gap longer than 3 days in a row is a missed day. In-app only for now (no accounts, no push, no email).",
     "short_session_copy_ok": true,
     "account_required_for_email": false,
-    "name": "Functional Foundations (free, 2 weeks)",
+    "name": "Foundational Strength (free, 2 weeks)",
     "schedule": { "type": "flex", "rest_gap_days": 3 },
     "milestones": [3, 7],
     "milestone_note": "milestone_14 dropped for Foundations (Dec 9 2026): the 2-week program has 8 to 10 sessions and the Finisher screen covers the end.",
