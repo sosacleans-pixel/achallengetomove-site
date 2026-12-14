@@ -82,3 +82,7 @@
   .bk-author-grid { grid-template-columns: 240px 1fr; gap: 3.5rem; justify-items: start; }
   .bk-portrait img { width: 240px; }
 }
+
+/* Sharpen 2026-12: Open App as a button-style link, at least 44 px tall */
+.bk-open-app { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 1.4rem; border: 2px solid var(--paper); border-radius: 999px; color: var(--paper); font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.85rem; text-decoration: none; }
+.bk-open-app:hover, .bk-open-app:focus-visible { color: var(--yellow); border-color: var(--yellow); }
