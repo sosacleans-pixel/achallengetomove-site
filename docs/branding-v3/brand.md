@@ -29,7 +29,7 @@ Contrast:
 - Button text on accent: 11.06:1 AA
 - Accent on background: 11.06:1 AA
 
-## Foundations (Functional Foundations)
+## Foundational Strength (was Foundations / Functional Foundations)
 
 Concept: Build Up. Mode: light.
 
@@ -37,13 +37,13 @@ What changed: At Salim's request the moss circle in a graphite plinth (Stone) wa
 
 Mark: Build Up. One solid base in three symmetric tiers, each narrower than the one below, rises from a thin ground line, set high so the stack sits centered and reads as rising. The bottom tier is the foundation: bold orange, wide and tall, the dominant shape. The two upper tiers share one quiet slate blue, only a little lighter than the background. Corners are rounded 28 units, 36 at the base. The quiet tiers stay visible at 48 px.
 
-FOUNDATIONS text: the large logo lockups (logo-light.svg, logo-dark.svg) and the board show the word FOUNDATIONS in Manrope 800, tracked, in near black #1A1206 on the orange bottom tier, sized to fit inside the tier. The app icons at 1024 and below have no text. For comparison, a 1024 icon with the text is saved as svg/foundations/icon-text.svg and png/foundations/icon-text-1024.png.
+FOUNDATIONAL STRENGTH text (renamed by Salim on 2026-12-14, 6:28 AM; it was FOUNDATIONS): the large logo lockups (logo-light.svg, logo-dark.svg) and the board show FOUNDATIONAL over STRENGTH on two stacked lines in Manrope 800, tracked, in near black #1A1206 on the orange bottom tier, sized to fit inside the tier. The app icons at 1024 and below have no text. For comparison, a 1024 icon with the text is saved as svg/foundations/icon-text.svg and png/foundations/icon-text-1024.png.
 
-Icon colors: background deep navy gradient #1B2340 / #10162B / #080B18. Bottom tier (foundation) bold orange gradient #FFC14D / #FF9A1F / #FF7A00. Two upper tiers, same quiet slate blue #3A4468. Ground line #FF9A1F at 35 percent opacity. FOUNDATIONS text #1A1206. No green is used.
+Icon colors: background deep navy gradient #1B2340 / #10162B / #080B18. Bottom tier (foundation) bold orange gradient #FFC14D / #FF9A1F / #FF7A00. Two upper tiers, same quiet slate blue #3A4468. Ground line #FF9A1F at 35 percent opacity. FOUNDATIONAL STRENGTH text #1A1206. No green is used.
 
 Palette fit: distinct from 22/7 (black and gold), 13.1 (dusk and peach), Comida Check (magenta) and Today's Workout (morning sky and sun yellow). The nearest neighbor is 22/7, but navy plus orange reads differently from black plus gold.
 
-Icon contrast: orange base #FF9A1F on background #10162B is 8.44:1. Quiet tier #3A4468 on background #10162B is 1.88:1, deliberately low so it recedes, but still visible at 48 px. FOUNDATIONS text #1A1206 on #FF9A1F is 8.73:1.
+Icon contrast: orange base #FF9A1F on background #10162B is 8.44:1. Quiet tier #3A4468 on background #10162B is 1.88:1, deliberately low so it recedes, but still visible at 48 px. FOUNDATIONAL STRENGTH text #1A1206 on #FF9A1F is 8.73:1.
 
 Signature device: The build row. Each finished workout adds one block, and the blocks rise in height as the program builds. The last block turns deep orange when the full program is done.
 
@@ -60,6 +60,9 @@ Contrast:
 - Button text on accent: 4.6:1 AA
 - Orange block on background (UI): 2.17:1 below 3:1, decorative blocks only; labels use deep orange
 - Deep orange on background: 7.18:1 AA
+
+
+Rename, 2026-12-14 6:28 AM: Salim renamed Foundations to "Foundational Strength". App name "Foundational Strength", short name "Foundational". The text on the orange base of the logo lockups and the board now reads FOUNDATIONAL STRENGTH on two lines. The lockup wordmark beside the tile now reads "Foundational Strength". The small app icons stay text-free. Mark, colors and everything else are unchanged. The URL path and folder stay "foundations". Previous files: archive/foundations-text-foundations/.
 
 ## 5K and 10K (5K and 10K plans)
 
