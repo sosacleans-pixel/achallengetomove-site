@@ -1,0 +1,39 @@
+/* Whole Food Plan, brand v3 "Market". Loaded after app.css, so it only changes colors, fonts and the header.
+   Fonts are served from this site (no request to Google Fonts): Gloock and DM Sans, SIL Open Font License 1.1. */
+@font-face { font-family: "Gloock"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/gloock-400-latin.woff2") format("woff2"); }
+@font-face { font-family: "DM Sans"; font-style: normal; font-weight: 100 1000; font-display: swap; src: url("../fonts/dm-sans-var-latin.woff2") format("woff2"); }
+
+:root {
+  --v3-bg: #F6F0E4;
+  --v3-surface: #FFFDF8;
+  --v3-ink: #26301A;
+  --v3-muted: #5A564B;
+  --v3-accent: #A84A22;
+  --v3-deep: #7E3516;
+  --v3-olive: #2F3A1F;
+  --v3-line: #E3D8BF;
+  --yellow: #A84A22;
+  --charcoal: #26301A;
+  --rust: #A84A22;
+  --cream: #F6F0E4;
+  --paper: #FFFDF8;
+  --muted: #5A564B;
+  --line: #E3D8BF;
+}
+body { font-family: "DM Sans", system-ui, sans-serif; color: var(--v3-ink); background: var(--v3-bg); }
+h1, h2, h3, .app-brand-title, .stat-box .num, .kitchen-celebrate-title, .eat-cat h3 {
+  font-family: Gloock, Georgia, "Times New Roman", serif; font-weight: 400; text-transform: none; letter-spacing: 0; line-height: 1.15;
+}
+.btn, .suggested-now-title { font-family: "DM Sans", system-ui, sans-serif; }
+.app-header { background: var(--v3-olive); color: #FFFDF8; border-bottom: 4px solid var(--v3-accent); }
+.app-brand img { border-radius: 9px; width: 40px; height: 40px; }
+.app-brand-title { font-size: 1.15rem; }
+.app-brand-sub { opacity: 1; color: #E6DDC6; letter-spacing: 0.02em; }
+.btn-primary { background: var(--v3-accent); color: #FFFFFF; }
+.btn-secondary { color: var(--v3-ink); border-color: var(--v3-ink); }
+.chip { background: #FFFDF8; border-color: var(--v3-line); }
+.chip.selected { background: var(--v3-olive); color: #FFFDF8; border-color: var(--v3-olive); }
+.card { box-shadow: 0 1px 0 rgba(38, 48, 26, 0.06); }
+.bottom-nav a.active { color: var(--v3-accent); }
+.bottom-nav { border-top-color: var(--v3-line); }
+.app-footer a, .app-footer-links a { color: var(--v3-deep); }

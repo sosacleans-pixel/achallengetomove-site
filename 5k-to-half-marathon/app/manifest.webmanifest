@@ -1,12 +1,12 @@
 {
-  "name": "5K to Half Marathon",
-  "short_name": "5K to Half",
+  "name": "13.1: 5K to Half Marathon",
+  "short_name": "13.1",
   "description": "A 16-week Beginner or 12-week Average half marathon plan.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#fff7e8",
-  "theme_color": "#1e1e1e",
+  "background_color": "#170B26",
+  "theme_color": "#170B26",
   "icons": [
     {
       "src": "./icons/icon-192.png",

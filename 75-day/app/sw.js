@@ -1,6 +1,6 @@
 self.FE_ICON = self.registration.scope + "icons/75-adaptive-192.png";
 importScripts("./js/fe/push-sw.js"); // Follow-Up Engine reminders (push). Harmless until a person turns them on.
-const CACHE = "seventy-five-v15-fe1";
+const CACHE = "seventy-five-v16-brand-v3-fe1";
 const ASSETS = [
   "./js/fe/adapter.js",
   "./js/fe/api.js",
@@ -22,6 +22,9 @@ const ASSETS = [
   "./",
   "./index.html",
   "./css/app.css",
+  "./css/brand-v3.css",
+  "./fonts/archivo-var-latin.woff2",
+  "./fonts/archivo-900-w125-latin.woff2",
   "./js/app.js",
   "./js/storage.js",
   "./js/dates.js",

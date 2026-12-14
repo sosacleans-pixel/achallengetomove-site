@@ -1,0 +1,63 @@
+/* 75 Adaptive and 75 All-In, brand v3. Loaded after app.css, so it only changes colors, fonts and the header.
+   75 All-In (default): "Bone and Black". 75 Adaptive: "Tide", switched by the mode-adaptive class on the page root.
+   Fonts are served from this site: Archivo (SIL Open Font License 1.1). Anton and Lato stay loaded through fonts.css because
+   the shareable completion card and the shared reminder card draw with them. */
+@font-face { font-family: "Archivo"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../fonts/archivo-var-latin.woff2") format("woff2"); }
+@font-face { font-family: "Archivo Expanded"; font-style: normal; font-weight: 900; font-display: swap; src: url("../fonts/archivo-900-w125-latin.woff2") format("woff2"); }
+
+:root {
+  --v3-bg: #ECE6DA; --v3-surface: #F7F3EC; --v3-ink: #0D0D0D; --v3-muted: #4F4A42;
+  --v3-accent: #C23B14; --v3-on-accent: #FFFFFF; --v3-deep: #9A2E0F; --v3-line: #D3CABA;
+  --v3-display: "Archivo Expanded", "Archivo", system-ui, sans-serif;
+  --v3-display-weight: 900;
+  --v3-display-case: uppercase;
+  --yellow: #C23B14;
+  --charcoal: #0D0D0D;
+  --rust: #9A2E0F;
+  --cream: #ECE6DA;
+  --paper: #F7F3EC;
+  --muted: #4F4A42;
+  --line: #D3CABA;
+}
+:root.mode-adaptive {
+  --v3-bg: #0B2422; --v3-surface: #123532; --v3-ink: #EAF7F2; --v3-muted: #9DBDB3;
+  --v3-accent: #8FE3C5; --v3-on-accent: #0B2422; --v3-deep: #1C6B5C; --v3-line: #24534D;
+  --v3-display: "Archivo", system-ui, sans-serif;
+  --v3-display-weight: 500;
+  --v3-display-case: none;
+  --yellow: #8FE3C5;
+  --charcoal: #EAF7F2;
+  --rust: #8FE3C5;
+  --cream: #0B2422;
+  --paper: #123532;
+  --muted: #9DBDB3;
+  --line: #24534D;
+}
+html, body { background: var(--v3-bg); }
+body { font-family: Archivo, system-ui, sans-serif; color: var(--v3-ink); }
+h1, h2, h3, .app-brand-title, .page-title, .mode-card h2 {
+  font-family: var(--v3-display); font-weight: var(--v3-display-weight); text-transform: var(--v3-display-case); letter-spacing: 0; line-height: 1.1;
+}
+.btn, .suggested-tag { font-family: Archivo, system-ui, sans-serif; }
+.app-header { background: var(--v3-bg); color: var(--v3-ink); border-bottom: 4px solid var(--v3-accent); }
+:root:not(.mode-adaptive) .app-header { background: #0D0D0D; color: #F7F3EC; }
+.app-brand img { width: 40px; height: 40px; border-radius: 9px; }
+.app-brand-title { font-size: 1rem; }
+.app-brand-sub { opacity: 1; letter-spacing: 0.02em; }
+.btn-primary { background: var(--v3-accent); color: var(--v3-on-accent); }
+.btn-secondary { color: var(--v3-ink); border-color: var(--v3-ink); }
+.card { background: var(--v3-surface); border-color: var(--v3-line); box-shadow: none; }
+.chip { background: var(--v3-surface); border-color: var(--v3-line); color: var(--v3-ink); }
+.chip:has(:checked) { background: var(--v3-accent); color: var(--v3-on-accent); border-color: var(--v3-accent); }
+.bottom-nav { background: var(--v3-surface); border-top-color: var(--v3-accent); }
+.bottom-nav a { color: var(--v3-muted); }
+.bottom-nav a.active { color: var(--v3-ink); }
+.task-tile { background: var(--v3-surface); border-color: var(--v3-line); }
+.mode-card { background: var(--v3-surface); border-color: var(--v3-line); }
+.mode-card.is-suggested { border-color: var(--v3-accent); }
+.suggested-tag { background: var(--v3-accent); color: var(--v3-on-accent); }
+.card a, .app-footer a, .app-footer-links a { color: var(--v3-ink); text-decoration-color: var(--v3-accent); }
+.field textarea, .field input, .field select { background: var(--v3-surface); color: var(--v3-ink); border-color: var(--v3-line); }
+:root.mode-adaptive .task-tile.done, :root.mode-adaptive .notice, :root.mode-adaptive .card-celebrate { background: #17413C; }
+:root.mode-adaptive .card-celebrate { border-color: var(--v3-accent); }
+:root.mode-adaptive .modal, :root.mode-adaptive .safety-sheet { background: #123532; color: var(--v3-ink); }
