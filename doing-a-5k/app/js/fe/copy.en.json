@@ -87,7 +87,7 @@
     "milestone_21": "A 21-day streak. That's a streak to be proud of.",
     "milestone_30": "A 30-day streak. What a run. Give yourself credit for every day you showed up.",
     "finisher_22_day": "You did it. All 22 days are done. You made a promise to yourself and you kept it. Proud of you. Coach Salim",
-    "finisher_foundations": "You finished Foundations. Every session counted. Be proud of that. Coach Salim",
+    "finisher_foundations": "You finished Foundational Strength. Every session counted. Be proud of that. Coach Salim",
     "save_earned": "You earned a streak save. It covers one missed day and keeps your streak going. You can hold up to 3.",
     "grace_used": "A grace day kept your streak going. Grace days left: {grace_left}. Safety days are separate.",
     "repair_task_card": "Repair Task: a short, easy session, about half a normal day. Finish it within 48 hours of the missed day to win back your streak. One Repair Task in any 7 days.",
@@ -175,7 +175,7 @@
       ]
     },
     "foundations": {
-      "title": "Foundations Repair Task",
+      "title": "Foundational Strength Repair Task",
       "total_minutes": "about 15",
       "intro": "A short, easy session, about half of a Week 1 workout. No equipment needed, in both weeks.",
       "warmup": [

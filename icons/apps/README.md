@@ -29,7 +29,7 @@ The site-wide brand mark (the yellow "A" medal at `/icons/logo.svg`, `/favicon.s
 | 10K | `10k/` | bars, `10K` | Level inside the 5K and 10K app |
 | 5K to Half Marathon | `5k-to-half-marathon/` | double ring, `13.1` | this repo: `5k-to-half-marathon/app/manifest.webmanifest` and `5k-to-half-marathon/app/icons/` |
 | 30-Day Whole Food Plan | `whole-food-plan/` | leaf, `30` | this repo: `whole-food-plan/app/manifest.webmanifest` and `whole-food-plan/app/icons/` |
-| Functional Foundations | `functional-foundations/` | four-step pyramid, `FF` | Free program on the coach site; icon is stored here for the family |
+| Foundational Strength | `functional-foundations/` | four-step pyramid, `FF` | Free program on the coach site; icon is stored here for the family |
 | 5K 2-Pack | `5k-2-pack/` | two stacked tiles with a 2, `5K` | Older bundle mark, not in the current catalog; left unchanged |
 
 Installed from the v2 concept set (Salim approved 1 December 2026).

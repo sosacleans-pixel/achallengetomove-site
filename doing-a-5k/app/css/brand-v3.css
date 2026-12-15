@@ -1,0 +1,85 @@
+/* 5K and 10K, brand v3 "Night Track". Loaded after app.css and ladder.css, so it only changes colors, fonts and the header mark.
+   Fonts are served from this site (no request to Google Fonts): Barlow and Barlow Condensed, SIL Open Font License 1.1. */
+@font-face { font-family: "Barlow Condensed"; font-style: italic; font-weight: 900; font-display: swap; src: url("../fonts/barlow-condensed-900-italic-latin.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/barlow-400-latin.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/barlow-600-latin.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/barlow-700-latin.woff2") format("woff2"); }
+
+:root {
+  --v3-bg: #060C22;
+  --v3-surface: #101B3D;
+  --v3-ink: #FFFFFF;
+  --v3-muted: #A9B6D9;
+  --v3-accent: #2F6BFF;
+  --v3-deep: #123AA8;
+  --v3-walk: #7FE7FF;
+  --v3-faster: #7FA3FF;
+  --v3-tenk: #C2B8FF;
+  --v3-line: #26376B;
+}
+html { background: var(--v3-bg); }
+body, body.app-root { font-family: Barlow, system-ui, sans-serif; background: var(--v3-bg); }
+h1, h2, h3, .app-title, .timer-phase, .section-mini, .stat-num, .ladder-theme .stat-num, .ladder-5k-time {
+  font-family: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  font-style: italic; font-weight: 900; text-transform: uppercase; letter-spacing: 0.01em;
+}
+.btn { font-family: Barlow, system-ui, sans-serif; font-weight: 700; }
+
+body.ladder-theme {
+  --ink: #060C22;
+  --on-ink: #FFFFFF;
+  --on-ink-muted: #A9B6D9;
+  --accent-on-ink: #7FA3FF;
+  --steel: linear-gradient(180deg, #2F6BFF 0%, #2559E3 100%);
+  --gunmetal: linear-gradient(180deg, #1B2A5A 0%, #101B3D 100%);
+  --chrome: linear-gradient(180deg, #E9F0FF 0%, #BCCBF2 100%);
+  --candy-red: linear-gradient(180deg, #2F6BFF 0%, #1F4FD0 100%);
+  --card-bg: linear-gradient(180deg, #101B3D 0%, #0B1431 100%);
+  --edge: #26376B;
+  --charcoal: #060C22;
+  --muted: #A9B6D9;
+  --paper: #101B3D;
+  --cream: #060C22;
+  --line: #1C2A55;
+  --rust: #7FA3FF;
+  --yellow: #7FA3FF;
+  background: var(--v3-bg);
+}
+body.ladder-theme .app-root, body.ladder-theme.app-root { background: var(--v3-bg); }
+.ladder-theme .card-celebrate { border-color: var(--v3-faster); background: linear-gradient(180deg, #14234D 0%, #0B1431 100%); }
+.ladder-theme .btn { border: 2px solid #3A4C86; }
+.ladder-theme .btn-primary { border-color: #7FA3FF; }
+.ladder-theme .btn-secondary { color: #7FA3FF; border-color: #5871B5; }
+.ladder-theme .ladder-buy, .ladder-theme .btn-start, .ladder-theme .ladder-finish { background: var(--candy-red); color: #FFFFFF; border-color: #7FA3FF; }
+.ladder-theme .btn[disabled], .ladder-theme .btn[aria-disabled="true"] { background: #17234A; color: #8E9CC4; border-color: #26376B; }
+.ladder-theme .progress-bar { background: #17234A; }
+.ladder-theme .progress-fill { background: linear-gradient(90deg, #123AA8, #2F6BFF 55%, #7FE7FF); }
+.ladder-theme .app-nav { background: #060C22; border-top: 3px solid #2F6BFF; }
+.ladder-theme .app-nav-btn { color: #A9B6D9; }
+.ladder-theme .app-nav-btn.is-active { color: #FFFFFF; background: rgba(47, 107, 255, 0.28); }
+.ladder-theme .chip { background: #101B3D; border-color: #3A4C86; }
+.ladder-theme .chip:has(:checked) { border-color: #7FA3FF; }
+.ladder-theme input[type="text"], .ladder-theme select { background: #0B1431; border-color: #3A4C86; }
+.ladder-theme .banner { background: #101B3D; }
+.ladder-theme .step-preview { color: #8E9CC4; }
+.ladder-theme .stat { border-color: var(--v3-line); }
+.ladder-theme .ladder-preview-note { background: rgba(47, 107, 255, 0.16); border-color: #7FA3FF; }
+.ladder-theme .plan-check { background: #101B3D; border-color: #3A4C86; color: #A9B6D9; }
+.ladder-theme .plan-item.is-done .plan-check { border-color: #7FA3FF; }
+.ladder-plan-item { border-bottom-color: #1C2A55; }
+.ladder-level.is-suggested { border-color: #7FA3FF; }
+
+/* The three levels each keep their own color, as in the icon: ice, blue, violet. */
+.ladder-level--walk-to-5k { border-left: 6px solid var(--v3-walk); }
+.ladder-level--5k-faster { border-left: 6px solid var(--v3-faster); }
+.ladder-level--10k { border-left: 6px solid var(--v3-tenk); }
+.ladder-level--walk-to-5k h2 { color: var(--v3-walk); }
+.ladder-level--5k-faster h2 { color: var(--v3-faster); }
+.ladder-level--10k h2 { color: var(--v3-tenk); }
+
+/* App mark above the title (the icon, decorative). */
+.app-header::before {
+  content: ""; display: block; width: 52px; height: 52px; margin: 0 auto 0.6rem;
+  background: url("../icons/icon.svg") center / contain no-repeat;
+}
+.app-eyebrow { color: #A9B6D9; font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 600; font-style: normal; letter-spacing: 0.2em; }

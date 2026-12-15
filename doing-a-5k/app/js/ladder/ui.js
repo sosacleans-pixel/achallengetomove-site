@@ -327,7 +327,7 @@ function renderLevels() {
       actions = `<a class="btn ${isS ? "btn-primary" : "btn-secondary"} btn-block" href="${href}">${esc(label)}</a>`;
     }
     return `
-      <div class="card ladder-level ${isS ? "is-suggested" : ""}">
+      <div class="card ladder-level ladder-level--${id} ${isS ? "is-suggested" : ""}">
         ${isS ? `<p class="ladder-tag">Suggested</p>` : ""}
         <h2>${esc(DN(id))}</h2>
         <p class="ladder-sub-left">Level ${l.level} · ${CORE_SESSIONS} core sessions</p>

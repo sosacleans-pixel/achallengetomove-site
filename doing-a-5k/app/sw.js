@@ -1,5 +1,5 @@
 importScripts("./js/fe/push-sw.js"); // Follow-Up Engine reminders (push). Harmless until a person turns them on.
-const CACHE = "doing-a-5k-v26-ladder-v7-fe1";
+const CACHE = "doing-a-5k-v27-brand-v3-fe1";
 const ASSETS = [
   "./js/fe/adapter.js",
   "./js/fe/api.js",
@@ -36,6 +36,11 @@ const ASSETS = [
   "./js/strength-timer.js",
   "./manifest.webmanifest",
   "./css/ladder.css",
+  "./css/brand-v3.css",
+  "./fonts/barlow-condensed-900-italic-latin.woff2",
+  "./fonts/barlow-400-latin.woff2",
+  "./fonts/barlow-600-latin.woff2",
+  "./fonts/barlow-700-latin.woff2",
   "./js/ladder/ui.js",
   "./js/ladder/engine.js",
   "./js/ladder/scheduler.js",

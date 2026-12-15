@@ -163,6 +163,9 @@ function syncBranding() {
   if (fav) fav.href = `./icons/${prefix}.svg`;
   if (apple) apple.href = `./icons/${prefix}-180.png`;
   if (ht) ht.textContent = title;
+  document.documentElement.classList.toggle("mode-adaptive", mode === "adaptive");
+  const tc = document.querySelector('meta[name="theme-color"]');
+  if (tc) tc.setAttribute("content", mode === "adaptive" ? "#0B2422" : "#0D0D0D");
 }
 
 function toast(msg) {

@@ -1,0 +1,73 @@
+/* 13.1 (5K to Half Marathon), brand v3 "Dusk". Loaded after app.css, so it only changes colors, fonts and the header mark.
+   Fonts are served from this site: Instrument Serif and Instrument Sans, SIL Open Font License 1.1.
+   Anton and Lato stay loaded through fonts.css because the shared reminder card (fe/) still uses them. */
+@font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; font-display: swap; src: url("../fonts/instrument-serif-400-italic-latin.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Serif"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/instrument-serif-400-latin.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/instrument-sans-var-latin.woff2") format("woff2"); }
+
+:root {
+  --v3-bg: #170B26;
+  --v3-surface: #28163C;
+  --v3-ink: #FFF4EC;
+  --v3-muted: #CDB8C9;
+  --v3-accent: #F4A07A;
+  --v3-on-accent: #170B26;
+  --v3-deep: #7A2F4E;
+  --v3-sun: #FFD2A8;
+  --v3-line: #4A2B63;
+  --yellow: #F4A07A;
+  --charcoal: #FFF4EC;
+  --rust: #FFD2A8;
+  --cream: #170B26;
+  --paper: #28163C;
+  --muted: #CDB8C9;
+  --line: #4A2B63;
+}
+html, body, body.app-root { background: var(--v3-bg); color: var(--v3-ink); font-family: "Instrument Sans", system-ui, sans-serif; }
+h1, h2, h3, .app-title, p.app-title, .timer-phase, .section-mini, .stat-num, .plan-week h2, .page-title {
+  font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
+  font-style: italic; font-weight: 400; text-transform: none; letter-spacing: 0;
+}
+h1, .app-title, p.app-title { font-size: 2.4rem; line-height: 1.05; }
+h2 { font-size: 1.7rem; line-height: 1.1; }
+.stat-num { font-size: 2.1rem; }
+.timer-phase { font-size: 1.7rem; }
+.section-mini { font-size: 1.3rem; }
+.app-eyebrow { color: var(--v3-muted); font-family: "Instrument Sans", system-ui, sans-serif; font-weight: 600; letter-spacing: 0.2em; }
+.btn { font-family: "Instrument Sans", system-ui, sans-serif; font-weight: 700; }
+.btn-primary, .btn-start, .btn-block.btn-primary { background: var(--v3-accent); color: var(--v3-on-accent); border-color: var(--v3-accent); }
+.btn-secondary, .btn-outline { background: transparent; color: var(--v3-accent); border-color: var(--v3-accent); }
+.btn[disabled] { background: #3A2252; color: #A892A6; border-color: #4A2B63; }
+.card, .field input, .field textarea, .field select { background: var(--v3-surface); color: var(--v3-ink); border-color: #5C3A78; }
+.card { box-shadow: none; }
+.card-celebrate { background: linear-gradient(180deg, #3A1F52 0%, #28163C 100%); border-color: var(--v3-sun); }
+.field input, .field textarea, .field select, .field input[type="number"] { background: #1F1030; }
+.chip { background: #1F1030; border-color: #5C3A78; color: var(--v3-ink); }
+.chip:has(:checked) { border-color: var(--v3-accent); background: #3A2252; }
+.banner { background: rgba(244, 160, 122, 0.14); border-color: var(--v3-accent); color: var(--v3-ink); }
+.app-nav { background: #170B26; border-top: 3px solid var(--v3-accent); }
+.app-nav-btn { color: var(--v3-muted); }
+.app-nav-btn.is-active { color: var(--v3-on-accent); background: var(--v3-accent); }
+.app-footer { background: linear-gradient(180deg, #28163C 0%, #170B26 100%); border-bottom-color: #4A2B63; color: var(--v3-muted); }
+.safety-note { background: rgba(255, 210, 168, 0.1); border-left-color: var(--v3-sun); color: var(--v3-ink); }
+.progress-bar { background: #3A2252; border-color: #5C3A78; }
+.progress-fill, .timer-card--strength .progress-fill--strength { background: linear-gradient(90deg, #7A2F4E, #F4A07A 70%, #FFD2A8); }
+.step-preview.is-current { background: rgba(244, 160, 122, 0.18); }
+.plan-check { background: #1F1030; border-color: #5C3A78; color: var(--v3-muted); }
+.plan-item.is-done .plan-check { background: var(--v3-accent); border-color: var(--v3-accent); color: var(--v3-on-accent); }
+.plan-item--strength, .today-card--strength, .plan-overview-card { background: var(--v3-surface); border-color: #5C3A78; }
+.strength-badge, .strength-badge--large { background: var(--v3-deep); color: var(--v3-ink); }
+.strength-exercise-btn { background: #1F1030; color: var(--v3-ink); border-color: #5C3A78; }
+.strength-exercise-btn.is-open { background: #3A2252; }
+.effort-table td, .effort-table th { border-color: #4A2B63; }
+.app-legal, .app-legal a, .link-button, .text-link { color: var(--v3-muted); }
+.text-link, .app-legal a { text-decoration-color: var(--v3-accent); }
+a { color: var(--v3-sun); }
+.skip { background: var(--v3-accent); color: var(--v3-on-accent); }
+
+/* App mark above the title (the icon, decorative). */
+.app-header::before {
+  content: ""; display: block; width: 52px; height: 52px; margin: 0 auto 0.6rem;
+  background: url("../icons/icon.svg") center / contain no-repeat;
+}
+input, textarea, select, .field input[type="email"], .field input[type="text"] { background: #1F1030; color: var(--v3-ink); border-color: #5C3A78; }
