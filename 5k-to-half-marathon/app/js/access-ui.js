@@ -37,9 +37,9 @@ export function runGate(env) {
       let isSent = sent;
       let msg = err;
       const render = () => `
-        <h1 class="page-title">${E("acc_signin_title")}</h1>
+        <h1 class="page-title">${E(intent && intent.route === "buy" ? "acc_signin_buy_title" : "acc_signin_title")}</h1>
         <form class="card" id="acc-signin" novalidate>
-          <p>${E(intent && intent.route === "paid" ? "acc_signin_paid" : "acc_signin_lead")}</p>
+          <p>${E(intent && intent.route === "paid" ? "acc_signin_paid" : intent && intent.route === "buy" ? "acc_signin_buy_lead" : "acc_signin_lead")}</p>
           ${notice ? `<p role="alert">${E(notice)}</p>` : ""}
           <label class="field"><span>${E("acc_email")}</span><input type="email" id="acc-email" name="email" autocomplete="email" inputmode="email" required></label>
           <button type="submit" class="btn btn-primary btn-block" id="acc-send">${E("acc_send_link")}</button>

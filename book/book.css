@@ -86,3 +86,13 @@
 /* Sharpen 2026-12: Open App as a button-style link, at least 44 px tall */
 .bk-open-app { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 1.4rem; border: 2px solid var(--paper); border-radius: 999px; color: var(--paper); font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.85rem; text-decoration: none; }
 .bk-open-app:hover, .bk-open-app:focus-visible { color: var(--yellow); border-color: var(--yellow); }
+
+/* UX batch 2026-12-21 (preview): on phones, show the title, intro and both buttons before the cover */
+@media (max-width: 819px) {
+  .bk-hero { padding: 1.5rem 0 2.5rem; }
+  .bk-hero-text { order: 1; width: 100%; }
+  .bk-cover { order: 2; width: min(50vw, 200px); }
+  .bk-hero-grid { gap: 1.75rem; }
+  .bk-title { font-size: clamp(2.4rem, 11vw, 3.4rem); margin-bottom: 0.9rem; }
+  .bk-subtitle { margin-top: 0.6rem; }
+}

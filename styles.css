@@ -2840,3 +2840,78 @@ section {
 .hx-hero2--calm .hx-hero2-link { font-weight: 700; color: var(--charcoal); text-decoration: underline; text-underline-offset: 3px; }
 .notify-note { margin-top: 0.75rem; font-size: 0.95rem; }
 .notify-note a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* UX batch 2026-12-21 (preview) */
+/* 4. Keep in-page anchors clear of the sticky header */
+#apps, #apps-heading, #about, #notify, #buy, #main, #try, section[id] {
+  scroll-margin-top: 92px;
+}
+
+/* 2. Compact price + CTA bar near the top of each app page */
+.product-top-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  margin: 0 0 1.75rem;
+  padding: 0.9rem 1.1rem;
+  background: var(--cream);
+  border: 2px solid var(--line);
+  border-left: 5px solid var(--yellow);
+  border-radius: 12px;
+}
+.product-top-cta-price {
+  margin: 0;
+  font-weight: 900;
+  font-size: 1.05rem;
+  color: var(--charcoal);
+}
+.product-top-cta .btn { margin: 0; }
+.buy-signin-note {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--muted);
+}
+.product-page-actions .buy-signin-note { margin: 0.25rem 0 0; }
+
+/* 7. Home cards: price line and even heights across rows */
+.hx-app-price {
+  font-weight: 900;
+  font-size: 1.05rem;
+  color: var(--paper);
+  margin-top: 0.15rem;
+}
+.hx-app-body { flex: 1 1 auto; align-self: stretch; }
+.hx-app-status { margin-top: auto; }
+@media (min-width: 640px) {
+  .hx-apps-grid { grid-auto-rows: 1fr; }
+  .hx-app { height: 100%; }
+}
+
+/* 5. Compact mobile header: logo on the first row, all four nav items on one second row */
+@media (max-width: 760px) {
+  .site-header { padding: 0.45rem 0 0.5rem; }
+  .site-header .wrap { row-gap: 0.25rem; }
+  .brand img.brand-lockup { height: 36px; }
+  .site-nav {
+    flex-wrap: nowrap;
+    gap: 0.1rem 0.2rem;
+  }
+  .site-nav .nav-link,
+  .site-nav .nav-cta {
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    padding: 0.45rem 0.4rem;
+  }
+  .site-nav .nav-cta { margin-left: 0.2rem; padding: 0.4rem 0.6rem; }
+}
+@media (max-width: 359px) {
+  .site-nav { gap: 0 0.1rem; }
+  .site-nav .nav-link,
+  .site-nav .nav-cta {
+    font-size: 0.64rem;
+    letter-spacing: 0.02em;
+    padding: 0.45rem 0.28rem;
+  }
+  .site-nav .nav-cta { margin-left: 0.1rem; padding: 0.38rem 0.45rem; }
+}

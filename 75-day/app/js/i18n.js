@@ -327,6 +327,8 @@ export const STR = {
   // Paid-access screens (used only when sales are on, see sales.js).
   acc_signin_title: { en: "Sign in", es: "Inicia sesión" },
   acc_signin_lead: { en: "Enter your email and we will send you a sign-in link. There is no password. We use your email only to find your purchase and to send you the link.", es: "Escribe tu correo electrónico y te enviaremos un enlace para iniciar sesión. No hay contraseña. Usamos tu correo solo para encontrar tu compra y enviarte el enlace." },
+  acc_signin_buy_title: { en: "Sign in to buy", es: "Inicia sesión para comprar" },
+  acc_signin_buy_lead: { en: "Enter your email and we will send you a sign-in link. Open that link to finish your one-time purchase. No password needed.", es: "Escribe tu correo electrónico y te enviaremos un enlace para iniciar sesión. Abre ese enlace para completar tu compra única. No necesitas contraseña." },
   acc_signin_paid: { en: "Payment received. Sign in with the email you used at checkout to open the app.", es: "Pago recibido. Inicia sesión con el correo que usaste al pagar para abrir la app." },
   acc_email: { en: "Email", es: "Correo electrónico" },
   acc_send_link: { en: "Send me the link", es: "Envíame el enlace" },
