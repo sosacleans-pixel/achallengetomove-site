@@ -19,7 +19,7 @@
   <meta name="twitter:title" content="A Challenge to Move | Fitness &amp; Wellness Challenge Apps">
   <meta name="twitter:description" content="Move better, eat better and feel better with app-guided challenges from Coach Salim Heyaime. Start with 7 minutes a day and level up from there.">
   <meta name="twitter:image" content="https://achallengetomove.com/img/og-card.png?v=2">
-  <meta name="theme-color" content="#0E0E0C">
+  <meta name="theme-color" content="#FFFFFF">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -36,7 +36,7 @@
         "@id": "https://achallengetomove.com/#organization",
         "name": "A Challenge to Move",
         "url": "https://achallengetomove.com/",
-        "logo": "https://achallengetomove.com/icons/logo.svg",
+        "logo": "https://achallengetomove.com/icons/direction-3-icon-light.svg",
         "parentOrganization": {
           "@type": "Organization",
           "name": "Coach Salim Heyaime LLC"
@@ -77,11 +77,9 @@
         "name": "A Challenge to Move: Your 22-Day Roadmap to Move Better and Feel Better",
         "description": "A 22-day roadmap to build the habit of movement in 7 minutes a day. Comes with a guided workout app, tracker and journal. By Coach Salim Heyaime.",
         "url": "https://achallengetomove.com/book/",
-        "bookFormat": "https://schema.org/Paperback",
-        "sameAs": "https://www.amazon.com/dp/B0HN22P5F4",
-        "offers": {
-          "@type": "Offer",
-          "url": "https://www.amazon.com/dp/B0HN22P5F4"
+        "author": {
+          "@type": "Person",
+          "name": "Salim Heyaime"
         }
       }
     ]
@@ -89,126 +87,154 @@
   </script>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Lato:wght@400;700;900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
   <link rel="stylesheet" href="/styles.css">
 </head>
-<body class="home-v2">
+<body class="home-v2 d3-site">
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="/">
-        <img class="brand-lockup" src="/icons/logo-lockup-on-light.svg" width="143" height="50" alt="A Challenge to Move" decoding="async">
+        <img class="brand-lockup" src="/icons/direction-3-lockup-light.svg" width="134" height="46" alt="A Challenge to Move" decoding="async">
       </a>
       <nav class="site-nav" aria-label="Primary">
         <a class="nav-link" href="/#apps">Programs</a>
         <a class="nav-link" href="/book/">Book</a>
-        <a class="nav-link" href="https://coachsalimheyaime.com/#programs" target="_blank" rel="noopener">Coaching</a>
-        <a class="nav-cta" href="/book/try/">Try Day 1 Free</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-  <div class="hx-landing" id="home-intro">
-    <div class="wrap hx-landing-grid">
-    <section class="hx-hero2 hx-hero2--calm" aria-labelledby="hero-heading">
-      <div class="hx-hero2-grid">
-        <div class="hx-hero2-copy">
-          <h1 id="hero-heading" class="hx-hero2-title"><span>Move better.</span> <span>Eat better.</span> <span class="hx-hl">Feel better.</span></h1>
-          <p class="hx-hero2-line">Guided apps, eating plans and a book that turn one small daily challenge into a habit you keep.</p>
-          <div class="hx-hero2-actions">
-            <a class="btn btn-primary btn-big" href="#apps">Find your challenge</a>
-            <a class="hx-hero2-link" href="https://app.coachsalimheyaime.com" target="_blank" rel="noopener">Have the book? Open your app</a>
-          </div>
+    <!-- HERO: Light-Background Idea 1 (Apps Carousel Hero) -->
+    <section class="d3-hero" id="home-intro" aria-labelledby="hero-heading">
+      <div class="wrap d3-hero-head">
+        <p class="d3-eyebrow">Guided challenge apps</p>
+        <h1 id="hero-heading" class="d3-hero-title">Move better. Eat better. <span class="d3-hero-accent">Feel better.</span></h1>
+        <p class="d3-hero-sub">Guided apps and eating plans that turn one small daily challenge into a habit you keep.</p>
+        <div class="d3-hero-actions">
+          <a class="d3-btn-coral" href="#apps">Explore the apps <span aria-hidden="true">&#8250;</span></a>
+          <a class="d3-link-quiet" href="/book/try/">Try Day 1 free</a>
         </div>
-        <a class="hx-hero2-book" href="/book/" aria-label="Get the book, A Challenge to Move">
-          <picture>
-            <source srcset="/img/book-cover.webp" type="image/webp">
-            <img src="/img/book-cover.jpg" width="625" height="1000" alt="A Challenge to Move book cover" decoding="async" fetchpriority="high">
-          </picture>
-        </a>
+      </div>
+
+      <!-- INTERACTIVE 6-APP CAROUSEL -->
+      <div class="d3-carousel" id="apps" data-d3-carousel data-initial-index="1" role="region" aria-roledescription="carousel" aria-label="Challenge apps">
+        <div class="d3-car-stage" data-d3-stage>
+          <article class="d3-car-card" data-d3-card data-offset="-1">
+            <div class="d3-car-top">
+              <img class="d3-car-icon" src="/icons/apps/22-day-7-minute-workout/icon.svg" width="72" height="72" alt="" decoding="async">
+              <span class="d3-car-price">Included with the book</span>
+            </div>
+            <h2 class="d3-car-name">22-Day / 7-Minute Workout</h2>
+            <p class="d3-car-desc">A guided 7-minute workout for each of 22 days.</p>
+            <a class="d3-car-cta" href="/book/">See this challenge <span aria-hidden="true">&#8250;</span></a>
+          </article>
+
+          <article class="d3-car-card is-active" data-d3-card data-offset="0" aria-current="true">
+            <div class="d3-car-top">
+              <img class="d3-car-icon" src="/icons/apps/doing-a-5k/icon.svg" width="72" height="72" alt="" decoding="async">
+              <span class="d3-car-price">$6.99 per level</span>
+            </div>
+            <h2 class="d3-car-name">5K and 10K plans</h2>
+            <p class="d3-car-desc">Walk to your first 5K, then run it faster or go the distance to 10K.</p>
+            <a class="d3-car-cta" href="/doing-a-5k/">See this challenge <span aria-hidden="true">&#8250;</span></a>
+          </article>
+
+          <article class="d3-car-card" data-d3-card data-offset="1">
+            <div class="d3-car-top">
+              <img class="d3-car-icon" src="/icons/apps/5k-to-half-marathon/icon.svg" width="72" height="72" alt="" decoding="async">
+              <span class="d3-car-price">$6.99</span>
+            </div>
+            <h2 class="d3-car-name">5K to Half Marathon</h2>
+            <p class="d3-car-desc">Build from 5K to 13.1 miles with structured runs, strength, and recovery.</p>
+            <a class="d3-car-cta" href="/5k-to-half-marathon/">See this challenge <span aria-hidden="true">&#8250;</span></a>
+          </article>
+
+          <article class="d3-car-card" data-d3-card data-offset="2">
+            <div class="d3-car-top">
+              <img class="d3-car-icon" src="/icons/apps/whole-food-plan/icon.svg" width="72" height="72" alt="" decoding="async">
+              <span class="d3-car-price">$9.99</span>
+            </div>
+            <h2 class="d3-car-name">30-Day Whole Food Plan</h2>
+            <p class="d3-car-desc">Reset how you eat in 30 days, one simple step at a time.</p>
+            <a class="d3-car-cta" href="/whole-food-plan/">See this challenge <span aria-hidden="true">&#8250;</span></a>
+          </article>
+
+          <article class="d3-car-card" data-d3-card data-offset="3" aria-hidden="true">
+            <div class="d3-car-top">
+              <img class="d3-car-icon" src="/icons/apps/75-adaptive/icon.svg" width="72" height="72" alt="" decoding="async">
+              <span class="d3-car-price">$11</span>
+            </div>
+            <h2 class="d3-car-name">75 Adaptive</h2>
+            <p class="d3-car-desc">Show up every day, your way.</p>
+            <a class="d3-car-cta" href="/75-adaptive/">See this challenge <span aria-hidden="true">&#8250;</span></a>
+          </article>
+
+          <article class="d3-car-card" data-d3-card data-offset="-2">
+            <div class="d3-car-top">
+              <img class="d3-car-icon" src="/icons/apps/75-all-in/icon.svg" width="72" height="72" alt="" decoding="async">
+              <span class="d3-car-price">$11</span>
+            </div>
+            <h2 class="d3-car-name">75 All-In</h2>
+            <p class="d3-car-desc">All in for 75 days, with one easy session every day.</p>
+            <a class="d3-car-cta" href="/75-all-in/">See this challenge <span aria-hidden="true">&#8250;</span></a>
+          </article>
+        </div>
+
+        <div class="d3-car-controls">
+          <button class="d3-car-arrow" type="button" data-d3-prev aria-label="Previous challenge">
+            <span aria-hidden="true">&#8249;</span>
+          </button>
+          <div class="d3-car-dots" role="group" aria-label="Choose a challenge">
+            <button class="d3-car-dot" type="button" data-d3-dot aria-label="Show 22-Day / 7-Minute Workout"></button>
+            <button class="d3-car-dot is-active" type="button" data-d3-dot aria-label="Show 5K and 10K plans" aria-current="true" aria-pressed="true"></button>
+            <button class="d3-car-dot" type="button" data-d3-dot aria-label="Show 5K to Half Marathon"></button>
+            <button class="d3-car-dot" type="button" data-d3-dot aria-label="Show 30-Day Whole Food Plan"></button>
+            <button class="d3-car-dot" type="button" data-d3-dot aria-label="Show 75 Adaptive"></button>
+            <button class="d3-car-dot" type="button" data-d3-dot aria-label="Show 75 All-In"></button>
+          </div>
+          <span class="d3-car-counter" data-d3-counter aria-live="polite">2 / 6</span>
+          <button class="d3-car-arrow" type="button" data-d3-next aria-label="Next challenge">
+            <span aria-hidden="true">&#8250;</span>
+          </button>
+        </div>
+        <p class="d3-car-hint">Swipe to see all 6 challenges</p>
       </div>
     </section>
 
-  <section class="hx-apps hx-apps--dark" id="apps" aria-labelledby="apps-heading">
-      <header class="hx-apps-head">
-        <h2 id="apps-heading">Apps and programs</h2>
-        <p>Pick a challenge, follow the day&rsquo;s plan, check it off, repeat.</p>
-      </header>
-      <div class="hx-apps-grid">
-          <a class="hx-app" href="/book/">
-            <img class="hx-app-icon" src="/icons/apps/22-day-7-minute-workout/icon.svg" width="64" height="64" alt="" decoding="async" loading="lazy">
-            <span class="hx-app-body">
-              <span class="hx-app-name">22-Day / 7-Minute Workout</span>
-              <span class="hx-app-tag">A guided 7-minute workout for each of 22 days. Comes with the book.</span>
-              <span class="hx-app-status hx-app-status--live">Included with the book</span>
-            </span>
-          </a>
-          <a class="hx-app" href="/doing-a-5k/">
-            <img class="hx-app-icon" src="/icons/apps/doing-a-5k/icon.svg" width="64" height="64" alt="" decoding="async" loading="lazy">
-            <span class="hx-app-body">
-              <span class="hx-app-name">5K and 10K plans</span>
-              <span class="hx-app-tag">Walk to your first 5K, then run it faster or go the distance to 10K.</span>
-              <span class="hx-app-price">$6.99 per level</span>
-              <span class="hx-app-status hx-app-status--live">Available now</span>
-            </span>
-          </a>
-          <a class="hx-app" href="/5k-to-half-marathon/">
-            <img class="hx-app-icon" src="/icons/apps/5k-to-half-marathon/icon.svg" width="64" height="64" alt="" decoding="async" loading="lazy">
-            <span class="hx-app-body">
-              <span class="hx-app-name">5K to Half Marathon</span>
-              <span class="hx-app-tag">Build from 5K to 13.1 miles with structured runs, strength, and recovery.</span>
-              <span class="hx-app-price">$6.99</span>
-              <span class="hx-app-status hx-app-status--live">Available now</span>
-            </span>
-          </a>
-          <a class="hx-app" href="/whole-food-plan/">
-            <img class="hx-app-icon" src="/icons/apps/whole-food-plan/icon.svg" width="64" height="64" alt="" decoding="async" loading="lazy">
-            <span class="hx-app-body">
-              <span class="hx-app-name">30-Day Whole Food Plan</span>
-              <span class="hx-app-tag">Reset how you eat in 30 days, one simple step at a time.</span>
-              <span class="hx-app-price">$9.99</span>
-              <span class="hx-app-status hx-app-status--live">Available now</span>
-            </span>
-          </a>
-          <a class="hx-app" href="/75-adaptive/">
-            <img class="hx-app-icon" src="/icons/apps/75-adaptive/icon.svg" width="64" height="64" alt="" decoding="async" loading="lazy">
-            <span class="hx-app-body">
-              <span class="hx-app-name">75 Adaptive</span>
-              <span class="hx-app-tag">Show up every day, your way.</span>
-              <span class="hx-app-price">$11</span>
-              <span class="hx-app-status hx-app-status--live">Available now</span>
-            </span>
-          </a>
-          <a class="hx-app" href="/75-all-in/">
-            <img class="hx-app-icon" src="/icons/apps/75-all-in/icon.svg" width="64" height="64" alt="" decoding="async" loading="lazy">
-            <span class="hx-app-body">
-              <span class="hx-app-name">75 All-In</span>
-              <span class="hx-app-tag">All in for 75 days, with one easy session every day.</span>
-              <span class="hx-app-price">$11</span>
-              <span class="hx-app-status hx-app-status--live">Available now</span>
-            </span>
-          </a>
+    <!-- BELOW THE FOLD: MIDNIGHT BOOK BAND -->
+    <section class="d3-book-band" id="book" aria-labelledby="book-heading">
+      <div class="wrap d3-book-grid">
+        <a class="d3-book-cover" href="/book/" aria-label="See the book, A Challenge to Move">
+          <picture>
+            <source srcset="/img/book-cover.webp" type="image/webp">
+            <img src="/img/book-cover.jpg" width="625" height="1000" alt="A Challenge to Move book cover" decoding="async" loading="lazy">
+          </picture>
+        </a>
+        <div class="d3-book-copy">
+          <p class="d3-book-eyebrow">The book</p>
+          <h2 id="book-heading" class="d3-book-title">A Challenge to Move: Your 22-Day Roadmap</h2>
+          <p class="d3-book-text">Build the habit of movement with just 7 minutes a day. The paperback comes with the guided 22-Day / 7-Minute Workout app.</p>
+          <div class="d3-book-actions">
+            <a class="d3-btn-outline-light" href="/book/">See the book</a>
+            <a class="d3-book-link" href="https://app.coachsalimheyaime.com" target="_blank" rel="noopener">Have the book? Open your app</a>
+          </div>
+        </div>
       </div>
-  </section>
-    </div>
-  </div>
+    </section>
 
-
-    <!-- COACHING -->
-    <section class="hx-coach" id="about" aria-labelledby="about-heading">
+    <!-- COACHING (kept in black per owner preference) -->
+    <section class="hx-coach d3-coach" id="about" aria-labelledby="about-heading">
       <div class="wrap hx-coach-inner">
         <div>
           <p class="hx-kicker hx-kicker--dark">Coaching</p>
           <h2 id="about-heading">Want a coach in your corner?</h2>
           <p>Coach Salim Heyaime has coached online clients around the world since 2017. He created <em>A Challenge to Move</em> to make wellness approachable: a few focused minutes a day, not hours at the gym. Ready for a plan built around you? Work with him 1:1.</p>
         </div>
-        <a class="btn btn-dark btn-big" href="https://coachsalimheyaime.com/#contact" target="_blank" rel="noopener">Request a free 15-minute intro call <span aria-hidden="true">&#8599;</span></a>
+        <a class="btn d3-btn-coral btn-big" href="https://coachsalimheyaime.com/#contact" target="_blank" rel="noopener">Request a free 15-minute intro call <span aria-hidden="true">&#8599;</span></a>
       </div>
     </section>
 
@@ -233,8 +259,7 @@
     <div class="wrap">
       <div class="hx-footer-grid">
         <div class="hx-footer-brand">
-          <img src="/icons/logo.svg" width="48" height="48" alt="" loading="lazy" decoding="async">
-          <p class="hx-footer-name">A Challenge to Move</p>
+          <img class="d3-footer-lockup" src="/icons/direction-3-lockup-light.svg" width="134" height="46" alt="A Challenge to Move" loading="lazy" decoding="async">
           <p>Move better. Eat better. Feel better.</p>
         </div>
         <nav class="hx-footer-col" aria-label="Programs">
@@ -263,7 +288,8 @@
       <p class="hx-footer-fine">&copy; 2026 Coach Salim Heyaime LLC</p>
     </div>
   </footer>
+  <script src="/js/hero-carousel.js?v=1" defer></script>
   <script src="/js/notify.js?v=2" defer></script>
-<script src="/js/external-links.js?v=2" defer></script>
+  <script src="/js/external-links.js?v=2" defer></script>
 </body>
 </html>

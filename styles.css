@@ -1,12 +1,15 @@
 :root {
-  --yellow: #FFCA10;
-  --charcoal: #0E0E0C;
-  --rust: #1C6924;
-  --cream: #F4F1EA;
-  --paper: #FBFAF6;
-  --muted: #4A4943;
-  --line: #DDD7C9;
-  --max: 1100px;
+  --yellow: #FF7A45;
+  --coral-soft: #FF9E75;
+  --charcoal: #0F1B33;
+  --rust: #1E3F8F;
+  --cream: #F5F7FB;
+  --paper: #FFFFFF;
+  --tint: #E8EDF7;
+  --muted: #4A5670;
+  --hint: #5B6780;
+  --line: #DCE3F0;
+  --max: 1120px;
 }
 
 *,
@@ -21,7 +24,7 @@ html {
 
 body {
   margin: 0;
-  font-family: Lato, system-ui, sans-serif;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
   font-size: 1.0625rem;
   line-height: 1.65;
   color: var(--charcoal);
@@ -38,7 +41,7 @@ img {
 h1,
 h2,
 h3 {
-  font-family: Anton, Impact, "Arial Narrow", sans-serif;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.02em;
@@ -117,7 +120,7 @@ a {
 }
 
 .brand-name {
-  font-family: Anton, Impact, sans-serif;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   font-size: 1.15rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -239,7 +242,7 @@ a {
 }
 
 .hub-strip-title {
-  font-family: Anton, Impact, sans-serif;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   font-size: clamp(1.35rem, 4vw, 1.75rem);
   text-transform: uppercase;
   text-align: center;
@@ -287,7 +290,7 @@ a.hub-tile:focus-visible {
 }
 
 .hub-tile-label {
-  font-family: Anton, Impact, sans-serif;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   font-size: 1.15rem;
   text-transform: uppercase;
   letter-spacing: 0.03em;
@@ -483,7 +486,7 @@ section {
 }
 
 .product-price {
-  font-family: Anton, Impact, sans-serif;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   font-size: 1.5rem;
   margin: 0 0 0.35rem;
   line-height: 1;
@@ -659,7 +662,7 @@ section {
 }
 
 .program-price {
-  font-family: Anton, Impact, sans-serif;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   font-size: 1.75rem;
   color: var(--charcoal);
   margin: 0 0 0.35rem;
@@ -776,7 +779,7 @@ section {
 }
 
 .book-promo-title {
-  font-family: Lato, system-ui, sans-serif;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
   font-size: 1.15rem;
   font-weight: 700;
   text-transform: none;
@@ -834,7 +837,7 @@ section {
 }
 
 .program-price-pill {
-  font-family: Anton, Impact, sans-serif;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   font-size: 1.1rem;
   line-height: 1;
   color: var(--charcoal);
@@ -926,7 +929,7 @@ section {
 }
 
 .program-pair-title {
-  font-family: Anton, Impact, sans-serif;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   font-size: clamp(1.5rem, 4.5vw, 2rem);
   text-transform: uppercase;
   margin: 0 0 0.35rem;
@@ -1088,7 +1091,7 @@ section {
 }
 
 .step-num {
-  font-family: Anton, Impact, sans-serif;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   font-size: 2.5rem;
   color: var(--yellow);
   line-height: 1;
@@ -1808,7 +1811,7 @@ section {
 }
 
 .hx-pillar-name {
-  font-family: Anton, Impact, sans-serif;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   font-size: 1.9rem;
   text-transform: uppercase;
   line-height: 1.05;
@@ -1836,7 +1839,7 @@ section {
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.25rem 0.9rem;
-  font-family: Anton, Impact, sans-serif;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   font-size: clamp(1rem, 2.4vw, 1.35rem);
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -1979,7 +1982,7 @@ section {
 
 .hx-card-price {
   margin: 0.6rem 0 0;
-  font-family: Anton, Impact, sans-serif;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   font-size: 1.5rem;
   text-transform: uppercase;
   letter-spacing: 0.02em;
@@ -2309,7 +2312,7 @@ section {
   border-radius: 50%;
   background: var(--yellow);
   border: 3px solid var(--charcoal);
-  font-family: Anton, Impact, sans-serif;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   font-size: 1.4rem;
 }
 
@@ -2382,7 +2385,7 @@ section {
 }
 
 .hx-footer-name {
-  font-family: Anton, Impact, sans-serif;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   font-size: 1.4rem;
   text-transform: uppercase;
   color: var(--yellow);
@@ -2703,7 +2706,7 @@ section {
 }
 
 .hx-app-name {
-  font-family: Anton, Impact, sans-serif;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   font-size: 1.3rem;
   line-height: 1.1;
   letter-spacing: 0.02em;
@@ -3024,120 +3027,811 @@ body,
   background: #ffffff !important;
 }
 
-/* Book and apps hero landing on the home page */
-.hx-landing {
-  background: #ffffff;
-  border-bottom: 1px solid var(--line);
+
+/* ==========================================================================
+   Direction 3 — Modern Movement App (Light-Background Idea 1 + Midnight Book Band)
+   WCAG AA/AAA verified palette:
+   Canvas: #FFFFFF / Cloud #F5F7FB | Midnight Ink: #0F1B33 | Cobalt: #1E3F8F
+   Sunrise Coral: #FF7A45 (fill only with #0F1B33 text; never coral text on white)
+   Surface Tint: #E8EDF7 | Secondary Copy: #4A5670 | Muted Hints: #5B6780
+   ========================================================================== */
+
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  color: #0F1B33;
+  background: #FFFFFF;
 }
-.hx-landing-grid {
-  display: grid;
-  gap: 2rem;
-  padding-top: 2.5rem;
-  padding-bottom: 3rem;
+
+h1,
+h2,
+h3 {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-weight: 800;
+  text-transform: none;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  color: #0F1B33;
 }
-.hx-landing .hx-hero2 {
-  background: transparent;
+
+/* Header */
+.site-header {
+  background: #FFFFFF;
+  color: #0F1B33;
+  border-bottom: 1px solid #E4E9F2;
+  padding: 0.75rem 0;
 }
-.hx-landing .hx-hero2-grid {
-  padding-top: 0;
-  padding-bottom: 0;
-  min-height: 0;
-  gap: 1.75rem;
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 1200px;
 }
-.hx-landing .hx-hero2-book img {
-  border: 1px solid rgba(14, 14, 12, 0.08);
-  box-shadow: 0 18px 36px rgba(14, 14, 12, 0.2), 0 2px 6px rgba(14, 14, 12, 0.1);
+.site-header .brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
 }
-.hx-landing .hx-hero2 .btn-primary {
-  border-color: var(--charcoal);
+.site-header .brand-lockup {
+  height: 40px;
+  width: auto;
+  display: block;
 }
-.hx-landing .hx-apps--dark {
-  border-top: 0;
-  background: #ffffff;
-  border: 2px solid var(--charcoal);
-  border-top: 8px solid var(--yellow);
+.site-header .site-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.site-header .nav-link {
+  font-family: "Inter", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-transform: none;
+  letter-spacing: 0;
+  color: #0F1B33;
+  text-decoration: none;
+  padding: 0.35rem 0.25rem;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.site-header .nav-link:hover,
+.site-header .nav-link:focus-visible {
+  color: #1E3F8F;
+  border-bottom-color: #1E3F8F;
+}
+
+/* Buttons sitewide */
+.btn,
+.btn-primary {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  border-radius: 12px;
+}
+.btn-primary {
+  background: #FF7A45;
+  color: #0F1B33;
+  border: 2px solid #FF7A45;
+}
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background: #FF8B5C;
+  border-color: #FF8B5C;
+  color: #0F1B33;
+}
+
+/* Hero — Light-Background Idea 1 (Apps Carousel Hero) */
+.d3-hero {
+  position: relative;
+  background:
+    radial-gradient(64% 48% at 50% 0%, rgba(30, 63, 143, 0.08) 0%, rgba(245, 247, 251, 0) 70%),
+    linear-gradient(180deg, #FFFFFF 0%, #F5F7FB 100%);
+  padding: 2.75rem 0 2.5rem;
+  overflow: hidden;
+}
+
+.d3-hero-head {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.d3-eyebrow {
+  display: inline-block;
+  margin: 0 0 1rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: #E8EDF7;
+  color: #1E3F8F;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.d3-hero-title {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.15rem, 4.6vw, 3.35rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: #0F1B33;
+  margin: 0 0 0.85rem;
+  text-wrap: balance;
+}
+
+.d3-hero-accent {
+  color: #1E3F8F;
+}
+
+.d3-hero-sub {
+  margin: 0 auto 1.5rem;
+  max-width: 34rem;
+  font-size: clamp(0.98rem, 1.5vw, 1.08rem);
+  line-height: 1.55;
+  color: #4A5670;
+}
+
+.d3-hero-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem 1.4rem;
+  margin-bottom: 1.75rem;
+}
+
+.d3-btn-coral {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.82rem 1.45rem;
+  border-radius: 12px;
+  background: #FF7A45;
+  color: #0F1B33;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.98rem;
+  text-decoration: none;
+  border: 2px solid #FF7A45;
+  box-shadow: 0 6px 18px rgba(255, 122, 69, 0.25);
+  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.d3-btn-coral:hover,
+.d3-btn-coral:focus-visible {
+  background: #FF8C5E;
+  border-color: #FF8C5E;
+  color: #0F1B33;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(255, 122, 69, 0.32);
+}
+
+.d3-link-quiet {
+  font-family: "Inter", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #1E3F8F;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+
+.d3-link-quiet:hover,
+.d3-link-quiet:focus-visible {
+  color: #0F1B33;
+}
+
+/* Interactive 6-App Carousel */
+.d3-carousel {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  overflow: hidden;
+  padding-top: 0.5rem;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.d3-car-stage {
+  position: relative;
+  height: 318px;
+  width: 100%;
+  touch-action: pan-y;
+}
+
+.d3-car-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 274px;
+  min-height: 278px;
+  padding: 1.25rem;
   border-radius: 20px;
-  padding: 1.5rem 1.25rem 1.25rem;
-  box-shadow: 0 14px 34px rgba(14, 14, 12, 0.1);
+  background: #FFFFFF;
+  border: 1.5px solid #E2E8F4;
+  box-shadow: 0 8px 24px rgba(15, 27, 51, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  cursor: pointer;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+  will-change: transform, opacity;
 }
-.hx-landing .hx-apps-head {
-  margin-bottom: 1rem;
+
+.d3-car-card[data-offset="0"] {
+  transform: translate(-50%, -50%) scale(1);
+  z-index: 5;
+  opacity: 1;
+  width: 292px;
+  min-height: 298px;
+  border: 2px solid #FF7A45;
+  box-shadow: 0 18px 40px rgba(15, 27, 51, 0.12), 0 0 0 4px rgba(255, 122, 69, 0.09);
+  cursor: default;
 }
-.hx-landing .hx-apps-head h2 {
-  font-size: clamp(1.8rem, 3vw, 2.4rem);
+
+.d3-car-card[data-offset="-1"] {
+  transform: translate(calc(-50% - 306px), -50%) scale(0.92);
+  z-index: 4;
+  opacity: 0.92;
 }
-.hx-landing .hx-apps-grid {
-  gap: 0.75rem;
+
+.d3-car-card[data-offset="1"] {
+  transform: translate(calc(-50% + 306px), -50%) scale(0.92);
+  z-index: 4;
+  opacity: 0.92;
 }
-.hx-landing .hx-app {
-  padding: 0.85rem;
-  border-radius: 14px;
-  background: #ffffff;
-  border: 1px solid #D9D3C4;
-  box-shadow: 0 1px 2px rgba(14, 14, 12, 0.05);
+
+.d3-car-card[data-offset="-2"] {
+  transform: translate(calc(-50% - 582px), -50%) scale(0.86);
+  z-index: 3;
+  opacity: 0.72;
 }
-.hx-landing .hx-app-icon {
-  width: 52px;
-  height: 52px;
-  border-radius: 13px;
+
+.d3-car-card[data-offset="2"] {
+  transform: translate(calc(-50% + 582px), -50%) scale(0.86);
+  z-index: 3;
+  opacity: 0.72;
 }
-.hx-landing .hx-app-name {
+
+.d3-car-card[data-offset="3"],
+.d3-car-card[data-offset="-3"] {
+  transform: translate(-50%, -50%) scale(0.75);
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.d3-car-card:not(.is-active):hover {
+  border-color: #B8C7E4;
+  box-shadow: 0 12px 28px rgba(15, 27, 51, 0.1);
+}
+
+.d3-car-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.d3-car-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 16px;
+  flex-shrink: 0;
+  box-shadow: 0 6px 14px rgba(15, 27, 51, 0.14);
+}
+
+.d3-car-card.is-active .d3-car-icon {
+  width: 78px;
+  height: 78px;
+  border-radius: 18px;
+}
+
+.d3-car-price {
+  display: inline-block;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  background: #E8EDF7;
+  color: #1E3F8F;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: right;
+  max-width: 155px;
+}
+
+.d3-car-card.is-active .d3-car-price {
+  background: #FF7A45;
+  color: #0F1B33;
+}
+
+.d3-car-name {
+  margin: 0.35rem 0 0;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
   font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #0F1B33;
 }
 
-@media (min-width: 1000px) {
-  .hx-landing .wrap,
-  .hx-landing-grid.wrap {
-    max-width: 1240px;
+.d3-car-card.is-active .d3-car-name {
+  font-size: 1.24rem;
+}
+
+.d3-car-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.48;
+  color: #4A5670;
+  flex: 1 1 auto;
+}
+
+.d3-car-cta {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  margin-top: 0.5rem;
+  padding: 0.68rem 1rem;
+  border-radius: 10px;
+  background: #FF7A45;
+  color: #0F1B33;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.d3-car-card.is-active .d3-car-cta {
+  display: inline-flex;
+}
+
+.d3-car-cta:hover,
+.d3-car-cta:focus-visible {
+  background: #FF8C5E;
+  color: #0F1B33;
+}
+
+/* Carousel Controls */
+.d3-car-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-top: 1.1rem;
+}
+
+.d3-car-arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1.5px solid #D2DCEB;
+  background: #FFFFFF;
+  color: #0F1B33;
+  font-size: 1.25rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.d3-car-arrow:hover,
+.d3-car-arrow:focus-visible {
+  border-color: #1E3F8F;
+  background: #E8EDF7;
+  color: #1E3F8F;
+}
+
+.d3-car-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.d3-car-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #C4CFE2;
+  cursor: pointer;
+  transition: width 0.2s ease, background 0.2s ease;
+}
+
+.d3-car-dot.is-active {
+  width: 24px;
+  background: #FF7A45;
+}
+
+.d3-car-dot:focus-visible {
+  outline: 2px solid #1E3F8F;
+  outline-offset: 2px;
+}
+
+.d3-car-counter {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #5B6780;
+  min-width: 2.4rem;
+  text-align: center;
+}
+
+.d3-car-hint {
+  display: none;
+  margin: 0.55rem 0 0;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #5B6780;
+}
+
+/* Below the Fold — Midnight Book Band */
+.d3-book-band {
+  background: #0F1B33;
+  color: #F5F7FB;
+  padding: 3.5rem 0;
+}
+
+.d3-book-grid {
+  max-width: 960px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 2.75rem;
+}
+
+.d3-book-cover {
+  position: relative;
+  display: block;
+  width: 178px;
+  flex-shrink: 0;
+}
+
+.d3-book-cover::before {
+  content: "";
+  position: absolute;
+  inset: -26px;
+  background: radial-gradient(circle, rgba(30, 63, 143, 0.55) 0%, rgba(15, 27, 51, 0) 70%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.d3-book-cover img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  border-radius: 6px;
+  transform: rotate(-2deg);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease;
+}
+
+.d3-book-cover:hover img {
+  transform: rotate(0deg) translateY(-2px);
+}
+
+.d3-book-eyebrow {
+  margin: 0 0 0.55rem;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #FF9E75;
+}
+
+.d3-book-title {
+  margin: 0 0 0.85rem;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+}
+
+.d3-book-text {
+  margin: 0 0 1.4rem;
+  max-width: 34rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #C9D3EA;
+}
+
+.d3-book-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.4rem;
+}
+
+.d3-btn-outline-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.72rem 1.35rem;
+  border-radius: 10px;
+  border: 1.5px solid rgba(245, 247, 251, 0.55);
+  color: #FFFFFF;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.94rem;
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.d3-btn-outline-light:hover,
+.d3-btn-outline-light:focus-visible {
+  background: rgba(245, 247, 251, 0.12);
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+}
+
+.d3-book-link {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: #C9D3EA;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.d3-book-link:hover,
+.d3-book-link:focus-visible {
+  color: #FFFFFF;
+}
+
+/* Coaching Band — Kept in black per owner preference, with Direction 3 Coral CTA */
+.hx-coach.d3-coach {
+  background: #0B0E14;
+  color: #F5F7FB;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.hx-coach.d3-coach h2 {
+  color: #FFFFFF;
+}
+.hx-coach.d3-coach p {
+  color: #C9D3EA;
+}
+.hx-coach.d3-coach .hx-kicker--dark {
+  color: #FF9E75;
+}
+.hx-coach.d3-coach .d3-btn-coral {
+  background: #FF7A45;
+  color: #0F1B33;
+  border-color: #FF7A45;
+  white-space: nowrap;
+}
+.hx-coach.d3-coach .d3-btn-coral:hover,
+.hx-coach.d3-coach .d3-btn-coral:focus-visible {
+  background: #FF8C5E;
+  border-color: #FF8C5E;
+  color: #0F1B33;
+}
+
+/* Notify Band */
+.hx-notify {
+  background: #F5F7FB !important;
+  border-top: 1px solid #E4E9F2;
+}
+.hx-notify h2 {
+  color: #0F1B33;
+}
+.hx-notify p {
+  color: #4A5670;
+}
+.hx-notify .notify-form input {
+  background: #FFFFFF;
+  border: 1.5px solid #C8D3E6;
+  border-radius: 10px;
+  color: #0F1B33;
+}
+.hx-notify .notify-note a {
+  color: #1E3F8F;
+}
+
+/* Footer */
+.footer {
+  background: #FFFFFF;
+  color: #0F1B33;
+  border-top: 1px solid #E4E9F2;
+}
+.d3-footer-lockup {
+  height: 38px;
+  width: auto;
+  margin-bottom: 0.65rem;
+}
+.hx-footer-head {
+  color: #1E3F8F;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-weight: 800;
+}
+.hx-footer-col a {
+  color: #0F1B33;
+}
+.hx-footer-col a:hover,
+.hx-footer-col a:focus-visible {
+  color: #1E3F8F;
+}
+.hx-footer-fine {
+  color: #4A5670;
+}
+.hx-footer-fine a {
+  color: #1E3F8F;
+}
+
+/* Subpage readability polish for Direction 3 tokens */
+.product-hero,
+.page-hero {
+  background: #F5F7FB;
+  color: #0F1B33;
+}
+.product-kicker,
+.kicker {
+  color: #1E3F8F;
+}
+.product-page-price {
+  border-color: #DCE3F0;
+  color: #0F1B33;
+}
+.btn-dark {
+  background: #0F1B33;
+  color: #FFFFFF;
+  border-color: #0F1B33;
+}
+.btn-dark:hover,
+.btn-dark:focus-visible {
+  background: #1E3F8F;
+  border-color: #1E3F8F;
+  color: #FFFFFF;
+}
+
+/* Mobile Responsive */
+@media (max-width: 760px) {
+  .d3-hero {
+    padding: 1.85rem 0 2rem;
   }
-  .hx-landing-grid {
-    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
-    gap: 2.5rem;
-    align-items: center;
-    padding-top: 2.75rem;
-    padding-bottom: 3rem;
+  .d3-hero-actions {
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 1.35rem;
   }
-  .hx-landing .hx-hero2-grid {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: start;
-    gap: 1.5rem;
+  .d3-btn-coral {
+    width: 100%;
+    max-width: 260px;
   }
-  .hx-landing .hx-hero2-title {
-    font-size: clamp(3rem, 4.6vw, 4.2rem);
+  .d3-car-stage {
+    height: 312px;
   }
-  .hx-landing .hx-hero2-book {
-    width: 176px;
-    justify-self: start;
+  .d3-car-card {
+    width: 242px;
+    min-height: 274px;
+    padding: 1.1rem;
   }
-  .hx-landing .hx-apps-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .d3-car-card[data-offset="0"] {
+    width: min(264px, calc(100vw - 68px));
+    min-height: 292px;
+  }
+  .d3-car-card[data-offset="-1"] {
+    transform: translate(calc(-50% - min(264px, calc(100vw - 68px)) - 14px), -50%) scale(0.92);
+    opacity: 0.85;
+  }
+  .d3-car-card[data-offset="1"] {
+    transform: translate(calc(-50% + min(264px, calc(100vw - 68px)) + 14px), -50%) scale(0.92);
+    opacity: 0.85;
+  }
+  .d3-car-card[data-offset="-2"],
+  .d3-car-card[data-offset="2"] {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .d3-car-hint {
+    display: block;
+  }
+  .d3-book-band {
+    padding: 2.75rem 0;
+  }
+  .d3-book-grid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: 1.65rem;
+  }
+  .d3-book-cover {
+    width: 156px;
+  }
+  .d3-book-cover img {
+    transform: none;
+  }
+  .d3-book-actions {
+    flex-direction: column;
+    justify-content: center;
+  }
+  .hx-coach.d3-coach .d3-btn-coral {
+    white-space: normal;
+    text-align: center;
   }
 }
 
-@media (max-width: 999px) {
-  .hx-landing-grid {
-    padding-top: 1.75rem;
-    padding-bottom: 2.25rem;
-    gap: 1.75rem;
+@media (max-width: 360px) {
+  .site-header .brand-lockup {
+    height: 34px;
   }
-  .hx-landing .hx-hero2-grid {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 1.25rem;
+  .site-header .site-nav {
+    gap: 1rem;
   }
-  .hx-landing .hx-hero2-book {
-    width: min(150px, 36vw);
-  }
-  .hx-landing .hx-hero2-title {
-    font-size: clamp(2.3rem, 9vw, 3.4rem);
+  .d3-car-card[data-offset="0"] {
+    width: calc(100vw - 36px);
   }
 }
-@media (max-width: 520px) {
-  .hx-landing .hx-hero2-grid {
-    grid-template-columns: minmax(0, 1fr);
+
+/* Direction 3 polish pass: single-line desktop hero title, side-card h2 specificity, single-bar mobile header */
+.site-header .wrap {
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+.d3-hero-head {
+  max-width: 980px;
+}
+.d3-hero .d3-car-card .d3-car-name,
+body.home-v2 .d3-hero .d3-car-card h2.d3-car-name {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 1.08rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin: 0.35rem 0 0;
+  color: #0F1B33;
+}
+.d3-hero .d3-car-card.is-active .d3-car-name,
+body.home-v2 .d3-hero .d3-car-card.is-active h2.d3-car-name {
+  font-size: 1.22rem;
+}
+
+/* Ensure crisp single-bar mobile header with logo left, nav right */
+@media (max-width: 760px) {
+  .site-header .wrap {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 0.75rem !important;
   }
-  .hx-landing .hx-hero2-book {
-    width: min(170px, 46vw);
-    justify-self: center;
+  .site-header .brand {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    margin: 0 !important;
+  }
+  .site-header .brand-lockup {
+    height: 36px !important;
+    width: auto !important;
+    display: block !important;
+  }
+  .site-header .site-nav {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    margin: 0 !important;
+    justify-content: flex-end !important;
+    gap: 1rem !important;
   }
 }
