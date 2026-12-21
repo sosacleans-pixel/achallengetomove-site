@@ -96,3 +96,64 @@
   .bk-title { font-size: clamp(2.4rem, 11vw, 3.4rem); margin-bottom: 0.9rem; }
   .bk-subtitle { margin-top: 0.6rem; }
 }
+
+/* White background 2026-12-21 (preview): dark book bands become white with dark ink text */
+.bk-app,
+.bk-final {
+  background: #ffffff;
+  color: var(--charcoal);
+  border-top: 1px solid var(--line);
+}
+.bk-app .bk-eyebrow--light {
+  color: var(--rust);
+}
+.bk-app .bk-y {
+  color: var(--charcoal);
+  background: linear-gradient(var(--yellow), var(--yellow)) left bottom / 100% 6px no-repeat;
+}
+.bk-app-lede {
+  color: var(--muted);
+}
+.bk-feats li {
+  background: #ffffff;
+  border: 1px solid #E3DED2;
+  box-shadow: 0 1px 2px rgba(14, 14, 12, 0.05), 0 6px 18px rgba(14, 14, 12, 0.06);
+}
+.bk-feats b {
+  color: var(--charcoal);
+}
+.bk-feats span {
+  color: var(--muted);
+}
+.bk-btn-yellow {
+  border-color: var(--charcoal);
+}
+.bk-btn-yellow:hover,
+.bk-final .bk-buy:hover {
+  box-shadow: 0 6px 0 var(--charcoal);
+}
+.bk-open-app {
+  border-color: var(--charcoal);
+  color: var(--charcoal);
+}
+.bk-open-app:hover,
+.bk-open-app:focus-visible {
+  color: var(--rust);
+  border-color: var(--rust);
+}
+.bk-app .bk-btn-yellow:focus-visible,
+.bk-app a:focus-visible {
+  outline-color: var(--rust);
+}
+.bk-final p {
+  color: var(--muted);
+}
+
+/* White background 2026-12-21 (preview): cream and paper book sections become clean white */
+.bk-hero,
+.bk-glance,
+.bk-try,
+.bk-about,
+.bk-author {
+  background: #ffffff;
+}

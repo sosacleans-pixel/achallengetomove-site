@@ -2915,3 +2915,229 @@ section {
   }
   .site-nav .nav-cta { margin-left: 0.1rem; padding: 0.38rem 0.45rem; }
 }
+
+/* White background 2026-12-21 (preview): black and dark bands become white with dark ink text.
+   Exception (Salim, 2026-12-21): the home coaching band "Want a coach in your corner?" stays dark, so no .hx-coach overrides here. */
+.site-header {
+  background: rgba(255, 255, 255, 0.97);
+  border-bottom: 1px solid var(--line);
+}
+.site-header .nav-link {
+  color: var(--charcoal);
+}
+.site-header .nav-link:hover,
+.site-header .nav-link:focus-visible {
+  color: var(--rust);
+}
+.site-header .nav-link--current {
+  color: var(--charcoal);
+  text-decoration: underline;
+}
+.site-header .nav-cta {
+  border: 2px solid var(--charcoal);
+}
+.site-header .nav-cta:hover,
+.site-header .nav-cta:focus-visible {
+  background: var(--charcoal);
+  border-color: var(--charcoal);
+  color: var(--yellow);
+}
+
+.hx-apps--dark {
+  background: #ffffff;
+  color: var(--charcoal);
+  border-top: 1px solid var(--line);
+}
+.hx-apps--dark .hx-apps-head p {
+  color: var(--muted);
+}
+.hx-apps--dark .hx-app {
+  background: #ffffff;
+  border: 1px solid #E3DED2;
+  color: var(--charcoal);
+  box-shadow: 0 1px 2px rgba(14, 14, 12, 0.05), 0 6px 18px rgba(14, 14, 12, 0.06);
+}
+.hx-apps--dark .hx-app:hover,
+.hx-apps--dark .hx-app:focus-visible {
+  border-color: var(--charcoal);
+  box-shadow: 0 2px 4px rgba(14, 14, 12, 0.06), 0 10px 24px rgba(14, 14, 12, 0.1);
+}
+.hx-apps--dark .hx-app-tag,
+.hx-apps--dark .hx-app-status--soon {
+  color: var(--muted);
+}
+.hx-app-price {
+  color: var(--charcoal);
+}
+
+.footer {
+  background: #ffffff;
+  color: var(--charcoal);
+  border-top: 1px solid var(--line);
+}
+.footer a {
+  color: var(--charcoal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.footer a:hover,
+.footer a:focus-visible {
+  color: var(--rust);
+}
+.hx-footer-name,
+.hx-footer-head {
+  color: var(--charcoal);
+}
+.hx-footer-head {
+  color: var(--rust);
+}
+.hx-footer-col a {
+  color: var(--charcoal);
+  text-decoration: none;
+}
+.hx-footer-col a:hover,
+.hx-footer-col a:focus-visible {
+  color: var(--rust);
+  text-decoration: underline;
+}
+.hx-footer-fine {
+  color: var(--muted);
+}
+.hx-footer-fine a {
+  color: var(--charcoal);
+}
+
+/* White background 2026-12-21 (preview), part 2: cream and paper page surfaces become clean white.
+   The color variables stay unchanged so light text on the dark coaching band keeps its contrast. */
+body,
+.hx-hero2--calm,
+.hx-notify,
+.product-top-cta,
+.product-card,
+.product-note,
+.gear-disclosure,
+.product-page-price,
+.notify-form input {
+  background: #ffffff;
+}
+.hx-notify {
+  background: #ffffff !important;
+}
+
+/* Book and apps hero landing on the home page */
+.hx-landing {
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+.hx-landing-grid {
+  display: grid;
+  gap: 2rem;
+  padding-top: 2.5rem;
+  padding-bottom: 3rem;
+}
+.hx-landing .hx-hero2 {
+  background: transparent;
+}
+.hx-landing .hx-hero2-grid {
+  padding-top: 0;
+  padding-bottom: 0;
+  min-height: 0;
+  gap: 1.75rem;
+}
+.hx-landing .hx-hero2-book img {
+  border: 1px solid rgba(14, 14, 12, 0.08);
+  box-shadow: 0 18px 36px rgba(14, 14, 12, 0.2), 0 2px 6px rgba(14, 14, 12, 0.1);
+}
+.hx-landing .hx-hero2 .btn-primary {
+  border-color: var(--charcoal);
+}
+.hx-landing .hx-apps--dark {
+  border-top: 0;
+  background: #ffffff;
+  border: 2px solid var(--charcoal);
+  border-top: 8px solid var(--yellow);
+  border-radius: 20px;
+  padding: 1.5rem 1.25rem 1.25rem;
+  box-shadow: 0 14px 34px rgba(14, 14, 12, 0.1);
+}
+.hx-landing .hx-apps-head {
+  margin-bottom: 1rem;
+}
+.hx-landing .hx-apps-head h2 {
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+}
+.hx-landing .hx-apps-grid {
+  gap: 0.75rem;
+}
+.hx-landing .hx-app {
+  padding: 0.85rem;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #D9D3C4;
+  box-shadow: 0 1px 2px rgba(14, 14, 12, 0.05);
+}
+.hx-landing .hx-app-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 13px;
+}
+.hx-landing .hx-app-name {
+  font-size: 1.15rem;
+}
+
+@media (min-width: 1000px) {
+  .hx-landing .wrap,
+  .hx-landing-grid.wrap {
+    max-width: 1240px;
+  }
+  .hx-landing-grid {
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+    gap: 2.5rem;
+    align-items: center;
+    padding-top: 2.75rem;
+    padding-bottom: 3rem;
+  }
+  .hx-landing .hx-hero2-grid {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: 1.5rem;
+  }
+  .hx-landing .hx-hero2-title {
+    font-size: clamp(3rem, 4.6vw, 4.2rem);
+  }
+  .hx-landing .hx-hero2-book {
+    width: 176px;
+    justify-self: start;
+  }
+  .hx-landing .hx-apps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 999px) {
+  .hx-landing-grid {
+    padding-top: 1.75rem;
+    padding-bottom: 2.25rem;
+    gap: 1.75rem;
+  }
+  .hx-landing .hx-hero2-grid {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .hx-landing .hx-hero2-book {
+    width: min(150px, 36vw);
+  }
+  .hx-landing .hx-hero2-title {
+    font-size: clamp(2.3rem, 9vw, 3.4rem);
+  }
+}
+@media (max-width: 520px) {
+  .hx-landing .hx-hero2-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hx-landing .hx-hero2-book {
+    width: min(170px, 46vw);
+    justify-self: center;
+  }
+}
