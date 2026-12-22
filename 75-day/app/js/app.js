@@ -159,9 +159,9 @@ function syncBranding() {
   const fav = $("#app-favicon");
   const apple = $("#app-apple-icon");
   const ht = $("#app-header-title");
-  if (icon) icon.src = `./icons/${prefix}-192.png?v=logos2`;
-  if (fav) fav.href = `./icons/${prefix}.svg?v=logos2`;
-  if (apple) apple.href = `./icons/${prefix}-180.png?v=logos2`;
+  if (icon) icon.src = `./icons/${prefix}-192.png?v=logos3`;
+  if (fav) fav.href = `./icons/${prefix}.svg?v=logos3`;
+  if (apple) apple.href = `./icons/${prefix}-180.png?v=logos3`;
   if (ht) ht.textContent = title;
   document.documentElement.classList.toggle("mode-adaptive", mode === "adaptive");
   const tc = document.querySelector('meta[name="theme-color"]');
@@ -594,19 +594,19 @@ function renderPicker() {
   const blocked = allInBlocked();
   const allIn = blocked
     ? `<button type="button" class="mode-card is-blocked" data-mode="all-in" id="mode-all-in" aria-describedby="allin-note">
-        <img src="./icons/75-all-in-192.png?v=logos2" alt="" width="64" height="64">
+        <img src="./icons/75-all-in-192.png?v=logos3" alt="" width="64" height="64">
         <h2>75 All-In</h2>
         <p class="muted" id="allin-note">${E("allin_blocked_card")}</p>
       </button>`
     : `<button type="button" class="mode-card" data-mode="all-in" id="mode-all-in" aria-describedby="allin-note">
-        <img src="./icons/75-all-in-192.png?v=logos2" alt="" width="64" height="64">
+        <img src="./icons/75-all-in-192.png?v=logos3" alt="" width="64" height="64">
         <h2>75 All-In</h2>
         <p class="muted small">${E("allin_tagline")}</p>
         <p class="muted" id="allin-note">${E(flags.graceDays ? "allin_desc_grace" : "allin_desc")}</p>
         ${flags.medical ? `<p class="muted small"><strong>${E("allin_not_suggested")}</strong></p>` : ""}
       </button>`;
   const adaptive = `<button type="button" class="mode-card is-suggested" data-mode="adaptive" id="mode-adaptive">
-        <img src="./icons/75-adaptive-192.png?v=logos2" alt="" width="64" height="64">
+        <img src="./icons/75-adaptive-192.png?v=logos3" alt="" width="64" height="64">
         <h2>75 Adaptive <span class="suggested-tag">${E("suggested")}</span></h2>
         <p class="muted">${E("adaptive_desc")}</p>
       </button>`;

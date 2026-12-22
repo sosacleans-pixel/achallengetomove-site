@@ -22,7 +22,7 @@
 
   function src(productId) {
     const slug = SLUGS[productId];
-    return slug ? "/icons/apps/" + slug + "/icon.svg?v=logos2" : "";
+    return slug ? "/icons/apps/" + slug + "/icon.svg?v=logos3" : "";
   }
 
   /* <img> for a program card; alt text is the program name. Empty string if the product has no icon. */

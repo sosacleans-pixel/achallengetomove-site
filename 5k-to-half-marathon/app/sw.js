@@ -2,7 +2,7 @@ importScripts("./js/fe/push-sw.js"); // Follow-Up Engine reminders (push). Harml
 /* Service worker for the 5K to Half Marathon app. Network first, so a change to sales.js (the sales switch) or the app
    always reaches people on their next visit; the cache is only for opening offline. The plan file is fetched from the
    server by the app (a different origin) and is not handled here. */
-const CACHE = "half-marathon-v6-step5-bolt3-logos2";
+const CACHE = "half-marathon-v6-step5-bolt3-logos3";
 const ASSETS = [
   "./js/fe/adapter.js",
   "./js/fe/api.js",
