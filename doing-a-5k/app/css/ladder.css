@@ -433,3 +433,7 @@ body.ladder-theme.app-root {
 
 body.ladder-theme .ladder-email { white-space: pre-wrap; font: inherit; font-size: 0.85rem; background: rgba(255,255,255,0.04); border: 1px solid rgba(160,180,210,0.25); border-radius: 8px; padding: 0.75rem; }
 body.ladder-theme .ladder-email-preview summary { cursor: pointer; color: #b9c6db; font-size: 0.9rem; margin: 0.5rem 0; }
+
+/* Step 5 Bolt 2 (B2-U2): optional $35 consult line, 44 px minimum tap targets */
+.consult-cta { margin: 0.5rem 0; }
+.consult-cta a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }

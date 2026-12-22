@@ -161,6 +161,8 @@ function shell(content, { title = NAMES.house, nav = true, eyebrow = NAMES.house
     <footer class="app-footer">
       <p>General education only, not medical advice. Coach Salim Heyaime LLC.</p>
       <p><a class="text-link" href="../../health-safety/" target="_blank" rel="noopener">Health and safety</a> · <a class="text-link" href="../../purchase-terms/#app-5k-ladder" target="_blank" rel="noopener">Purchase terms</a> · <a class="text-link" href="../../privacy/" target="_blank" rel="noopener">Privacy</a> · <a class="text-link" href="../../privacy/consumer-health-data/" target="_blank" rel="noopener">Consumer health data privacy</a></p>
+      <!-- Step 5 Bolt 2 (B2-U2): optional $35 consult. Trainerize planGUID 3ac6d4481cbe4c459a1644eeeaa801f0, planSessionID 123508. -->
+      <p class="app-footer-links consult-cta">Optional: <a href="https://www.trainerize.me/checkout/coachsalimheyaime/Coach.Salim?planGUID=3ac6d4481cbe4c459a1644eeeaa801f0&amp;planSessionID=123508&amp;mode=checkout" target="_blank" rel="noopener">$35 45-min 1:1 Wellness Consult</a> &middot; <a href="https://coachsalimheyaime.com/consult-terms/" target="_blank" rel="noopener">Consultation terms</a></p>
       <p>&copy; ${new Date().getFullYear()} Coach Salim Heyaime LLC</p>
     </footer>
   </div>`;

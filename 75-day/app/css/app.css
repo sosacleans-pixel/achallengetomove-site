@@ -618,3 +618,7 @@ a[href^="tel:"] {
   padding: 0.6rem 0.8rem 0.8rem;
   margin-bottom: 0.75rem;
 }
+
+/* Step 5 Bolt 2 (B2-U2): optional $35 consult line, 44 px minimum tap targets */
+.consult-cta { margin: 0.5rem 0; }
+.consult-cta a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }

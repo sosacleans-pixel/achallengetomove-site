@@ -1,5 +1,5 @@
 importScripts("./js/fe/push-sw.js"); // Follow-Up Engine reminders (push). Harmless until a person turns them on.
-const CACHE = "doing-a-5k-v28-step5-bolt1";
+const CACHE = "doing-a-5k-v29-step5-bolt2";
 const ASSETS = [
   "./js/fe/adapter.js",
   "./js/fe/api.js",

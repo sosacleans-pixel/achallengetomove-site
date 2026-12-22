@@ -560,3 +560,7 @@
 .plan-guidance li { margin: 0.35rem 0; }
 .card[role="alert"], [role="alert"] { font-weight: 700; }
 p.app-title { font-family: Anton, Impact, "Arial Narrow", sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.05; }
+
+/* Step 5 Bolt 2 (B2-U2): optional $35 consult line, 44 px minimum tap targets */
+.consult-cta { margin: 0.5rem 0; }
+.consult-cta a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
