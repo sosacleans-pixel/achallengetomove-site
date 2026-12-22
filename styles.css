@@ -3835,3 +3835,113 @@ body.home-v2 .d3-hero .d3-car-card.is-active h2.d3-car-name {
     gap: 1rem !important;
   }
 }
+
+/* Preview 2026-12-21: more breathing room between the apps carousel and the book band.
+   Note: .home-v2 section { padding: 0 } outranks the .d3-hero padding, so the hero bottom padding is 0 today. */
+body.home-v2 .d3-hero {
+  padding-bottom: 2.5rem;
+}
+@media (max-width: 760px) {
+  body.home-v2 .d3-hero {
+    padding-bottom: 2rem;
+  }
+}
+/* Preview 2026-12-21: restore the book band's intended top and bottom padding,
+   which .home-v2 section { padding: 0 } also overrides. */
+body.home-v2 .d3-book-band {
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
+}
+@media (max-width: 760px) {
+  body.home-v2 .d3-book-band {
+    padding-top: 2.75rem;
+    padding-bottom: 2.75rem;
+  }
+}
+
+/* AI-DLC Bolt 1 U1: subtle 1px divider between the navy book band and the dark coach section. */
+body.home-v2 .d3-coach {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* AI-DLC Bolt 1 U2: 44px minimum tap targets on touch screens. Visual look unchanged;
+   hit areas grow with padding plus negative margins, or invisible pseudo-elements. */
+@media (pointer: coarse), (max-width: 760px) {
+  .site-header .brand,
+  .site-header .nav-link {
+    position: relative;
+  }
+  .site-header .brand::after,
+  .site-header .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 44px;
+    transform: translateY(-50%);
+  }
+  .d3-link-quiet {
+    position: relative;
+  }
+  .d3-link-quiet::after {
+    content: "";
+    position: absolute;
+    left: -8px;
+    right: -8px;
+    top: 50%;
+    height: 44px;
+    transform: translateY(-50%);
+  }
+  .d3-car-arrow {
+    position: relative;
+  }
+  .d3-car-arrow::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
+  }
+  .d3-car-dot {
+    position: relative;
+  }
+  .d3-car-dot::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 14px;
+    height: 44px;
+    transform: translate(-50%, -50%);
+  }
+  .back-link {
+    padding-top: 8px;
+    padding-bottom: 8px;
+    margin-top: -8px;
+    margin-bottom: calc(1.5rem - 8px);
+  }
+  .hx-footer-col a {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    margin-top: -0.45rem;
+    margin-bottom: -0.45rem;
+  }
+  .hx-footer-fine a {
+    display: inline-block;
+    padding: 12px 2px;
+    margin: -12px -2px;
+  }
+}
+
+/* AI-DLC Bolt 1 U4: muted slate "Available now" badge on app pages so coral stays for primary CTAs. */
+.product-page .badge-live {
+  background: #E8EDF7;
+  color: #1E3F8F;
+  border-color: #C8D3E6;
+}
+.product-top-cta .btn-secondary {
+  margin: 0;
+}
