@@ -66,7 +66,8 @@
     ".hs-ack-full{max-height:45vh;overflow-y:auto;padding:0 .9rem .7rem;border-top:1px solid #e3e3e3}" +
     ".hs-ack-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}" +
     ".hs-ack-go{background:#1e1e1e;color:#fff;border:0;border-radius:999px;padding:.75rem 1.4rem;font:inherit;font-weight:700;min-height:44px;cursor:pointer}.hs-ack-go:disabled{opacity:.45;cursor:not-allowed}" +
-    ".hs-ack-lang-btn{background:none;border:0;padding:.5rem;font:inherit;text-decoration:underline;color:#1e1e1e;cursor:pointer;min-height:44px}";
+    ".hs-ack-lang-btn{background:none;border:0;padding:.5rem;font:inherit;text-decoration:underline;color:#1e1e1e;cursor:pointer;min-height:44px}" +
+    "@media (max-width:640px){.hs-ack-card a{display:inline-block;box-sizing:border-box;min-height:44px;min-width:44px;padding:11px 4px;line-height:22px;text-align:center}}";
 
   var obs = null, others = [];
   function show() {

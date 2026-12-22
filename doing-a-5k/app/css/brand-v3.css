@@ -83,3 +83,18 @@ body.ladder-theme .app-root, body.ladder-theme.app-root { background: var(--v3-b
   background: url("../icons/icon.svg") center / contain no-repeat;
 }
 .app-eyebrow { color: #A9B6D9; font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 600; font-style: normal; letter-spacing: 0.2em; }
+
+
+/* Step 5 Bolt 3 (B3-U1): mobile tap targets at least 44 px for buttons, brand links, legal and secondary links. Layout and copy unchanged. */
+@media (max-width: 640px) {
+  .btn { min-height: 44px; }
+  .app-brand { min-height: 44px; }
+  .skip-link:focus, .skip:focus { min-height: 44px; box-sizing: border-box; }
+  .link-button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
+  .app-footer a, .app-footer-links a, .app-legal a, a.text-link, .text-link {
+    display: inline-block; box-sizing: border-box; min-height: 44px; min-width: 44px;
+    padding: 12px 4px; line-height: 20px; text-align: center; vertical-align: middle;
+  }
+  .consult-cta a { padding: 12px 4px; line-height: 20px; text-align: center; }
+  .app-footer-links, .app-legal p { line-height: 1.2; }
+}

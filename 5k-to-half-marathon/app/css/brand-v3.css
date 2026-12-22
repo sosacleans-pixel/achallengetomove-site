@@ -71,3 +71,18 @@ a { color: var(--v3-sun); }
   background: url("../icons/icon.svg") center / contain no-repeat;
 }
 input, textarea, select, .field input[type="email"], .field input[type="text"] { background: #1F1030; color: var(--v3-ink); border-color: #5C3A78; }
+
+
+/* Step 5 Bolt 3 (B3-U1): mobile tap targets at least 44 px for buttons, brand links, legal and secondary links. Layout and copy unchanged. */
+@media (max-width: 640px) {
+  .btn { min-height: 44px; }
+  .app-brand { min-height: 44px; }
+  .skip-link:focus, .skip:focus { min-height: 44px; box-sizing: border-box; }
+  .link-button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
+  .app-footer a, .app-footer-links a, .app-legal a, a.text-link, .text-link {
+    display: inline-block; box-sizing: border-box; min-height: 44px; min-width: 44px;
+    padding: 12px 4px; line-height: 20px; text-align: center; vertical-align: middle;
+  }
+  .consult-cta a { padding: 12px 4px; line-height: 20px; text-align: center; }
+  .app-footer-links, .app-legal p { line-height: 1.2; }
+}
