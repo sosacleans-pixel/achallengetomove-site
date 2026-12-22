@@ -80,7 +80,7 @@ body.ladder-theme .app-root, body.ladder-theme.app-root { background: var(--v3-b
 /* App mark above the title (the icon, decorative). */
 .app-header::before {
   content: ""; display: block; width: 52px; height: 52px; margin: 0 auto 0.6rem;
-  background: url("../icons/icon.svg") center / contain no-repeat;
+  background: url("../icons/icon.svg?v=logos") center / contain no-repeat;
 }
 .app-eyebrow { color: #A9B6D9; font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 600; font-style: normal; letter-spacing: 0.2em; }
 

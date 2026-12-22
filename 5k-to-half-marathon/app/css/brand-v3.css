@@ -68,7 +68,7 @@ a { color: var(--v3-sun); }
 /* App mark above the title (the icon, decorative). */
 .app-header::before {
   content: ""; display: block; width: 52px; height: 52px; margin: 0 auto 0.6rem;
-  background: url("../icons/icon.svg") center / contain no-repeat;
+  background: url("../icons/icon.svg?v=logos") center / contain no-repeat;
 }
 input, textarea, select, .field input[type="email"], .field input[type="text"] { background: #1F1030; color: var(--v3-ink); border-color: #5C3A78; }
 
