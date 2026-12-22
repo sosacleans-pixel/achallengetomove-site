@@ -221,3 +221,6 @@
   color: #FF9E75 !important;
   border-color: #FF9E75 !important;
 }
+
+/* AI-DLC layout upgrade, Bolt 1 U4 (preview only): give the book title more breathing room */
+.bk-title { line-height: 1.04; }

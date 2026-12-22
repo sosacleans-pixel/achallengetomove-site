@@ -3983,3 +3983,229 @@ body.home-v2 .d3-coach {
     min-height: 298px;
   }
 }
+
+/* ==========================================================================
+   AI-DLC layout upgrade, Bolt 1 (preview/layout-upgrade, preview only)
+   ========================================================================== */
+
+/* U1: Home heading hierarchy. Section H2s step down so the hero H1 leads.
+   Carousel card names keep their own sizes (more specific rules above). */
+body.home-v2 .d3-book-title,
+body.home-v2 .hx-coach.d3-coach h2,
+body.home-v2 .hx-notify h2 {
+  font-size: clamp(1.75rem, 1.1rem + 1.6vw, 2.5rem); /* 28px on phones up to 40px on desktop */
+  line-height: 1.15;
+}
+
+/* U1: let the Notify heading sit on one line on desktop */
+body.home-v2 .hx-notify .notify-inner {
+  max-width: 52rem;
+}
+body.home-v2 .hx-notify .notify-form,
+body.home-v2 .hx-notify .notify-note,
+body.home-v2 .hx-notify .notify-status {
+  max-width: 40rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* U1: section rhythm, vertical padding toward 80 to 96px desktop, 56 to 64px mobile */
+body.home-v2 .d3-hero {
+  padding-bottom: 3.5rem;
+}
+body.home-v2 .d3-book-band {
+  padding-top: 5.5rem;
+  padding-bottom: 5.5rem;
+}
+body.home-v2 .hx-coach.d3-coach,
+body.home-v2 .hx-notify {
+  padding-top: 5.5rem !important;
+  padding-bottom: 5.5rem !important;
+}
+@media (max-width: 760px) {
+  body.home-v2 .d3-hero {
+    padding-bottom: 2.5rem;
+  }
+  body.home-v2 .d3-book-band {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+  body.home-v2 .hx-coach.d3-coach,
+  body.home-v2 .hx-notify {
+    padding-top: 3.5rem !important;
+    padding-bottom: 3.5rem !important;
+  }
+}
+
+/* U1: cleaner separation between the navy book band and the near-black coaching band */
+body.home-v2 .d3-coach {
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), inset 0 28px 40px -28px rgba(0, 0, 0, 0.55);
+}
+
+/* U2: larger v3 app icons in the kept white carousel */
+.d3-car-icon {
+  width: 76px;
+  height: 76px;
+}
+.d3-car-card.is-active .d3-car-icon {
+  width: 92px;
+  height: 92px;
+  border-radius: 21px;
+}
+.d3-car-stage {
+  height: 332px;
+}
+@media (max-width: 760px) {
+  .d3-car-stage {
+    height: 326px;
+  }
+  /* Wider peek of the neighboring cards (about 52px at 390px) */
+  .d3-car-card[data-offset="-1"] {
+    transform: translate(calc(-50% - min(264px, calc(100vw - 68px)) + 10px), -50%) scale(0.92);
+  }
+  .d3-car-card[data-offset="1"] {
+    transform: translate(calc(-50% + min(264px, calc(100vw - 68px)) - 10px), -50%) scale(0.92);
+  }
+}
+@media (max-width: 360px) {
+  .d3-car-card[data-offset="-1"] {
+    transform: translate(calc(-50% - min(264px, calc(100vw - 68px)) - 14px), -50%) scale(0.92);
+  }
+  .d3-car-card[data-offset="1"] {
+    transform: translate(calc(-50% + min(264px, calc(100vw - 68px)) + 14px), -50%) scale(0.92);
+  }
+}
+
+/* U2: larger v3 app icon beside the H1 on program landing pages */
+.product-page .product-app-icon {
+  width: 96px;
+  height: 96px;
+  border-radius: 22px;
+}
+@media (max-width: 480px) {
+  .product-page .product-app-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 17px;
+  }
+}
+
+/* U3: program landing pages, framed header panel up to about 960px on desktop */
+.product-page {
+  max-width: 60rem; /* 960px */
+}
+.product-page > :not(.product-hero-panel) {
+  max-width: 42rem;
+}
+.product-hero-panel {
+  margin: 0 0 2rem;
+  padding: 2rem 2.5rem 2.25rem;
+  background: #F5F7FB;
+  border: 1px solid #E2E8F4;
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(15, 27, 51, 0.06);
+}
+.product-hero-panel > * {
+  max-width: 42rem;
+}
+.product-hero-panel .back-link {
+  margin-bottom: 1.25rem;
+}
+.product-hero-panel .product-title-row {
+  align-items: center;
+  gap: 1.25rem;
+}
+.product-hero-panel .product-app-icon {
+  margin-top: 0;
+}
+.product-hero-panel .product-top-cta {
+  margin-bottom: 0;
+}
+@media (max-width: 760px) {
+  .product-hero-panel {
+    margin-left: -0.5rem;
+    margin-right: -0.5rem;
+    padding: 1.25rem 1rem 1.5rem;
+    border-radius: 20px;
+  }
+  .product-hero-panel .product-title-row {
+    gap: 1rem;
+  }
+}
+
+/* U3: crisp elevated white purchase box */
+.product-page .product-top-cta {
+  padding: 1.1rem 1.25rem;
+  background: #FFFFFF;
+  border: 1px solid #D6DEEE;
+  border-left: 5px solid #FF7A45;
+  border-radius: 14px;
+  box-shadow: 0 8px 22px rgba(15, 27, 51, 0.10);
+}
+.product-page .product-top-cta-price {
+  color: #0F1B33;
+}
+
+/* U3: lower purchase details in a quieter secondary panel */
+.product-page .product-page-actions:has(p) {
+  display: block;
+  margin-top: 2rem;
+  padding: 1.5rem 1.75rem;
+  background: #F8FAFD;
+  border: 1px solid #E2E8F4;
+  border-radius: 16px;
+}
+.product-page .product-page-actions:has(p) > p {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+.product-page .product-page-actions:has(p) > p:last-child {
+  margin-bottom: 0;
+}
+.product-page .product-page-price {
+  padding: 1.1rem 1.25rem;
+  background: #F8FAFD;
+  border: 1px solid #E2E8F4;
+  border-left: 4px solid #C8D3E6;
+  border-radius: 12px;
+}
+@media (max-width: 760px) {
+  .product-page .product-page-actions:has(p) {
+    padding: 1.25rem 1.1rem;
+  }
+}
+
+/* U3: desktop, use the panel width: purchase box sits beside the title and intro */
+@media (min-width: 960px) {
+  .product-hero-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    column-gap: 2.5rem;
+    align-content: start;
+    padding: 2.25rem 2.5rem 2.5rem;
+  }
+  .product-hero-panel > * {
+    grid-column: 1;
+    max-width: none;
+  }
+  .product-hero-panel > .product-top-cta {
+    grid-column: 2;
+    grid-row: 1 / span 8;
+    align-self: center;
+    flex-direction: column;
+    align-items: stretch;
+    text-align: left;
+    gap: 0.75rem;
+    padding: 1.5rem;
+  }
+  .product-hero-panel > .product-top-cta .btn {
+    width: 100%;
+  }
+}
+@media (min-width: 960px) {
+  .product-hero-panel > .badge,
+  .product-hero-panel > .back-link {
+    justify-self: start;
+  }
+}
