@@ -160,7 +160,7 @@ function shell(content, { title = NAMES.house, nav = true, eyebrow = NAMES.house
     ${nav && hasRun ? `<nav class="app-nav" aria-label="App sections">${navBtn("l-today", "Today")}${navBtn("l-plan", "Plan")}${navBtn("l-progress", "Progress")}${navBtn("l-settings", "Settings")}</nav>` : ""}
     <footer class="app-footer">
       <p>General education only, not medical advice. Coach Salim Heyaime LLC.</p>
-      <p><a class="text-link" href="../../health-safety/" target="_blank" rel="noopener">Health and safety</a> · <a class="text-link" href="../../purchase-terms/#app-5k-ladder" target="_blank" rel="noopener">Purchase terms</a> · <a class="text-link" href="../../privacy/" target="_blank" rel="noopener">Privacy</a></p>
+      <p><a class="text-link" href="../../health-safety/" target="_blank" rel="noopener">Health and safety</a> · <a class="text-link" href="../../purchase-terms/#app-5k-ladder" target="_blank" rel="noopener">Purchase terms</a> · <a class="text-link" href="../../privacy/" target="_blank" rel="noopener">Privacy</a> · <a class="text-link" href="../../privacy/consumer-health-data/" target="_blank" rel="noopener">Consumer health data privacy</a></p>
       <p>&copy; ${new Date().getFullYear()} Coach Salim Heyaime LLC</p>
     </footer>
   </div>`;
