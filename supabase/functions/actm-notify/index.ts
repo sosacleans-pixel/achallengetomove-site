@@ -54,21 +54,41 @@ Deno.serve(async (req) => {
 
   const email = s("email", 200), program = s("program", 120), list = s("list", 120), lang = s("lang", 10);
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return reply(400, { ok: false, error: "Please enter a valid email address." });
+  // Campaign tags (optional). Same cleaning as the site: letters, digits, dot, underscore, hyphen; max 100.
+  const utm = (k: string) => {
+    const v = s(k, 300).replace(/[^A-Za-z0-9._-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 100);
+    return v || null;
+  };
+  const utms = {
+    utm_source: utm("utm_source"),
+    utm_medium: utm("utm_medium"),
+    utm_campaign: utm("utm_campaign"),
+    utm_content: utm("utm_content"),
+  };
   const ua = (req.headers.get("user-agent") ?? "").slice(0, 400);
   let host = "";
   try { host = origin ? new URL(origin).hostname : ""; } catch { host = ""; }
   const source = ("achallengetomove.com" + (host && host !== "achallengetomove.com" ? " (" + host + ")" : "")).slice(0, 100);
 
-  const ins = await fetch(`${env("SUPABASE_URL")}/rest/v1/actm_notify_signups`, {
-    method: "POST",
-    headers: {
-      apikey: env("SUPABASE_ANON_KEY"),
-      Authorization: `Bearer ${env("SUPABASE_ANON_KEY")}`,
-      "Content-Type": "application/json",
-      Prefer: "return=minimal",
-    },
-    body: JSON.stringify({ email, program: program || null, list: list || null, lang: lang || null, source, user_agent: ua || null }),
-  });
+  const insertSignup = (row: Record<string, unknown>) =>
+    fetch(`${env("SUPABASE_URL")}/rest/v1/actm_notify_signups`, {
+      method: "POST",
+      headers: {
+        apikey: env("SUPABASE_ANON_KEY"),
+        Authorization: `Bearer ${env("SUPABASE_ANON_KEY")}`,
+        "Content-Type": "application/json",
+        Prefer: "return=minimal",
+      },
+      body: JSON.stringify(row),
+    });
+  const baseRow = { email, program: program || null, list: list || null, lang: lang || null, source, user_agent: ua || null };
+  const hasUtm = Object.values(utms).some((v) => v !== null);
+  let ins = await insertSignup(hasUtm ? { ...baseRow, ...utms } : baseRow);
+  if (!ins.ok && hasUtm && ins.status === 400) {
+    // Safety net: UTM columns not migrated yet. Save the sign-up without them.
+    console.error("insert with utm failed, retrying without", await ins.text());
+    ins = await insertSignup(baseRow);
+  }
   if (!ins.ok) {
     console.error("insert failed", ins.status, await ins.text());
     return reply(500, { ok: false, error: "Something went wrong. Please try again later." });

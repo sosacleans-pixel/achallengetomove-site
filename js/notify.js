@@ -39,6 +39,15 @@
       var f = form.querySelector('input[type="hidden"][name="' + name + '"]');
       if (f && f.value) payload[name] = f.value;
     });
+    // Campaign tags (utm_source, utm_medium, utm_campaign, utm_content), cleaned and null when absent.
+    // The current live actm-notify function ignores fields it does not know, so this is safe before
+    // the staged function update and SQL migration are applied.
+    try {
+      if (window.ACTM_UTM) {
+        var utm = window.ACTM_UTM.fields();
+        ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) { payload[k] = utm[k] || null; });
+      }
+    } catch (err) {}
     button.disabled = true;
     button.setAttribute("aria-busy", "true");
     say(msg("sending", "Sending…"));

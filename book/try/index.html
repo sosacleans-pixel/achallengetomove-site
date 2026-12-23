@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <script src="/js/ga.js"></script>
+<script src="/js/utm.js?v=1"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Try Day 1 Free | 7-Minute Guided Workout, No Equipment</title>
@@ -131,9 +132,29 @@ function store(){try{return JSON.parse(localStorage.getItem(LS))||{};}catch(e){r
 function save(o){try{localStorage.setItem(LS,JSON.stringify(o));}catch(e){}}
 
 // ---------- Email capture ----------
+function postLead(lead){
+  return fetch(SB_URL+'/rest/v1/'+SB_TABLE,{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(lead),keepalive:true});
+}
+var UTM_COLS=['utm_source','utm_medium','utm_campaign','utm_content'];
 function sendLead(lead){
-  return fetch(SB_URL+'/rest/v1/'+SB_TABLE,{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(lead),keepalive:true})
-   .then(function(r){return r.ok||r.status===409;}).catch(function(){return false;});
+  return postLead(lead)
+   .then(function(r){
+     if(r.ok||r.status===409) return true;
+     // Safety net: if the UTM columns are not in the table yet (PostgREST 400, missing column),
+     // save the sign-up again without them so a lead is never lost.
+     var hasUtm=UTM_COLS.some(function(k){return k in lead;});
+     if(r.status===400&&hasUtm){
+       var bare={}; Object.keys(lead).forEach(function(k){if(UTM_COLS.indexOf(k)<0) bare[k]=lead[k];});
+       return postLead(bare).then(function(r2){return r2.ok||r2.status===409;});
+     }
+     return false;
+   }).catch(function(){return false;});
+}
+// Campaign tags for this visit (cleaned, max 100 chars, null when absent). First-party only.
+function utmFields(){
+  var out={utm_source:null,utm_medium:null,utm_campaign:null,utm_content:null};
+  try{ if(window.ACTM_UTM){ var f=window.ACTM_UTM.fields(); UTM_COLS.forEach(function(k){out[k]=f[k]||null;}); } }catch(e){}
+  return out;
 }
 function flushPending(){
   var st=store(); if(!st.pending||!st.pending.length) return;
@@ -149,6 +170,7 @@ $('gate-form').addEventListener('submit',function(e){
   unlockAudio();
   var optin=$('marketing').checked;
   var lead={email:email,first_name:fname||null,source:'book-try-day1',page:location.pathname,referrer:document.referrer||null,user_agent:navigator.userAgent.slice(0,300),marketing_opt_in:optin};
+  var utm=utmFields(); UTM_COLS.forEach(function(k){lead[k]=utm[k];});
   var st=store(); st.email=email; st.first_name=fname; st.marketing_opt_in=optin; st.pending=(st.pending||[]).concat([lead]); save(st);
   flushPending();
   ev('trial_signup',{method:'email_gate'});
