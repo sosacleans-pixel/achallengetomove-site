@@ -4910,3 +4910,290 @@ body.home-v2 .d3-coach {
   .ba-book .ba-icon-tile img { width: 88px; height: 88px; border-radius: 20px; }
   .ba-book .ba-bundle { align-items: flex-start; }
 }
+
+/* ==========================================================================
+   Preview: book visual polish (preview/book-visual-polish, preview only)
+   Home only. Book band: no repeated headline, app icon shown once as the hero tile
+   in the Included card, book cover framed inside the white stage beside the phone
+   demo and its tabs, compact Included card with actions on the left.
+   Hero and carousel untouched.
+   ========================================================================== */
+
+/* Copy: bundle line as a quiet note, no pill box and no icon */
+.ba-book .ba-bundle {
+  display: block;
+  margin: -0.25rem 0 1.5rem;
+  padding: 0 0 0 0.9rem;
+  max-width: 30rem;
+  border: 0;
+  border-left: 3px solid #FFCA10;
+  border-radius: 0;
+  background: none;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: #2B2924;
+}
+.ba-book .ba-byline { margin-top: 0.9rem; }
+
+/* Stage: book and demo side by side, both fully inside the card */
+.ba-book .ba-visual {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  justify-content: center;
+  column-gap: 2.5rem;
+  row-gap: 0;
+  padding: 2.75rem 2.25rem;
+  overflow: hidden;
+}
+.ba-book .ba-demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  grid-column: 2;
+  grid-row: 1;
+}
+.ba-book .ba-demo-side {
+  order: -1;
+  grid-column: auto;
+  grid-row: auto;
+  align-self: center;
+  width: auto;
+  margin: 0 0 1.25rem;
+}
+.ba-book .ba-demo-label { margin: 0 0 0.6rem; }
+.ba-book .ba-demo-hint { margin: 0.5rem 0 0; }
+.ba-book .ba-phone { grid-column: auto; grid-row: auto; }
+
+/* Cover: large, upright, refined depth, page block on the right edge */
+.ba-book .ba-cover,
+.ba-book .ba-cover:hover {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+  width: 264px;
+  margin: 0;
+  transform: none;
+  filter: none;
+  border-radius: 3px 5px 5px 3px;
+}
+.ba-book .ba-cover img {
+  border-radius: 3px 5px 5px 3px;
+  box-shadow:
+    -2px 0 0 #E0B800,
+    1px 0 0 #FFFFFF,
+    3px 0 0 #E4DFD3,
+    4px 0 0 #FFFFFF,
+    6px 0 0 #D6D0C2,
+    7px 1px 0 #BDB6A6,
+    0 2px 4px rgba(14, 14, 12, 0.10),
+    0 22px 36px -8px rgba(14, 14, 12, 0.30);
+}
+
+/* Included card: left icon, title, disclosure and actions; right the 3 features */
+.ba-book .ba-included {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-areas:
+    "head feats"
+    "text feats"
+    "actions feats";
+  grid-template-rows: auto auto 1fr;
+  gap: 1rem 3rem;
+  align-items: start;
+  padding: 2rem 2.25rem 2.25rem;
+}
+.ba-book .ba-included-head { grid-area: head; gap: 1.25rem; }
+.ba-book .ba-included-text { grid-area: text; max-width: 30rem; }
+.ba-book .ba-included-actions { grid-area: actions; align-self: end; margin-top: 0.5rem; }
+.ba-book .ba-included-feats { grid-area: feats; align-self: center; gap: 0.6rem; }
+.ba-book .ba-icon-tile img { width: 88px; height: 88px; border-radius: 20px; }
+
+/* Mid widths: stack copy above a full width stage so the book and demo keep room */
+@media (max-width: 1100px) {
+  .ba-book .ba-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "copy"
+      "visual"
+      "included";
+    gap: 2.5rem;
+  }
+  .ba-book .ba-copy { max-width: 40rem; }
+  .ba-book .ba-visual { width: 100%; max-width: 720px; margin: 0 auto; }
+}
+
+/* Small tablets: keep side by side with a slightly smaller cover */
+@media (min-width: 681px) and (max-width: 780px) {
+  .ba-book .ba-cover, .ba-book .ba-cover:hover { width: 232px; }
+  .ba-book .ba-visual { column-gap: 1.75rem; padding: 2.25rem 1.5rem; }
+}
+
+/* Phones and small tablets: book above the demo, centered */
+@media (max-width: 680px) {
+  .ba-book .ba-visual {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    row-gap: 2rem;
+    padding: 2rem 1rem 1.75rem;
+  }
+  .ba-book .ba-cover, .ba-book .ba-cover:hover {
+    grid-column: 1;
+    grid-row: 1;
+    width: 236px;
+  }
+  .ba-book .ba-demo { grid-column: 1; grid-row: 2; width: 100%; }
+  .ba-book .ba-demo-side { width: 100%; }
+  .ba-book .ba-included {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "head"
+      "text"
+      "feats"
+      "actions";
+    grid-template-rows: none;
+    gap: 1rem;
+    padding: 1.5rem 1.25rem;
+  }
+  .ba-book .ba-included-actions { margin-top: 0.25rem; }
+  .ba-book .ba-icon-tile img { width: 72px; height: 72px; border-radius: 16px; }
+}
+
+/* ==========================================================================
+   Preview: book visual polish, pass 2 (keep the whole book inside the stage,
+   3D paperback, spotlight bridge, lively tabs). Preview only.
+   ========================================================================== */
+@media (min-width: 1101px) {
+  .ba-book .ba-grid {
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.5fr);
+    gap: 3rem 2.5rem;
+  }
+}
+.ba-book .ba-visual {
+  grid-template-rows: auto;
+  column-gap: 2.75rem;
+  padding: 3rem 2.25rem 3.25rem;
+  background:
+    radial-gradient(ellipse 46% 58% at 27% 60%, rgba(255, 202, 16, 0.50) 0%, rgba(255, 202, 16, 0.16) 48%, rgba(255, 202, 16, 0) 74%),
+    radial-gradient(ellipse 40% 52% at 74% 66%, rgba(255, 202, 16, 0.20) 0%, rgba(255, 202, 16, 0) 72%),
+    linear-gradient(180deg, #FFFFFF 0%, #FBF8F1 100%);
+}
+.ba-book .ba-demo { align-items: center; }
+.ba-book .ba-demo-side { width: auto; max-width: 100%; }
+.ba-book .ba-tabs { width: auto; max-width: 100%; }
+
+/* 3D paperback: front cover turned slightly, spine on the left, page block on the right */
+.ba-book .ba-cover,
+.ba-book .ba-cover:hover {
+  width: 256px;
+  perspective: 1400px;
+  transition: transform 0.25s ease;
+}
+.ba-book .ba-cover picture { display: block; }
+.ba-book .ba-cover img {
+  transform: rotateY(-11deg);
+  transform-origin: 50% 50%;
+  border-radius: 2px 4px 4px 2px;
+  box-shadow:
+    -1px 0 0 #C99A00,
+    -3px 0 0 #F2C400,
+    -5px 0 0 #D9A900,
+    1px 0 0 #FFFFFF,
+    3px 0 0 #E9E4D8,
+    4px 0 0 #FFFFFF,
+    6px 0 0 #DDD7C9,
+    7px 0 0 #FFFFFF,
+    9px 0 0 #CFC8B8,
+    10px 1px 0 #B3AB9A,
+    0 1px 2px rgba(14, 14, 12, 0.12);
+}
+.ba-book .ba-cover:hover img { transform: rotateY(-5deg) translateY(-3px); }
+/* grounded contact shadow */
+.ba-book .ba-cover::after {
+  content: "";
+  position: absolute;
+  left: -2%;
+  right: -8%;
+  bottom: -26px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(14, 14, 12, 0.30) 0%, rgba(14, 14, 12, 0.14) 45%, rgba(14, 14, 12, 0) 72%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Tabs: tactile, rewarding active state */
+.ba-book .ba-tabs {
+  background: #FFFFFF;
+  border-color: #E3DDD0;
+  box-shadow: 0 2px 8px rgba(14, 14, 12, 0.06);
+}
+.ba-book .ba-tab {
+  transition: background 0.18s ease, color 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+}
+.ba-book .ba-tab:hover:not([aria-selected="true"]) { background: #F4F1EA; color: #0E0E0C; }
+.ba-book .ba-tab:active { transform: scale(0.96); }
+.ba-book .ba-tab[aria-selected="true"] {
+  background: #0E0E0C;
+  color: #FFFFFF;
+  box-shadow: inset 0 -3px 0 #FFCA10, 0 4px 10px rgba(14, 14, 12, 0.22);
+}
+.ba-book .ba-panel { animation: baPanelIn 0.24s ease both; }
+@keyframes baPanelIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ba-book .ba-panel { animation: none; }
+  .ba-book .ba-tab, .ba-book .ba-cover img { transition: none; }
+}
+
+@media (min-width: 681px) and (max-width: 780px) {
+  .ba-book .ba-cover, .ba-book .ba-cover:hover { width: 224px; }
+  .ba-book .ba-visual { column-gap: 2rem; padding: 2.5rem 1.5rem 2.75rem; }
+}
+@media (max-width: 680px) {
+  .ba-book .ba-visual { padding: 2.25rem 1rem 2rem; row-gap: 2.5rem; }
+  .ba-book .ba-cover, .ba-book .ba-cover:hover { width: 232px; }
+  .ba-book .ba-tabs { width: 100%; max-width: 330px; }
+}
+
+/* Pass 3: roomier copy column on desktop, phone demo footer no longer clipped */
+@media (min-width: 1101px) {
+  .ba-book .ba-grid {
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.36fr);
+    gap: 3rem 2.5rem;
+  }
+  .ba-book .ba-visual { column-gap: 2.25rem; padding-left: 1.75rem; padding-right: 1.75rem; }
+}
+.ba-book .ba-phone-screen { height: 464px; }
+@media (max-width: 760px) {
+  .ba-book .ba-phone-screen { height: 466px; }
+}
+
+/* Pass 4: keep clear padding around the book and tabs at every desktop width */
+@media (min-width: 1101px) {
+  .ba-book .ba-grid {
+    grid-template-columns: minmax(0, 0.76fr) minmax(0, 1.46fr);
+    gap: 3rem 2.5rem;
+  }
+  .ba-book .ba-visual { column-gap: 2.5rem; padding-left: 2rem; padding-right: 2rem; }
+}
+@media (min-width: 1101px) and (max-width: 1199px) {
+  .ba-book .ba-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "copy"
+      "visual"
+      "included";
+    gap: 2.5rem;
+  }
+  .ba-book .ba-copy { max-width: 40rem; }
+  .ba-book .ba-visual { width: 100%; max-width: 720px; margin: 0 auto; }
+}
+
+/* Pass 5: stat labels stay on clean lines in the desktop copy column */
+@media (min-width: 1200px) {
+  .ba-book .ba-stats li { padding-left: 0.6rem; padding-right: 0.6rem; }
+  .ba-book .ba-lbl { font-size: 0.8rem; }
+  .ba-book .ba-stats li:last-child .ba-lbl { font-size: 0.76rem; }
+}
