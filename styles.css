@@ -5197,3 +5197,82 @@ body.home-v2 .d3-coach {
   .ba-book .ba-lbl { font-size: 0.8rem; }
   .ba-book .ba-stats li:last-child .ba-lbl { font-size: 0.76rem; }
 }
+
+/* ==========================================================================
+   Preview: smaller phone demo and app icon on the stage
+   (preview/book-smaller-phone-icon, preview only)
+   Home book band only. The interactive phone demo is scaled down so the 3D
+   paperback leads the stage, and the real 22/7 app icon sits above the demo
+   tabs as a home screen style badge. Hero and carousel untouched.
+   ========================================================================== */
+.ba-book .ba-stage-icon {
+  margin: 0 0 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+.ba-book .ba-stage-icon img {
+  display: block;
+  width: 64px;
+  height: 64px;
+  border-radius: 15px;
+  box-shadow: 0 1px 2px rgba(14, 14, 12, 0.14), 0 10px 20px -6px rgba(14, 14, 12, 0.30);
+}
+.ba-book .ba-stage-icon figcaption {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #4A463E;
+}
+
+/* Smaller, sleeker phone */
+.ba-book .ba-phone {
+  width: 216px;
+  padding: 8px;
+  border-radius: 30px;
+}
+.ba-book .ba-phone-screen {
+  height: 364px;
+  border-radius: 23px;
+}
+.ba-book .ba-phone-screen::before { top: 6px; width: 52px; height: 5px; margin-left: -26px; }
+.ba-book .ba-app-bar {
+  gap: 7px;
+  padding: 18px 10px 7px;
+  font-size: 0.62rem;
+}
+.ba-book .ba-app-bar img { width: 22px; height: 22px; border-radius: 6px; }
+.ba-book .ba-panel { padding: 8px 10px 10px; }
+.ba-book .ba-app-kicker { margin: 0 0 5px; font-size: 0.58rem; }
+.ba-book .ba-ex-img { width: 104px; height: 104px; border-radius: 11px; }
+.ba-book .ba-ex-name { margin: 7px 0 1px; font-size: 0.96rem; }
+.ba-book .ba-ex-cue { margin: 0 0 3px; font-size: 0.72rem; }
+.ba-book .ba-app-meta { margin: 0 0 8px; font-size: 0.62rem; }
+.ba-book .ba-app-btn { min-height: 30px; padding: 0.35rem 0.9rem; font-size: 0.74rem; }
+.ba-book .ba-app-foot { padding-top: 6px; font-size: 0.64rem; line-height: 1.3; }
+
+.ba-book .ba-timer { width: 88px; height: 88px; margin: 6px 0 3px; }
+.ba-book .ba-timer svg { width: 88px; height: 88px; }
+.ba-book .ba-timer-num { font-size: 1.9rem; }
+.ba-book .ba-phase { margin: 2px 0 0; font-size: 0.62rem; }
+.ba-book .ba-next { gap: 8px; margin-top: 10px; padding: 6px 8px; border-radius: 10px; }
+.ba-book .ba-next img { width: 32px; height: 32px; border-radius: 7px; }
+.ba-book .ba-next span { font-size: 0.76rem; }
+.ba-book .ba-next small { font-size: 0.58rem; }
+
+.ba-book .ba-cal { margin: 6px 0 7px; gap: 4px; }
+.ba-book .ba-cal li { border-radius: 6px; font-size: 0.64rem; }
+.ba-book .ba-streak { margin: 0 0 6px; font-size: 0.64rem; }
+.ba-book .ba-focus { padding: 6px 8px; border-radius: 10px; font-size: 0.66rem; line-height: 1.3; }
+.ba-book .ba-focus small { font-size: 0.56rem; }
+
+@media (max-width: 760px) {
+  .ba-book .ba-phone-screen { height: 356px; }
+}
+@media (max-width: 680px) {
+  .ba-book .ba-stage-icon { margin-bottom: 0.9rem; }
+  .ba-book .ba-stage-icon img { width: 60px; height: 60px; border-radius: 14px; }
+}
