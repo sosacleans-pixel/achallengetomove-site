@@ -5276,3 +5276,71 @@ body.home-v2 .d3-coach {
   .ba-book .ba-stage-icon { margin-bottom: 0.9rem; }
   .ba-book .ba-stage-icon img { width: 60px; height: 60px; border-radius: 14px; }
 }
+
+/* ==========================================================================
+   Preview: desktop book showcase fix (preview/book-desktop-fix, preview only)
+   Home book band, tablet and desktop only (761px and up). A top bar spans the
+   white stage: the 22/7 companion app badge as a horizontal lockup on the left,
+   the App demo label, tabs and hint on the right. Below it the 3D paperback and
+   the phone demo stand side by side, centered on the same line.
+   Mobile (760px and below) is unchanged. Hero and carousel untouched.
+   ========================================================================== */
+@media (min-width: 761px) {
+  .ba-book .ba-visual {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    grid-template-areas:
+      "icon tabs"
+      "book phone";
+    align-items: center;
+    justify-items: center;
+    column-gap: 2rem;
+    row-gap: 3rem;
+    padding: 1.5rem 1.75rem 2.75rem;
+  }
+  .ba-book .ba-demo { display: contents; }
+  .ba-book .ba-stage-icon {
+    grid-area: icon;
+    justify-self: start;
+    align-self: center;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.7rem;
+    margin: 0;
+    padding: 0.35rem 0.95rem 0.35rem 0.35rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid #E3DDD0;
+    box-shadow: 0 2px 8px rgba(14, 14, 12, 0.05);
+  }
+  .ba-book .ba-stage-icon img { width: 44px; height: 44px; border-radius: 11px; }
+  .ba-book .ba-stage-icon figcaption { text-align: left; line-height: 1.3; white-space: nowrap; }
+  .ba-book .ba-demo-side {
+    grid-area: tabs;
+    justify-self: end;
+    align-self: center;
+    order: 0;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    display: grid;
+    grid-template-columns: auto;
+    justify-items: center;
+    row-gap: 0.45rem;
+  }
+  .ba-book .ba-demo-label { margin: 0; }
+  .ba-book .ba-demo-hint { margin: 0; }
+  .ba-book .ba-cover,
+  .ba-book .ba-cover:hover {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: center;
+    justify-self: center;
+  }
+  .ba-book .ba-phone {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: center;
+    justify-self: center;
+  }
+}
