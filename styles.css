@@ -4758,3 +4758,155 @@ body.home-v2 .d3-coach {
 @media (prefers-reduced-motion: reduce) {
   .ba-cover, .ba-btn { transition: none; }
 }
+
+/* ==========================================================================
+   Preview: bigger book and app icon (preview/book-bigger-app-icon-marketing, preview only)
+   Home only. Larger paperback cover in the Book band, the real companion app icon
+   shown as a home screen tile in the demo and in the Included card, bundle line and
+   owner link in the copy. Hero and carousel untouched.
+   ========================================================================== */
+.ba-book .ba-bundle {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin: -0.25rem 0 1.5rem;
+  padding: 0.7rem 0.95rem;
+  max-width: 32rem;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1px solid #E3DDD0;
+  border-left: 4px solid #FFCA10;
+  font-size: 0.98rem;
+  line-height: 1.45;
+  color: #2B2924;
+}
+.ba-book .ba-bundle img { width: 40px; height: 40px; border-radius: 10px; flex: 0 0 auto; box-shadow: 0 2px 6px rgba(14, 14, 12, 0.18); }
+.ba-book .ba-owner {
+  margin: 0.9rem 0 0;
+  font-size: 0.92rem;
+  color: #3D3A33;
+}
+.ba-book .ba-owner a { color: #0E0E0C; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.ba-book .ba-owner a:hover, .ba-book .ba-owner a:focus-visible { color: #1C6924; }
+.ba-book .ba-byline { margin-top: 0.4rem; }
+
+/* Bigger paperback with a page block and soft floor shadow */
+.ba-book .ba-cover {
+  filter: drop-shadow(0 30px 28px rgba(14, 14, 12, 0.26));
+}
+.ba-book .ba-cover img {
+  box-shadow:
+    -1px 0 0 #D9A900,
+    -7px 0 0 #E8C100,
+    2px 0 0 #FFFFFF,
+    4px 0 0 #E6E1D6,
+    5px 0 0 #FFFFFF,
+    7px 0 0 #D8D2C4,
+    8px 1px 0 #BFB8A8,
+    0 14px 22px rgba(14, 14, 12, 0.18);
+}
+
+/* Home screen style app icon tile in the demo */
+.ba-book .ba-icon-show {
+  position: relative;
+  z-index: 3;
+  order: -2;
+  margin: 0 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.6rem 1rem 0.6rem 0.65rem;
+  border-radius: 18px;
+  background: #FFFFFF;
+  border: 1px solid #E3DDD0;
+  box-shadow: 0 10px 24px rgba(14, 14, 12, 0.12);
+}
+.ba-book .ba-icon-show img {
+  display: block;
+  width: 76px;
+  height: 76px;
+  border-radius: 17px;
+  box-shadow: 0 6px 14px rgba(14, 14, 12, 0.28), 0 1px 2px rgba(14, 14, 12, 0.2);
+}
+.ba-book .ba-icon-show figcaption { display: flex; flex-direction: column; text-align: left; }
+.ba-book .ba-icon-show b {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 0.98rem;
+  line-height: 1.25;
+  color: #0E0E0C;
+}
+.ba-book .ba-icon-show span { margin-top: 2px; font-size: 0.8rem; line-height: 1.3; color: #4A463E; }
+.ba-book .ba-app-bar img { width: 30px; height: 30px; border-radius: 8px; }
+
+/* Included card: larger icon tile */
+.ba-book .ba-icon-tile {
+  margin: 0;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+.ba-book .ba-icon-tile img {
+  display: block;
+  width: 104px;
+  height: 104px;
+  border-radius: 23px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 12px 26px rgba(0, 0, 0, 0.55);
+}
+.ba-book .ba-icon-tile figcaption {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #B9B1A1;
+}
+
+@media (min-width: 981px) {
+  .ba-book .ba-grid {
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.3fr);
+    gap: 3rem 2.75rem;
+  }
+  .ba-book .ba-visual {
+    grid-template-columns: auto auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+    justify-content: center;
+    column-gap: 1.75rem;
+    row-gap: 0;
+    padding: 2.25rem 1.75rem 2.25rem 1.5rem;
+  }
+  .ba-book .ba-demo { display: contents; }
+  .ba-book .ba-cover {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 272px;
+    margin: 0;
+    align-self: center;
+  }
+  .ba-book .ba-demo-side {
+    grid-column: 2;
+    grid-row: 1;
+    order: 0;
+    align-self: end;
+    margin: 0 0 12px;
+  }
+  .ba-book .ba-icon-show {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: center;
+    justify-self: center;
+    margin: 0 0 12px;
+  }
+  .ba-book .ba-phone { grid-column: 2; grid-row: 3; align-self: start; }
+  .ba-book .ba-visual { grid-template-rows: auto auto auto; }
+  .ba-book .ba-cover { grid-row: 1 / span 3; }
+}
+
+@media (max-width: 760px) {
+  .ba-book .ba-cover { width: 272px; }
+  .ba-book .ba-icon-show img { width: 72px; height: 72px; }
+  .ba-book .ba-icon-tile img { width: 88px; height: 88px; border-radius: 20px; }
+  .ba-book .ba-bundle { align-items: flex-start; }
+}
