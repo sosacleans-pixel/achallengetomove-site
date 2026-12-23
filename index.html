@@ -92,7 +92,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=layout1">
+  <link rel="stylesheet" href="/styles.css?v=bookapp1">
 </head>
 <body class="home-v2 d3-site">
   <a class="skip" href="#main">Skip to content</a>
@@ -207,22 +207,124 @@
       </div>
     </section>
 
-    <!-- BELOW THE FOLD: MIDNIGHT BOOK BAND -->
-    <section class="d3-book-band" id="book" aria-labelledby="book-heading">
-      <div class="wrap d3-book-grid">
-        <a class="d3-book-cover" href="/book/" aria-label="See the book, A Challenge to Move">
-          <picture>
-            <source srcset="/img/book-cover.webp" type="image/webp">
-            <img src="/img/book-cover.jpg" width="625" height="1000" alt="A Challenge to Move book cover" decoding="async" loading="lazy">
-          </picture>
-        </a>
-        <div class="d3-book-copy">
-          <p class="d3-book-eyebrow">The book</p>
-          <h2 id="book-heading" class="d3-book-title">A Challenge to Move: Your 22-Day Roadmap</h2>
-          <p class="d3-book-text">Build the habit of movement with just 7 minutes a day. The paperback comes with the guided 22-Day / 7-Minute Workout app.</p>
-          <div class="d3-book-actions">
-            <a class="d3-btn-outline-light" href="/book/">See the book</a>
-            <a class="d3-book-link" href="https://app.coachsalimheyaime.com" target="_blank" rel="noopener">Have the book? Open your app</a>
+    <!-- BELOW THE FOLD: BOOK + INCLUDED COMPANION APP (preview: book and free app upgrade) -->
+    <section class="d3-book-band ba-book" id="book" aria-labelledby="book-heading">
+      <div class="wrap ba-grid">
+        <div class="ba-copy">
+          <p class="ba-eyebrow">The book</p>
+          <h2 id="book-heading" class="ba-title">A Challenge to Move: Your 22-Day Roadmap</h2>
+          <p class="ba-sub">Your 22-Day Roadmap to Move Better and Feel Better</p>
+          <p class="ba-lede">Build the habit of movement with just <strong>7 minutes a day.</strong> No gym, no equipment, just a plan you can stick to.</p>
+
+          <ul class="ba-stats" aria-label="The program at a glance">
+            <li><span class="ba-num">7</span><span class="ba-lbl">minutes a day</span></li>
+            <li><span class="ba-num">22</span><span class="ba-lbl">days</span></li>
+            <li><span class="ba-num">12</span><span class="ba-lbl">no-equipment moves</span></li>
+          </ul>
+
+          <ul class="ba-gets">
+            <li><strong>12 no-equipment moves</strong>, each with modifications for your level</li>
+            <li>A <strong>22-day tracker and daily journal</strong> to keep you accountable</li>
+            <li>A <strong>guided workout in the companion app</strong>: 30 seconds of work, 5 seconds of rest, about 7 minutes</li>
+          </ul>
+          <p class="ba-for">Made for busy beginners, people returning after a break, and anyone ready to start again.</p>
+
+          <div class="ba-actions">
+            <a class="ba-btn ba-btn-ink" href="/book/">See the book <span aria-hidden="true">&#8250;</span></a>
+            <a class="ba-btn ba-btn-line" href="/book/try/">Try Day 1 free</a>
+          </div>
+          <p class="ba-byline">A book by Salim Heyaime</p>
+        </div>
+
+        <div class="ba-visual">
+          <a class="ba-cover" href="/book/" aria-label="See the book, A Challenge to Move">
+            <picture>
+              <source srcset="/img/book-cover.webp" type="image/webp">
+              <img src="/img/book-cover.jpg" width="625" height="1000" alt="A Challenge to Move book cover: Your 22-Day Roadmap to Move Better and Feel Better, by Salim Heyaime" decoding="async" loading="lazy">
+            </picture>
+          </a>
+
+          <div class="ba-demo" data-ba-demo>
+            <div class="ba-phone">
+              <div class="ba-phone-screen">
+                <div class="ba-app-bar">
+                  <img src="/icons/apps/22-day-7-minute-workout/icon.svg?v=logos3" width="28" height="28" alt="" decoding="async" loading="lazy">
+                  <span>22-Day / 7-Minute Workout Challenge</span>
+                </div>
+
+                <div class="ba-panel" role="tabpanel" id="ba-panel-workout" aria-labelledby="ba-tab-workout" data-ba-panel>
+                  <p class="ba-app-kicker">Day 1</p>
+                  <img class="ba-ex-img" src="/book/try/img/01-jumping-jacks.jpg" width="1024" height="1024" alt="Illustration of the Jumping Jacks exercise" loading="lazy" decoding="async">
+                  <p class="ba-ex-name">Jumping Jacks</p>
+                  <p class="ba-ex-cue">Light Pace</p>
+                  <p class="ba-app-meta">12 moves &middot; 30s work &middot; 5s rest &middot; about 7 min</p>
+                  <span class="ba-app-btn">Start the 7 minutes</span>
+                  <p class="ba-app-foot">Guided workouts in Salim&rsquo;s recorded voice</p>
+                </div>
+
+                <div class="ba-panel" role="tabpanel" id="ba-panel-timer" aria-labelledby="ba-tab-timer" data-ba-panel hidden>
+                  <p class="ba-app-kicker">Exercise &amp; rest timer</p>
+                  <div class="ba-timer" aria-hidden="true">
+                    <svg viewBox="0 0 120 120" width="120" height="120">
+                      <circle cx="60" cy="60" r="52" fill="none" stroke="#3A3428" stroke-width="8"/>
+                      <circle cx="60" cy="60" r="52" fill="none" stroke="#F5B800" stroke-width="8" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="82" transform="rotate(-90 60 60)"/>
+                    </svg>
+                    <span class="ba-timer-num">30</span>
+                  </div>
+                  <p class="ba-phase">Work</p>
+                  <p class="ba-ex-name">Jumping Jacks</p>
+                  <div class="ba-next">
+                    <img src="/book/try/img/02-wall-sit.png" width="40" height="40" alt="" loading="lazy" decoding="async">
+                    <span><small>Next up</small>Wall Sit</span>
+                  </div>
+                  <p class="ba-app-foot">Countdown for every move and rest</p>
+                </div>
+
+                <div class="ba-panel" role="tabpanel" id="ba-panel-calendar" aria-labelledby="ba-tab-calendar" data-ba-panel hidden>
+                  <p class="ba-app-kicker">Calendar check-off</p>
+                  <p class="ba-ex-name">Days</p>
+                  <ol class="ba-cal" aria-label="22 day calendar">
+                    <li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li><li>10</li><li>11</li><li>12</li><li>13</li><li>14</li><li>15</li><li>16</li><li>17</li><li>18</li><li>19</li><li>20</li><li>21</li><li>22</li>
+                  </ol>
+                  <p class="ba-streak">Streak starts when you show up</p>
+                  <div class="ba-focus">
+                    <small>This focus</small>
+                    <span>Why did you pick up this challenge? Write your &ldquo;why&rdquo; in your own words.</span>
+                  </div>
+                  <p class="ba-app-foot">Mark off each day you complete</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ba-demo-side">
+              <p class="ba-demo-label">App demo</p>
+              <div class="ba-tabs" role="tablist" aria-label="Choose a screen of the app demo">
+                <button class="ba-tab" role="tab" type="button" id="ba-tab-workout" aria-controls="ba-panel-workout" aria-selected="true">Guided workout</button>
+                <button class="ba-tab" role="tab" type="button" id="ba-tab-timer" aria-controls="ba-panel-timer" aria-selected="false" tabindex="-1">Timer</button>
+                <button class="ba-tab" role="tab" type="button" id="ba-tab-calendar" aria-controls="ba-panel-calendar" aria-selected="false" tabindex="-1">22-day calendar</button>
+              </div>
+              <p class="ba-demo-hint">Tap a tab to preview the app.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="ba-included">
+          <div class="ba-included-head">
+            <img src="/icons/apps/22-day-7-minute-workout/icon.svg?v=logos3" width="64" height="64" alt="" decoding="async" loading="lazy">
+            <div>
+              <p class="ba-included-kicker">Included with the book</p>
+              <h3 class="ba-included-title">The <span class="nw">22-Day /</span> <span class="nw">7-Minute</span> Workout Challenge app</h3>
+            </div>
+          </div>
+          <p class="ba-included-text">The companion app is included at no extra cost with the paperback. Every copy comes with guided exercises and a built-in countdown timer that coach you through every day.</p>
+          <ul class="ba-included-feats">
+            <li><b>Guided workouts</b><span>In Salim&rsquo;s recorded voice</span></li>
+            <li><b>Calendar check-off</b><span>Mark off each day you complete</span></li>
+            <li><b>Exercise &amp; rest timer</b><span>Countdown for every move and rest</span></li>
+          </ul>
+          <div class="ba-actions ba-included-actions">
+            <a class="ba-btn ba-btn-volt" href="/book/try/">Try Day 1 free <span aria-hidden="true">&#8250;</span></a>
+            <a class="ba-btn ba-btn-line-light" href="https://app.coachsalimheyaime.com" target="_blank" rel="noopener">Have the book? Open your app</a>
           </div>
         </div>
       </div>
@@ -291,6 +393,7 @@
     </div>
   </footer>
   <script src="/js/hero-carousel.js?v=1" defer></script>
+  <script src="/js/book-app-demo.js?v=1" defer></script>
   <script src="/js/notify.js?v=2" defer></script>
   <script src="/js/external-links.js?v=2" defer></script>
 </body>
