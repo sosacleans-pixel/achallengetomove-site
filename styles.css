@@ -5344,3 +5344,61 @@ body.home-v2 .d3-coach {
     justify-self: center;
   }
 }
+
+/* Guided workout demo: show the workout already started, with Squats (move 6 of 12) in progress */
+.ba-book .ba-live-head {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #B9B1A1;
+}
+.ba-book .ba-live-bar {
+  width: 100%;
+  height: 4px;
+  margin: 5px 0 9px;
+  border-radius: 999px;
+  background: #3A3428;
+  overflow: hidden;
+}
+.ba-book .ba-live-bar i { display: block; width: 44%; height: 100%; border-radius: 999px; background: #FFCA10; }
+.ba-book .ba-live-phase {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 0 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 202, 16, 0.14);
+  color: #FFCA10;
+}
+.ba-book .ba-live-dot { width: 5px; height: 5px; border-radius: 50%; background: #FFCA10; }
+.ba-book .ba-live-img { width: 96px; height: 96px; }
+.ba-book .ba-panel .ba-live-count {
+  margin: 2px 0 8px;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 1.55rem;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: #FFFFFF;
+  font-variant-numeric: tabular-nums;
+}
+.ba-book .ba-live-controls { display: flex; gap: 6px; justify-content: center; }
+.ba-book .ba-live-pause,
+.ba-book .ba-live-skip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+.ba-book .ba-live-pause { background: #FFCA10; color: #0E0E0C; }
+.ba-book .ba-live-skip { background: transparent; color: #F6F1E6; border: 1px solid rgba(246, 241, 230, 0.45); }
