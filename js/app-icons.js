@@ -22,7 +22,9 @@
 
   function src(productId) {
     const slug = SLUGS[productId];
-    return slug ? "/icons/apps/" + slug + "/icon.svg?v=logos3" : "";
+    if (!slug) return "";
+    const version = slug === "5k-to-half-marathon" ? "roadlogo1" : "logos3";
+    return "/icons/apps/" + slug + "/icon.svg?v=" + version;
   }
 
   /* <img> for a program card; alt text is the program name. Empty string if the product has no icon. */
