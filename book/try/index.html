@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self' blob:; connect-src 'self' https://olncfwohfpgpmygxjpcm.supabase.co https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://www.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://olncfwohfpgpmygxjpcm.supabase.co; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
 <script src="/js/ga.js"></script>
 <script src="/js/utm.js?v=1"></script>
 <meta charset="utf-8">
@@ -171,8 +173,17 @@ $('gate-form').addEventListener('submit',function(e){
   var optin=$('marketing').checked;
   var lead={email:email,first_name:fname||null,source:'book-try-day1',page:location.pathname,referrer:document.referrer||null,user_agent:navigator.userAgent.slice(0,300),marketing_opt_in:optin};
   var utm=utmFields(); UTM_COLS.forEach(function(k){lead[k]=utm[k];});
-  var st=store(); st.email=email; st.first_name=fname; st.marketing_opt_in=optin; st.pending=(st.pending||[]).concat([lead]); save(st);
-  flushPending();
+  var st=store(); st.email=email; st.first_name=fname; st.marketing_opt_in=optin;
+  var RATE_MS=60*1000, RATE_KEY='actm.trial.cooldown', last=0;
+  try{last=Number(localStorage.getItem(RATE_KEY)||0);}catch(e){}
+  var cooling=last>0 && (Date.now()-last)<RATE_MS;
+  if(!cooling){
+    st.pending=(st.pending||[]).concat([lead]); save(st);
+    try{localStorage.setItem(RATE_KEY,String(Date.now()));}catch(e){}
+    flushPending();
+  } else {
+    save(st);
+  }
   ev('trial_signup',{method:'email_gate'});
   ev('sign_up',{method:'try_form'}); // standard GA4 event alongside trial_signup; no personal data
   if(fname) $('end-msg').innerHTML='<strong>That\u2019s the seven minutes, '+esc(fname)+'.</strong> You just showed up for yourself, and that\u2019s the whole game. One day down.';

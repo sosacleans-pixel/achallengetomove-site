@@ -23,6 +23,27 @@ const env = (k: string) => Deno.env.get(k) ?? "";
 const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
 
+// Best-effort isolate memory rate limit. GitHub Pages cannot enforce this;
+// the live function still needs a Supabase deploy for the limit to apply.
+const RATE_WINDOW_MS = 60_000;
+const RATE_MAX = 5;
+const rateHits = new Map<string, number[]>();
+const clientIp = (req: Request) => {
+  const forwarded = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim();
+  return forwarded || req.headers.get("cf-connecting-ip") || "unknown";
+};
+const rateLimited = (key: string) => {
+  const now = Date.now();
+  const recent = (rateHits.get(key) ?? []).filter((t) => now - t < RATE_WINDOW_MS);
+  if (recent.length >= RATE_MAX) {
+    rateHits.set(key, recent);
+    return true;
+  }
+  recent.push(now);
+  rateHits.set(key, recent);
+  return false;
+};
+
 function cors(origin: string | null) {
   const o = origin && allowed(origin) ? origin : ALLOWED[0];
   return {
@@ -41,6 +62,9 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origin) });
   if (req.method !== "POST") return reply(405, { ok: false, error: "Method not allowed" });
   if (!allowed(origin)) return reply(403, { ok: false, error: "Origin not allowed" });
+  if (rateLimited("ip:" + clientIp(req))) {
+    return reply(429, { ok: false, error: "Please wait a minute and try again." });
+  }
 
   let b: Record<string, unknown>;
   try { b = await req.json(); } catch { return reply(400, { ok: false, error: "Invalid request" }); }
@@ -54,6 +78,9 @@ Deno.serve(async (req) => {
 
   const email = s("email", 200), program = s("program", 120), list = s("list", 120), lang = s("lang", 10);
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return reply(400, { ok: false, error: "Please enter a valid email address." });
+  if (rateLimited("email:" + email.toLowerCase())) {
+    return reply(429, { ok: false, error: "Please wait a minute and try again." });
+  }
   // Campaign tags (optional). Same cleaning as the site: letters, digits, dot, underscore, hyphen; max 100.
   const utm = (k: string) => {
     const v = s(k, 300).replace(/[^A-Za-z0-9._-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 100);

@@ -7,9 +7,24 @@
   var status = document.getElementById("notify-status");
   var button = form.querySelector('button[type="submit"]');
   var ENDPOINT = "https://olncfwohfpgpmygxjpcm.supabase.co/functions/v1/actm-notify";
+  var RATE_MS = 60 * 1000;
+  var RATE_KEY = "actm.notify.cooldown";
 
   function say(msg) {
     status.textContent = msg;
+  }
+
+  function coolingDown() {
+    try {
+      var last = Number(localStorage.getItem(RATE_KEY) || 0);
+      return last > 0 && (Date.now() - last) < RATE_MS;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function markSent() {
+    try { localStorage.setItem(RATE_KEY, String(Date.now())); } catch (e) {}
   }
 
   // Optional per-form messages (data-msg-invalid / -sending / -ok / -error), e.g. translated text.
@@ -27,6 +42,10 @@
       return;
     }
     email.removeAttribute("aria-invalid");
+    if (coolingDown()) {
+      say(msg("error", "Please wait a minute before sending again."));
+      return;
+    }
     var honey = form.querySelector('input[name="company"]');
     var payload = {
       email: email.value.trim(),
@@ -63,6 +82,7 @@
         });
       })
       .then(function () {
+        markSent();
         // GA4: sign_up only after the server confirms success (no email or other personal data sent).
         if (typeof window.gtag === "function") window.gtag("event", "sign_up", { method: "notify_form" });
         form.hidden = true;

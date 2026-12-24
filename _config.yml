@@ -1,0 +1,24 @@
+# GitHub Pages publishes this repository from main at /.
+# Jekyll runs only when .nojekyll is absent. These excludes keep internal
+# source in git while omitting it from the live site.
+exclude:
+  - README.md
+  - docs
+  - scripts
+  - supabase
+  - fe-kit
+  - doing-a-5k/app/tests
+  - doing-a-5k/app/tools
+  - whole-food-plan/app/tests
+  - 75-day/app/tests
+  - 5k-to-half-marathon/app/tests
+  - "**/tests"
+  - "**/tools"
+  - "**/*.md"
+  - "**/*.markdown"
+  - "**/package.json"
+  - "**/package-lock.json"
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
