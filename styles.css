@@ -3836,12 +3836,76 @@ body.home-v2 .d3-hero .d3-car-card.is-active h2.d3-car-name {
   }
 }
 
+/* Preview 2026-12-24: Why these apps, between the homepage carousel and the book band. */
+body.home-v2 .d3-why-apps {
+  background: #FFFFFF;
+  padding: 3.25rem 0 3.5rem;
+  border-top: 1px solid #E4E9F2;
+}
+.d3-why-apps-inner {
+  max-width: 1120px;
+  text-align: center;
+}
+body.home-v2 .d3-why-apps-title {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.7rem, 3.2vw, 2.25rem);
+  line-height: 1.15;
+}
+.d3-why-apps-intro {
+  margin: 0 auto 1.75rem;
+  max-width: 36rem;
+  font-size: clamp(0.98rem, 1.5vw, 1.08rem);
+  line-height: 1.55;
+  color: #4A5670;
+}
+.d3-why-apps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.d3-why-apps-card {
+  margin: 0;
+  padding: 1.2rem 1.25rem 1.25rem;
+  border-radius: 20px;
+  background: #F5F7FB;
+  border: 1.5px solid #E2E8F4;
+}
+.d3-why-apps-card h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1.05rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.d3-why-apps-card p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: #4A5670;
+}
+.d3-why-apps-actions {
+  margin-top: 1.75rem;
+}
+
 /* Preview 2026-12-21: more breathing room between the apps carousel and the book band.
    Note: .home-v2 section { padding: 0 } outranks the .d3-hero padding, so the hero bottom padding is 0 today. */
 body.home-v2 .d3-hero {
   padding-bottom: 2.5rem;
 }
 @media (max-width: 760px) {
+  body.home-v2 .d3-why-apps {
+    padding: 2.5rem 0 2.75rem;
+  }
+  .d3-why-apps-grid {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+  .d3-why-apps-card {
+    padding: 1.05rem 1.1rem 1.15rem;
+  }
   body.home-v2 .d3-hero {
     padding-bottom: 2rem;
   }
