@@ -23,7 +23,7 @@
   function src(productId) {
     const slug = SLUGS[productId];
     if (!slug) return "";
-    const version = slug === "5k-to-half-marathon" ? "roadlogo1" : "logos3";
+    const version = slug === "5k-to-half-marathon" ? "roadlogo1" : (slug === "75-adaptive" || slug === "75-all-in" ? "aligned75" : "logos3");
     return "/icons/apps/" + slug + "/icon.svg?v=" + version;
   }
 

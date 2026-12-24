@@ -158,7 +158,7 @@
       "description": "75 days of daily movement, nutrition and habit tasks flexible to your schedule. No restart if you miss a day. Suggested starting point.",
       "status": "available",
       "image": {
-        "svg": "/icons/apps/75-adaptive/icon.svg?v=logos3",
+        "svg": "/icons/apps/75-adaptive/icon.svg?v=aligned75",
         "width": 512,
         "height": 512,
         "alt": "75 Adaptive app"
@@ -193,7 +193,7 @@
       "description": "75 days in a row of training, eating well, water, reading and a daily check-in. Miss a day and you begin again at Day 1, unless you use one of your 3 grace days. Safety days don't count against you for the tasks you mark, and those tasks never use a grace day.",
       "status": "available",
       "image": {
-        "svg": "/icons/apps/75-all-in/icon.svg?v=logos3",
+        "svg": "/icons/apps/75-all-in/icon.svg?v=aligned75",
         "width": 512,
         "height": 512,
         "alt": "75 All-In app"
