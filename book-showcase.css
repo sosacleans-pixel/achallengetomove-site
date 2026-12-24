@@ -631,3 +631,24 @@
   #book.csb-book .csb-stage { row-gap: 28px; }
   #book.csb-book .csb-cover { transform: rotate(-2deg); }
 }
+
+/* Give the book more room on both sides */
+@media (min-width: 1024px) {
+  #book.csb-book .csb-grid {
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+    gap: 48px;
+  }
+  #book.csb-book .csb-stage {
+    column-gap: 48px;
+    justify-content: space-between;
+  }
+  #book.csb-book .csb-metrics { flex-wrap: nowrap; }
+}
+@media (min-width: 1024px) and (max-width: 1199px) {
+  #book.csb-book .csb-grid { gap: 36px; }
+  #book.csb-book .csb-stage { column-gap: 36px; }
+}
+@media (max-width: 680px) {
+  #book.csb-book .csb-grid { gap: 52px; }
+  #book.csb-book .csb-stage { row-gap: 40px; }
+}
