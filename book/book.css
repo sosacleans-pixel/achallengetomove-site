@@ -224,3 +224,83 @@
 
 /* AI-DLC layout upgrade, Bolt 1 U4 (preview only): give the book title more breathing room */
 .bk-title { line-height: 1.04; }
+
+/* Preview: match the homepage book opening. Dark band, yellow primary button,
+   same type. Cover stays on the left. Copy is unchanged. */
+.bk-hero {
+  background:
+    radial-gradient(ellipse 55% 70% at 22% 48%, rgba(255, 202, 16, 0.10) 0%, rgba(255, 202, 16, 0.03) 45%, rgba(255, 202, 16, 0) 75%),
+    linear-gradient(180deg, #12151b 0%, #0f1115 100%);
+  color: #f4f1ea;
+  border-bottom: 1px solid rgba(255, 202, 16, 0.18);
+}
+.bk-hero .bk-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffca10;
+  letter-spacing: 0.16em;
+}
+.bk-hero .bk-eyebrow::before {
+  content: "";
+  width: 26px;
+  height: 3px;
+  border-radius: 2px;
+  background: #ffca10;
+}
+.bk-hero .bk-title,
+.bk-hero .bk-title-main {
+  color: #ffffff;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.bk-hero .bk-subtitle {
+  color: #ffca10;
+}
+.bk-hero .bk-pitch,
+.bk-hero .bk-tagline {
+  color: #c3c7d1;
+}
+.bk-hero .bk-pitch strong,
+.bk-hero .bk-tagline strong {
+  color: #ffffff;
+}
+.bk-hero .bk-cover img {
+  box-shadow:
+    0 30px 50px -12px rgba(0, 0, 0, 0.75),
+    0 0 60px rgba(255, 202, 16, 0.18);
+}
+.bk-hero .bk-buy,
+.bk-hero .btn-primary {
+  background: #ffca10 !important;
+  color: #0e0e0c !important;
+  border-color: #ffca10 !important;
+  box-shadow: 0 10px 28px -10px rgba(255, 202, 16, 0.55);
+}
+.bk-hero .bk-buy:hover,
+.bk-hero .btn-primary:hover {
+  background: #ffd740 !important;
+  color: #0e0e0c !important;
+  border-color: #ffd740 !important;
+}
+.bk-hero .btn-secondary {
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+.bk-hero .btn-secondary:hover,
+.bk-hero .btn-secondary:focus-visible {
+  background: rgba(255, 255, 255, 0.10);
+  color: #ffffff;
+  border-color: #ffffff;
+}
+.bk-final .bk-buy {
+  background: #ffca10 !important;
+  color: #0e0e0c !important;
+  border-color: #ffca10 !important;
+}
+.bk-final .bk-buy:hover {
+  background: #ffd740 !important;
+  color: #0e0e0c !important;
+  border-color: #ffd740 !important;
+}
