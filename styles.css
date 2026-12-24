@@ -5466,3 +5466,15 @@ body.home-v2 .d3-coach {
 }
 .ba-book .ba-live-pause { background: #FFCA10; color: #0E0E0C; }
 .ba-book .ba-live-skip { background: transparent; color: #F6F1E6; border: 1px solid rgba(246, 241, 230, 0.45); }
+
+/* Preview 2026-12-24: subtle photo parallax on prominent marketing photographs. */
+[data-photo-parallax] {
+  display: block;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-photo-parallax] {
+    transform: none !important;
+    will-change: auto;
+  }
+}
