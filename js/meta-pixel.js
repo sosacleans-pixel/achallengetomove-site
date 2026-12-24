@@ -27,7 +27,7 @@
 
   var path = location.pathname.replace(/\/index\.html?$/i, '/');
   if (path.charAt(path.length - 1) !== '/') path += '/';
-  if (ALLOWLIST.indexOf(path) === -1) return;
+  if (ALLOWLIST.indexOf(path) === -1 && path.indexOf('/guides/') !== 0) return;
 
   /* Standard Meta Pixel base code, PageView only. */
   !(function (f, b, e, v, n, t, s) {
