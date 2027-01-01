@@ -6,6 +6,7 @@ exclude:
   - docs
   - scripts
   - supabase
+  - functions
   - fe-kit
   - doing-a-5k/app/tests
   - doing-a-5k/app/tools
